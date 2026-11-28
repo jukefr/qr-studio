@@ -16,7 +16,8 @@
     "i18n:check": "node scripts/i18n-check.mjs",
     "smoke": "node scripts/smoke.mjs",
     "verify": "bun run typecheck && bun run copy-lint && bun test && bun run build && bun run smoke && bun run test:e2e",
-    "deploy": "bash scripts/deploy.sh"
+    "deploy": "bash scripts/deploy.sh",
+    "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
     "bulma": "^1.0.4",
@@ -30,6 +31,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
     "jsqr": "^1.4.0",
     "typescript": "^7.0.2"
   }
