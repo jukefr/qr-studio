@@ -33,7 +33,7 @@ export function GET(request: Request) {
               flexWrap: 'wrap',
               gap: 3,
               padding: 7,
-              background: '#c8f56a',
+              background: '#b98cf5',
               borderRadius: 6,
             }}
           >
@@ -43,7 +43,7 @@ export function GET(request: Request) {
                 style={{
                   width: 8,
                   height: 8,
-                  background: on ? '#161a0b' : 'transparent',
+                  background: on ? '#16121f' : 'transparent',
                 }}
               />
             ))}
@@ -65,7 +65,7 @@ export function GET(request: Request) {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 24, color: '#9a9cab' }}>
-          <div style={{ width: 56, height: 4, background: '#c8f56a' }} />
+          <div style={{ width: 56, height: 4, background: '#b98cf5' }} />
           <div>{new URL(site.domain).host}</div>
         </div>
       </div>
