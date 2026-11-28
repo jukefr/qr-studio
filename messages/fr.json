@@ -1,447 +1,447 @@
 {
   "common": {
-    "skipToContent": "Skip to content",
-    "mainNavLabel": "Main",
+    "skipToContent": "Aller au contenu",
+    "mainNavLabel": "Navigation principale",
     "nav": {
-      "home": "Home",
+      "home": "Accueil",
       "guides": "Guides",
       "faq": "FAQ",
-      "about": "About",
-      "privacy": "Privacy",
-      "terms": "Terms",
+      "about": "À propos",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
       "contact": "Contact"
     },
     "footer": {
-      "product": "Product",
+      "product": "Produit",
       "site": "Site",
-      "tagline": "Free QR codes made in your browser.",
+      "tagline": "Des QR codes gratuits, générés dans votre navigateur.",
       "github": "GitHub",
-      "builtWith": "Built with Bun, Next.js and Bulma"
+      "builtWith": "Construit avec Bun, Next.js et Bulma"
     },
-    "languageLabel": "Language",
-    "advertisement": "Advertisement",
-    "allGuides": "All guides",
+    "languageLabel": "Langue",
+    "advertisement": "Publicité",
+    "allGuides": "Tous les guides",
     "consent": {
-      "label": "Advertising cookies",
-      "body": "This site shows ads to stay free. Ads may set cookies.",
-      "decline": "No ads",
-      "accept": "Accept"
+      "label": "Cookies publicitaires",
+      "body": "Ce site affiche des publicités pour rester gratuit. Les publicités peuvent déposer des cookies.",
+      "decline": "Sans publicité",
+      "accept": "Accepter"
     }
   },
   "home": {
     "meta": {
-      "title": "QR Studio · Free QR codes made in your browser.",
-      "description": "Make a QR code for a link, Wi-Fi, a contact card, email, SMS, a map or a calendar event. Style it, add a logo, download PNG or SVG. Nothing is uploaded."
+      "title": "QR Studio · Des QR codes gratuits, créés dans votre navigateur.",
+      "description": "Créez un QR code pour un lien, un réseau Wi-Fi, une carte de visite, un e-mail, un SMS, une carte ou un événement. Personnalisez-le, ajoutez un logo, téléchargez en PNG ou SVG. Rien n’est envoyé."
     },
     "hero": {
-      "eyebrow": "Client-side QR codes",
-      "title": "QR codes that {emphasis}.",
-      "emphasis": "keep working",
-      "lede": "Make one for a link, a Wi-Fi network, a contact card, an email, a text, a phone number, a map pin or a calendar event. Your browser builds the code, so nothing is uploaded."
+      "eyebrow": "QR codes générés dans le navigateur",
+      "title": "Des QR codes qui {emphasis}.",
+      "emphasis": "continuent de fonctionner",
+      "lede": "Créez-en un pour un lien, un réseau Wi-Fi, une carte de visite, un e-mail, un SMS, un numéro de téléphone, un point sur une carte ou un événement. C’est votre navigateur qui construit le code : rien n’est envoyé."
     },
-    "toolSectionLabel": "QR code generator",
+    "toolSectionLabel": "Générateur de QR codes",
     "device": {
-      "title": "Made on your device",
-      "description": "The tool runs in the browser. There is no queue, no account and no upload.",
+      "title": "Fabriqué sur votre appareil",
+      "description": "L’outil tourne dans le navigateur. Pas de file d’attente, pas de compte, pas d’envoi.",
       "cells": [
         {
           "label": "01",
-          "title": "Nothing leaves the page",
-          "body": "JavaScript builds the matrix from what you type. Wi-Fi passwords, contact cards and links never reach a server."
+          "title": "Rien ne quitte la page",
+          "body": "JavaScript construit la matrice à partir de ce que vous saisissez. Mots de passe Wi-Fi, cartes de visite et liens n’atteignent jamais un serveur."
         },
         {
           "label": "02",
-          "title": "Static, not rented",
-          "body": "There is no redirect service between the code and its destination. Print it once and it keeps working as long as the link or number behind it exists."
+          "title": "Statique, pas loué",
+          "body": "Aucun service de redirection ne s’interpose entre le code et sa destination. Imprimez-le une fois : il fonctionne tant que le lien ou le numéro derrière lui existe."
         },
         {
           "label": "03",
-          "title": "Files for screen and print",
-          "body": "Download SVG for a printer or PNG from 512 to 4096 pixels. Colours, gradients and a logo are included, with no watermark."
+          "title": "Des fichiers pour l’écran et l’impression",
+          "body": "Téléchargez un SVG pour un imprimeur ou un PNG de 512 à 4096 pixels. Couleurs, dégradés et logo sont inclus, sans filigrane."
         }
       ]
     },
     "checks": {
-      "title": "Checks before you download",
-      "description": "The check panel computes these from the same numbers the export uses.",
+      "title": "Des contrôles avant le téléchargement",
+      "description": "Le panneau de contrôle calcule ces valeurs à partir des mêmes nombres que l’export.",
       "cells": [
         {
-          "label": "Contrast",
-          "title": "Modules against background",
-          "body": "Under 3:1 is an error. Between 3:1 and 4.5:1 is a warning. Both stops of a gradient are tested."
+          "label": "Contraste",
+          "title": "Modules sur le fond",
+          "body": "Sous 3:1, c’est une erreur. Entre 3:1 et 4,5:1, un avertissement. Les deux extrémités d’un dégradé sont testées."
         },
         {
-          "label": "Quiet zone",
-          "title": "Space around the code",
-          "body": "Four modules of empty space is the safe minimum. At two or fewer, a scanner can miss the code entirely."
+          "label": "Zone de silence",
+          "title": "L’espace autour du code",
+          "body": "Quatre modules d’espace vide, c’est le minimum sûr. À deux ou moins, un lecteur peut ne pas trouver le code du tout."
         },
         {
           "label": "Logo",
-          "title": "Error correction and coverage",
-          "body": "Adding a logo switches the code to error correction H when the setting is on Auto. The panel also checks how much of the code the logo box covers."
+          "title": "Correction d’erreur et couverture",
+          "body": "L’ajout d’un logo passe le code en correction d’erreur H quand le réglage est sur Auto. Le panneau vérifie aussi la part du code que couvre le cadre du logo."
         },
         {
           "label": "Export",
-          "title": "Pixels per module",
-          "body": "A larger PNG is not automatically a better print. The check compares the file size with the module count and warns when each module gets less than four pixels."
+          "title": "Pixels par module",
+          "body": "Un PNG plus grand ne donne pas automatiquement une meilleure impression. Le contrôle compare la taille du fichier au nombre de modules et avertit quand chaque module dispose de moins de quatre pixels."
         }
       ]
     },
     "guides": {
-      "title": "Before you print",
-      "description": "Four guides on the choices that decide whether a code scans."
+      "title": "Avant d’imprimer",
+      "description": "Quatre guides sur les choix qui décident si un code se scanne."
     },
     "faq": {
-      "title": "Questions that come up",
-      "description": "Short answers about expiry, privacy and the reasons a code fails to scan.",
+      "title": "Les questions qui reviennent",
+      "description": "Des réponses courtes sur l’expiration, la confidentialité et les raisons pour lesquelles un code ne se scanne pas.",
       "items": [
         {
-          "q": "Do the QR codes expire?",
-          "a": "No. The data is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists."
+          "q": "Les QR codes expirent-ils ?",
+          "a": "Non. Les données sont stockées dans le motif lui-même. Il n’y a pas de service de redirection ni de compte : le code fonctionne tant que la page, le numéro ou le réseau derrière lui existe."
         },
         {
-          "q": "Is anything uploaded?",
-          "a": "No. JavaScript generates the SVG and PNG on your device. The page keeps only your colour and shape preferences in local storage. Form fields are not saved."
+          "q": "Quelque chose est-il envoyé ?",
+          "a": "Non. JavaScript génère le SVG et le PNG sur votre appareil. La page ne garde que vos préférences de couleur et de forme dans le stockage local. Les champs du formulaire ne sont pas enregistrés."
         },
         {
-          "q": "Why does a code stop scanning?",
-          "a": "Usually contrast, size or the quiet zone. Use dark modules on a light background, leave four modules of space around the code, and print it large enough for the distance. The checks list warns before you download."
+          "q": "Pourquoi un code cesse-t-il de se scanner ?",
+          "a": "Souvent le contraste, la taille ou la zone de silence. Utilisez des modules sombres sur un fond clair, laissez quatre modules d’espace autour du code et imprimez-le assez grand pour la distance. La liste des contrôles avertit avant le téléchargement."
         },
         {
-          "q": "What does error correction do?",
-          "a": "It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser."
+          "q": "À quoi sert la correction d’erreur ?",
+          "a": "Elle stocke des données supplémentaires pour qu’un lecteur puisse récupérer après des dommages, des reflets ou un logo. L récupère environ 7 % du code, M 15 %, Q 25 % et H 30 %. H rend le motif plus dense."
         },
         {
-          "q": "Can I use the codes commercially?",
-          "a": "Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms cover the short version."
+          "q": "Puis-je utiliser les codes commercialement ?",
+          "a": "Oui. Les codes créés ici sont à vous : vous pouvez les imprimer sur des menus, des emballages, des cartes ou des panneaux. La page des conditions en donne la version courte."
         }
       ]
     },
-    "styleNote": "Style preferences stay in this browser.",
+    "styleNote": "Vos préférences de style restent dans ce navigateur.",
     "webApplication": {
-      "operatingSystem": "Any modern browser",
-      "browserRequirements": "Requires JavaScript"
+      "operatingSystem": "Tout navigateur moderne",
+      "browserRequirements": "JavaScript requis"
     }
   },
   "about": {
     "meta": {
-      "title": "About QR Studio, a browser-only QR code generator",
-      "description": "A browser-only QR generator for links, Wi-Fi and contact cards. What it stores, how it is paid for and who makes it."
+      "title": "À propos de QR Studio, un générateur de QR codes dans le navigateur",
+      "description": "Un générateur de QR codes qui tourne dans le navigateur, pour des liens, du Wi-Fi et des cartes de visite. Ce qu’il stocke, comment il est financé et qui le fait."
     },
     "hero": {
-      "eyebrow": "About",
-      "title": "A QR generator that runs on {emphasis}.",
-      "emphasis": "your device",
-      "lede": "QR Studio builds the pattern in your browser. Nothing you type is uploaded, and there is no account to create."
+      "eyebrow": "À propos",
+      "title": "Un générateur de QR codes qui tourne sur {emphasis}.",
+      "emphasis": "votre appareil",
+      "lede": "QR Studio construit le motif dans votre navigateur. Rien de ce que vous saisissez n’est envoyé, et il n’y a aucun compte à créer."
     },
-    "body": "## Why it exists\n\nMost free QR tools upload the content to a server and hand back an image. Some add a redirect in the middle so the destination can change later. Others put the SVG export behind an account. That is a lot of machinery for a pattern that a browser can draw on its own.\n\nQR Studio keeps the whole job local. The matrix, the preview, the checks and the export all run in the page. Turn off the network after the page loads and it still works.\n\n## What it makes\n\nNine payload types: a website link, plain text, a Wi-Fi network, a contact card, an email, a text message, a phone number, a map location and a calendar event. Each one has real fields rather than a box for raw syntax, so the escaping is handled for you.\n\nThe style panel changes module shape, corner shape, colours, gradients and the quiet zone. A logo can sit in the middle, with error correction raised to match. Before you export, the page checks contrast, quiet zone, logo coverage and pixels per module.\n\n## What it stores\n\nThe server stores nothing about your codes. Form values live in page memory until you reload. Style choices are saved in your browser under `qrstudiostyle.v1`, so the next visit starts with the same colours and shapes. The logo file is not part of that record: it stays in memory for the current page only.\n\nThe [privacy page](/privacy) lists the full picture, including what happens if advertising is switched on.\n\n## Who makes it\n\nQR Studio is a small tool built by one team, without a sales call or an enterprise plan. Bug reports and licensing questions go to [{email}](mailto:{email}).\n\n## How it is paid for\n\nAdvertising, when it is enabled, and nothing else. There is no paid tier, no redirect service and no limit on downloads. Ads stay off until they are approved, and the [privacy page](/privacy) explains the consent gate.\n\n## Credits\n\nThe QR encoder is qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licensed. Parts of the matrix and render code are adapted from kateqr, also MIT licensed. The licence files ship in the repository.\n\nStart with [a link code](/guides/qr-code-for-a-link) or [printing one that scans](/guides/print-a-qr-code)."
+    "body": "## Pourquoi il existe\n\nLa plupart des outils QR gratuits envoient le contenu à un serveur et renvoient une image. Certains ajoutent une redirection au milieu pour que la destination puisse changer plus tard. D’autres réservent l’export SVG à un compte. Beaucoup de mécanique pour un motif qu’un navigateur sait dessiner tout seul.\n\nQR Studio garde tout le travail en local. La matrice, l’aperçu, les contrôles et l’export tournent dans la page. Coupez le réseau après le chargement : l’outil fonctionne encore.\n\n## Ce qu’il produit\n\nNeuf types de contenu : un lien vers un site, du texte brut, un réseau Wi-Fi, une carte de visite, un e-mail, un SMS, un numéro de téléphone, un lieu sur une carte et un événement de calendrier. Chacun a de vrais champs plutôt qu’une case pour la syntaxe brute : l’échappement est géré pour vous.\n\nLe panneau de style change la forme des modules, la forme des coins, les couleurs, les dégradés et la zone de silence. Un logo peut prendre place au centre, avec la correction d’erreur relevée en conséquence. Avant l’export, la page contrôle le contraste, la zone de silence, la couverture du logo et les pixels par module.\n\n## Ce qu’il stocke\n\nLe serveur ne stocke rien sur vos codes. Les valeurs du formulaire restent en mémoire de la page jusqu’au rechargement. Les choix de style sont enregistrés dans votre navigateur sous `qrstudiostyle.v1`, pour que la visite suivante reparte avec les mêmes couleurs et les mêmes formes. Le fichier du logo ne fait pas partie de cet enregistrement : il reste en mémoire pour la page en cours.\n\nLa [page confidentialité](/privacy) décrit l’ensemble, y compris ce qui se passe si la publicité est activée.\n\n## Qui le fait\n\nQR Studio est un petit outil construit par une seule équipe, sans appel commercial ni offre entreprise. Les rapports de bug et les questions de licence vont à [{email}](mailto:{email}).\n\n## Comment il est financé\n\nLa publicité, quand elle est activée, et rien d’autre. Pas d’offre payante, pas de service de redirection, pas de limite de téléchargements. Les annonces restent désactivées jusqu’à leur approbation, et la [page confidentialité](/privacy) explique le consentement.\n\n## Crédits\n\nL’encodeur QR est qrcode-generator 2.0.4 de Kazuhiko Arase, sous licence MIT. Une partie du code de matrice et de rendu est adaptée de kateqr, également sous licence MIT. Les fichiers de licence sont livrés dans le dépôt.\n\nCommencez par [un code pour un lien](/guides/qr-code-for-a-link) ou par [imprimer un code qui se scanne](/guides/print-a-qr-code)."
   },
   "notFound": {
-    "metaTitle": "Page not found",
+    "metaTitle": "Page introuvable",
     "eyebrow": "404",
-    "title": "That page is not here.",
-    "lede": "It may have moved, or the link may be wrong. The guides are a good place to restart.",
-    "home": "Open the home page",
-    "guides": "Browse guides"
+    "title": "Cette page n’est pas ici.",
+    "lede": "Elle a peut-être été déplacée, ou le lien est faux. Les guides sont un bon point de départ.",
+    "home": "Ouvrir la page d’accueil",
+    "guides": "Parcourir les guides"
   },
   "contact": {
     "meta": {
-      "title": "Contact QR Studio about a code that will not scan",
-      "description": "Report a scan failure, ask a licensing question, or send a correction about a guide. One address, read by a person."
+      "title": "Contacter QR Studio à propos d’un code qui ne se scanne pas",
+      "description": "Signaler un échec de scan, poser une question de licence ou proposer une correction dans un guide. Une adresse, lue par une personne."
     },
     "hero": {
       "eyebrow": "Contact",
-      "title": "One address, read by a {emphasis}.",
-      "emphasis": "person",
-      "lede": "No form, no ticket system, no chat widget. Email is the whole support desk."
+      "title": "Une adresse, lue par une {emphasis}.",
+      "emphasis": "personne",
+      "lede": "Pas de formulaire, pas de système de tickets, pas de bulle de chat. L’e-mail, c’est tout le support."
     },
-    "body": "## Good reasons to write\n\n- A code that will not scan. Include the payload type, the file you exported, the phone model and whether the preview worked.\n- A page that renders wrong. Include the route and the browser.\n- A commercial or licensing question about the tool or its output.\n- A factual correction in a guide, with the source.\n\n## What to expect\n\nA reply within a few days, usually. This is a small project, not a support desk with shifts. There are no accounts to recover and no stored codes to delete, because the site keeps neither.\n\nIf the problem is a password or a private link, do not send the real value. Send a test value with the same shape, or describe the pattern.\n\n## Before you write\n\nThe [FAQ](/faq) covers expiry, uploads and Wi-Fi passwords. The [guides](/guides) cover the common print and logo failures. Both are shorter than waiting for an email."
+    "body": "## De bonnes raisons d’écrire\n\n- Un code qui ne se scanne pas. Indiquez le type de contenu, le fichier exporté, le modèle de téléphone et si l’aperçu fonctionnait.\n- Une page qui s’affiche mal. Indiquez la route et le navigateur.\n- Une question commerciale ou de licence sur l’outil ou ses fichiers.\n- Une correction factuelle dans un guide, avec la source.\n\n## Ce qu’il faut attendre\n\nUne réponse en quelques jours, en général. C’est un petit projet, pas un service de support avec des équipes. Il n’y a pas de compte à récupérer ni de code stocké à supprimer, puisque le site ne garde ni l’un ni l’autre.\n\nSi le problème concerne un mot de passe ou un lien privé, n’envoyez pas la vraie valeur. Envoyez une valeur de test de même forme, ou décrivez le schéma.\n\n## Avant d’écrire\n\nLa [FAQ](/faq) traite de l’expiration, des envois de fichiers et des mots de passe Wi-Fi. Les [guides](/guides) traitent des échecs courants à l’impression et avec un logo. Les deux sont plus rapides qu’attendre un e-mail."
   },
   "faq": {
     "meta": {
-      "title": "QR code questions about expiry, Wi-Fi and print · QR Studio",
-      "description": "Do codes expire, is anything uploaded, can someone read a Wi-Fi password, and which file goes to a printer. Short answers."
+      "title": "Questions sur les QR codes : expiration, Wi-Fi et impression · QR Studio",
+      "description": "Les codes expirent-ils, quelque chose est-il envoyé, peut-on lire un mot de passe Wi-Fi, et quel fichier donner à l’imprimeur. Réponses courtes."
     },
     "hero": {
       "eyebrow": "FAQ",
-      "title": "Before you {emphasis}.",
-      "emphasis": "print it",
-      "lede": "Short answers about expiry, privacy, Wi-Fi passwords and the reasons a code fails to scan."
+      "title": "Avant de {emphasis}.",
+      "emphasis": "l’imprimer",
+      "lede": "Des réponses courtes sur l’expiration, la confidentialité, les mots de passe Wi-Fi et les raisons pour lesquelles un code ne se scanne pas."
     },
     "items": [
       {
-        "q": "Do the QR codes expire?",
-        "a": "No. The destination is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists."
+        "q": "Les QR codes expirent-ils ?",
+        "a": "Non. La destination est stockée dans le motif lui-même. Il n’y a pas de service de redirection ni de compte : le code fonctionne tant que la page, le numéro ou le réseau derrière lui existe."
       },
       {
-        "q": "Is anything uploaded?",
-        "a": "No. The matrix, SVG and PNG are built in your browser. Text you type and logo files stay in the page memory, and neither is sent to a server."
+        "q": "Quelque chose est-il envoyé ?",
+        "a": "Non. La matrice, le SVG et le PNG sont construits dans votre navigateur. Le texte saisi et les fichiers de logo restent en mémoire de la page, et rien n’est envoyé à un serveur."
       },
       {
-        "q": "Can anyone read the Wi-Fi password in the code?",
-        "a": "Yes. A Wi-Fi code contains the network password as plain text. Anyone who scans it, including a scanner app that shows the raw payload, can read the password. Use a guest network for codes you print in public."
+        "q": "Peut-on lire le mot de passe Wi-Fi dans le code ?",
+        "a": "Oui. Un code Wi-Fi contient le mot de passe du réseau en clair. Quiconque le scanne, y compris une application qui affiche le contenu brut, peut lire le mot de passe. Utilisez un réseau invité pour les codes que vous imprimez en public."
       },
       {
-        "q": "Why does a printed code stop scanning?",
-        "a": "Usually contrast, size or the quiet zone. The print may also be scaled down, glossy or placed behind glass. Keep dark modules on a light background, leave four modules of empty space, and test one printed copy before the full run."
+        "q": "Pourquoi un code imprimé cesse-t-il de se scanner ?",
+        "a": "Souvent le contraste, la taille ou la zone de silence. L’impression peut aussi être réduite, brillante ou placée derrière une vitre. Gardez des modules sombres sur un fond clair, laissez quatre modules d’espace vide et testez un exemplaire imprimé avant le tirage complet."
       },
       {
-        "q": "What does error correction do?",
-        "a": "It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser, and the tool switches to it when you add a logo and leave error correction on Auto."
+        "q": "À quoi sert la correction d’erreur ?",
+        "a": "Elle stocke des données supplémentaires pour qu’un lecteur puisse récupérer après des dommages, des reflets ou un logo. L récupère environ 7 % du code, M 15 %, Q 25 % et H 30 %. H rend le motif plus dense, et l’outil y passe quand vous ajoutez un logo en laissant la correction d’erreur sur Auto."
       },
       {
-        "q": "Is my logo saved?",
-        "a": "No. The file is read in the browser and kept in memory for the current page. Style choices such as colours and module shape are saved in local storage, but the logo image is left out."
+        "q": "Mon logo est-il enregistré ?",
+        "a": "Non. Le fichier est lu dans le navigateur et gardé en mémoire pour la page en cours. Les choix de style comme les couleurs et la forme des modules sont enregistrés dans le stockage local, mais l’image du logo en est exclue."
       },
       {
-        "q": "Which file should I send to a printer?",
-        "a": "Send the SVG when the printer accepts it. It scales without losing sharp edges. Use PNG when the layout tool needs a bitmap, and pick 1024 pixels or more for anything larger than a few centimetres."
+        "q": "Quel fichier envoyer à un imprimeur ?",
+        "a": "Envoyez le SVG quand l’imprimeur l’accepte. Il s’adapte sans perdre la netteté des bords. Utilisez le PNG quand l’outil de mise en page exige une image bitmap, et prenez 1024 pixels ou plus pour tout ce qui dépasse quelques centimètres."
       },
       {
-        "q": "Can I use the codes commercially?",
-        "a": "Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms page covers the short version."
+        "q": "Puis-je utiliser les codes commercialement ?",
+        "a": "Oui. Les codes créés ici sont à vous : vous pouvez les imprimer sur des menus, des emballages, des cartes ou des panneaux. La page des conditions en donne la version courte."
       }
     ],
-    "footer": "Still stuck? [Send a note](/contact), or read the [guides](/guides)."
+    "footer": "Toujours bloqué ? [Écrivez-nous](/contact), ou lisez les [guides](/guides)."
   },
   "privacy": {
     "meta": {
-      "title": "Privacy: what QR Studio keeps in your browser",
-      "description": "What the QR generator keeps in your browser, what a logo file does, what local storage holds, and when advertising could load."
+      "title": "Confidentialité : ce que QR Studio garde dans votre navigateur",
+      "description": "Ce que le générateur garde dans votre navigateur, ce que devient un fichier de logo, ce que contient le stockage local et quand la publicité pourrait se charger."
     },
     "hero": {
-      "eyebrow": "Privacy",
-      "title": "Your codes stay in {emphasis}.",
-      "emphasis": "this browser",
-      "lede": "Last updated 28 November 2026."
+      "eyebrow": "Confidentialité",
+      "title": "Vos codes restent dans {emphasis}.",
+      "emphasis": "ce navigateur",
+      "lede": "Dernière mise à jour : 28 novembre 2026."
     },
-    "body": "## What you type into the generator\n\nThe fields for a link, Wi-Fi network, contact card or event are held in page memory by the running JavaScript. They are not sent to this server and not written to disk. When you reload or close the page, they are gone.\n\nThe page makes no network request while you edit or export a code. Once the code has loaded, the generator keeps working if the connection drops.\n\n## Logo files\n\nA logo is read with the browser's FileReader API and converted to a data URL in memory. The page uses that copy to draw the preview and the exported file. The image is never uploaded, and it is not included when style preferences are saved.\n\n## What stays on your device\n\nStyle choices are saved in `localStorage` under `qrstudiostyle.v1`. The record holds the error correction level, quiet zone, module and corner shapes, colours, gradient angle, logo size and shape, and the selected PNG size. It does not hold the payload you typed or the logo image.\n\nYou can remove it through your browser's site-data settings. The page will fall back to the default style on the next visit.\n\n## Downloads and the clipboard\n\nPNG and SVG files are generated in the browser from a blob URL. The download goes from the page to your device; no copy passes through the server. The copy button writes a PNG to the system clipboard only when you press it, and only if the browser allows it.\n\n## Advertising\n\nAdvertising is off in this build. No AdSense script loads, no cookies are set for ads, and the consent dialog does not appear. The slot markup renders nothing while the setting is false, so there is no reserved empty space either.\n\nIf advertising is enabled later, Google AdSense will load only after you accept the consent dialog. The answer is stored under `consent.ads.v1`. Google and its partners may then set cookies or use device identifiers to measure and personalise ads. Declining prevents the script from loading.\n\nGoogle describes its handling of partner data in the [Google privacy and terms](https://policies.google.com/technologies/partner-sites). Personalised advertising can be controlled at [adssettings.google.com](https://adssettings.google.com).\n\n## Analytics\n\nNo analytics script is configured. If one is added, it will need the same consent gate as advertising, and this page will name the provider before it ships.\n\n## Server logs\n\nThe hosting provider records standard request data: IP address, user agent, requested URL and time. Those logs are used for security and uptime, not for profiles. They do not contain anything you typed into the generator.\n\n## Fonts and third parties\n\nFonts are served from this domain through the framework's font pipeline, so visiting a page does not contact Google Fonts. While advertising is off, there are no third-party scripts on the site.\n\n## Your rights\n\nBecause the server keeps no codes, there is usually nothing to export or delete. For a question about this policy, write to [{email}](mailto:{email}).\n\n## Children\n\nThe site is not directed at children under 13 and does not knowingly collect information from them.\n\n## Changes\n\nIf this policy changes, the date at the top changes with it. Material changes will be noted on the [about page](/about)."
+    "body": "## Ce que vous saisissez dans le générateur\n\nLes champs d’un lien, d’un réseau Wi-Fi, d’une carte de visite ou d’un événement sont gardés en mémoire de la page par le JavaScript en cours d’exécution. Ils ne sont pas envoyés à ce serveur et ne sont pas écrits sur disque. Quand vous rechargez ou fermez la page, ils disparaissent.\n\nLa page n’émet aucune requête réseau pendant que vous modifiez ou exportez un code. Une fois le code chargé, le générateur continue de fonctionner si la connexion tombe.\n\n## Fichiers de logo\n\nUn logo est lu avec l’API FileReader du navigateur et converti en data URL en mémoire. La page utilise cette copie pour dessiner l’aperçu et le fichier exporté. L’image n’est jamais envoyée, et elle n’est pas incluse quand les préférences de style sont enregistrées.\n\n## Ce qui reste sur votre appareil\n\nLes choix de style sont enregistrés dans `localStorage` sous `qrstudiostyle.v1`. L’enregistrement contient le niveau de correction d’erreur, la zone de silence, les formes des modules et des coins, les couleurs, l’angle du dégradé, la taille et la forme du logo, ainsi que la taille PNG choisie. Il ne contient ni le contenu que vous avez saisi ni l’image du logo.\n\nVous pouvez le supprimer dans les réglages de données de site de votre navigateur. La page reviendra au style par défaut à la visite suivante.\n\n## Téléchargements et presse-papiers\n\nLes fichiers PNG et SVG sont générés dans le navigateur à partir d’une URL de type blob. Le téléchargement va de la page vers votre appareil ; aucune copie ne passe par le serveur. Le bouton de copie n’écrit un PNG dans le presse-papiers du système que lorsque vous appuyez dessus, et seulement si le navigateur l’autorise.\n\n## Publicité\n\nLa publicité est désactivée dans cette version. Aucun script AdSense ne se charge, aucun cookie publicitaire n’est déposé, et la boîte de consentement n’apparaît pas. Le balisage de l’emplacement n’affiche rien tant que le réglage est faux : il n’y a donc pas d’espace vide réservé.\n\nSi la publicité est activée plus tard, Google AdSense ne se chargera qu’après votre acceptation de la boîte de consentement. La réponse est stockée sous `consent.ads.v1`. Google et ses partenaires peuvent alors déposer des cookies ou utiliser des identifiants d’appareil pour mesurer et personnaliser les annonces. Refuser empêche le script de se charger.\n\nGoogle décrit le traitement des données de ses partenaires dans les [règles de confidentialité et conditions de Google](https://policies.google.com/technologies/partner-sites). La publicité personnalisée se règle sur [adssettings.google.com](https://adssettings.google.com).\n\n## Mesure d’audience\n\nAucun script de mesure d’audience n’est configuré. Si l’un est ajouté, il aura besoin du même consentement que la publicité, et cette page nommera le fournisseur avant sa mise en ligne.\n\n## Journaux du serveur\n\nL’hébergeur enregistre les données de requête standard : adresse IP, agent utilisateur, URL demandée et heure. Ces journaux servent à la sécurité et à la disponibilité, pas à des profils. Ils ne contiennent rien de ce que vous saisissez dans le générateur.\n\n## Polices et tiers\n\nLes polices sont servies depuis ce domaine par le pipeline de polices du framework : visiter une page ne contacte donc pas Google Fonts. Tant que la publicité est désactivée, le site ne charge aucun script tiers.\n\n## Vos droits\n\nComme le serveur ne conserve aucun code, il n’y a en général rien à exporter ni à supprimer. Pour une question sur cette politique, écrivez à [{email}](mailto:{email}).\n\n## Enfants\n\nLe site ne s’adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment d’informations auprès d’eux.\n\n## Modifications\n\nSi cette politique change, la date en haut change avec elle. Les changements importants seront signalés sur la [page à propos](/about)."
   },
   "terms": {
     "meta": {
-      "title": "QR Studio terms: ownership, acceptable use and liability",
-      "description": "The short terms for QR Studio: free to use, your codes stay yours, no warranty, and the rules for acceptable use."
+      "title": "Conditions de QR Studio : propriété, usage acceptable et responsabilité",
+      "description": "Les conditions de QR Studio en bref : usage gratuit, vos codes restent les vôtres, aucune garantie, et les règles d’usage acceptable."
     },
     "hero": {
-      "eyebrow": "Terms",
-      "title": "The {emphasis}.",
-      "emphasis": "short version",
-      "lede": "Last updated 28 November 2026."
+      "eyebrow": "Conditions",
+      "title": "La {emphasis}.",
+      "emphasis": "version courte",
+      "lede": "Dernière mise à jour : 28 novembre 2026."
     },
-    "body": "## Using the site\n\nYou may use the generator for personal and commercial work at no cost. No account is required and there is no download limit.\n\n## Your codes\n\nYou keep the rights to anything you enter. Because the generator runs in your browser, the operator never receives a copy and cannot recover, change or delete it.\n\nA code is static. Once it is printed or shared, it points at the destination you chose until that destination changes or disappears. There is no redirect service and no way to edit a code after export.\n\n## Acceptable use\n\nDo not use the site to create or distribute:\n\n- malware, phishing pages or fraudulent forms;\n- codes that impersonate a person, network or organisation in order to deceive;\n- content that infringes someone else's rights.\n\n## Wi-Fi and other shared data\n\nA Wi-Fi code contains the network password in readable form. You are responsible for deciding where that code is printed and who can see it. The same applies to contact details and any other payload you choose to publish.\n\n## No warranty\n\nThe site is provided as is, without warranty of any kind. A code that scans on screen may fail on paper, on an old phone or behind glass. Test anything you generate before you print it, publish it or rely on it.\n\n## Limitation of liability\n\nTo the extent permitted by law, the operator is not liable for indirect or consequential loss arising from use of the site, including a failed print run or a code that stops matching its destination.\n\n## Advertising\n\nPages may show third-party ads when advertising is enabled. Advertisers are responsible for their own content. See the [privacy policy](/privacy) for how consent and cookies work.\n\n## Changes\n\nThese terms may be updated. The date above changes when they do. Continued use after a change means you accept the new version.\n\n## Contact\n\nQuestions go to [{email}](mailto:{email}) or the [contact page](/contact)."
+    "body": "## Utilisation du site\n\nVous pouvez utiliser le générateur pour un usage personnel et commercial, sans frais. Aucun compte n’est nécessaire et il n’y a pas de limite de téléchargements.\n\n## Vos codes\n\nVous conservez les droits sur tout ce que vous saisissez. Comme le générateur tourne dans votre navigateur, l’éditeur ne reçoit jamais de copie et ne peut ni la récupérer, ni la modifier, ni la supprimer.\n\nUn code est statique. Une fois imprimé ou partagé, il pointe vers la destination que vous avez choisie, jusqu’à ce que cette destination change ou disparaisse. Il n’y a pas de service de redirection et aucun moyen de modifier un code après l’export.\n\n## Usage acceptable\n\nN’utilisez pas le site pour créer ou diffuser :\n\n- des logiciels malveillants, des pages d’hameçonnage ou des formulaires frauduleux ;\n- des codes qui usurpent l’identité d’une personne, d’un réseau ou d’une organisation pour tromper ;\n- des contenus qui portent atteinte aux droits d’autrui.\n\n## Wi-Fi et autres données partagées\n\nUn code Wi-Fi contient le mot de passe du réseau sous forme lisible. Il vous revient de décider où ce code est imprimé et qui peut le voir. Il en va de même pour les coordonnées et tout autre contenu que vous choisissez de publier.\n\n## Absence de garantie\n\nLe site est fourni en l’état, sans garantie d’aucune sorte. Un code qui se scanne à l’écran peut échouer sur papier, sur un vieux téléphone ou derrière une vitre. Testez tout ce que vous générez avant de l’imprimer, de le publier ou de compter dessus.\n\n## Limitation de responsabilité\n\nDans la mesure permise par la loi, l’éditeur n’est pas responsable des pertes indirectes ou consécutives résultant de l’utilisation du site, y compris un tirage raté ou un code qui cesse de correspondre à sa destination.\n\n## Publicité\n\nLes pages peuvent afficher des annonces de tiers quand la publicité est activée. Les annonceurs sont responsables de leur propre contenu. Voir la [politique de confidentialité](/privacy) pour le fonctionnement du consentement et des cookies.\n\n## Modifications\n\nCes conditions peuvent être mises à jour. La date ci-dessus change alors. Continuer d’utiliser le site après un changement vaut acceptation de la nouvelle version.\n\n## Contact\n\nLes questions vont à [{email}](mailto:{email}) ou à la [page de contact](/contact)."
   },
   "guides": {
     "meta": {
-      "title": "QR code guides for link, Wi-Fi and print · QR Studio",
-      "description": "Make a link code that survives a print run, a Wi-Fi code guests can join, a logo that still scans, and a file sized for paper."
+      "title": "Guides QR code : lien, Wi-Fi et impression · QR Studio",
+      "description": "Créez un code pour un lien qui survive à un tirage, un code Wi-Fi que les invités peuvent rejoindre, un logo qui se scanne encore et un fichier dimensionné pour le papier."
     },
     "hero": {
       "eyebrow": "Guides",
-      "title": "Codes that work {emphasis}.",
-      "emphasis": "off the screen",
-      "lede": "Four short guides for the parts that decide whether a code scans: the destination, the network password, the logo and the paper."
+      "title": "Des codes qui fonctionnent {emphasis}.",
+      "emphasis": "hors de l’écran",
+      "lede": "Quatre guides courts sur ce qui décide si un code se scanne : la destination, le mot de passe du réseau, le logo et le papier."
     },
-    "action": "Make a code",
-    "body": "## Start with the destination\n\nMost failures happen before the design: a link that needs a login, a network password typed once and never tested, or a logo covering more of the code than the recovery data can replace. Fix the content first, then the style.\n\nEvery guide ends with the next step so you can move from a link to a print file without hunting through the site. The [generator](/) is on the home page and runs in your browser.",
-    "minRead": "{minutes} min read",
+    "action": "Créer un code",
+    "body": "## Commencer par la destination\n\nLa plupart des échecs arrivent avant le design : un lien qui demande une connexion, un mot de passe de réseau saisi une fois et jamais testé, ou un logo qui couvre plus du code que les données de secours ne peuvent remplacer. Corrigez le contenu d’abord, le style ensuite.\n\nChaque guide se termine par l’étape suivante, pour aller d’un lien à un fichier d’impression sans fouiller le site. Le [générateur](/) est sur la page d’accueil et tourne dans votre navigateur.",
+    "minRead": "{minutes} min de lecture",
     "listMinutes": "{minutes} min",
     "guideMeta": "{readTime} · {date}",
-    "backLabel": "All guides",
+    "backLabel": "Tous les guides",
     "items": {
       "qr-code-for-a-link": {
-        "title": "Make a QR code for a link",
-        "description": "Point a phone at a link you can trust. How to enter the URL, check it before you share it, and avoid codes that break after printing.",
-        "body": "A link code is the simplest QR code and the easiest one to get wrong. The pattern is fixed when you download it, so a typo or a redirect you do not control follows the code for as long as it is in use.\n\n## Enter the address\n\nOpen the **Website** tab and type the address. A bare domain is fine: `example.com` becomes `https://example.com`. Keep the path and query string exactly as they appear in the browser, including capital letters. Many servers treat `/Menu` and `/menu` as different pages.\n\nThe preview redraws on every keystroke. The line under it reports the QR version, the module count and the error correction level, for example `Version 3 · 29 × 29 modules · EC M`. Use that number when you compare two versions of the same link: a longer address produces a denser code.\n\n## Check the link before you make the code\n\nOpen the address in a private window first. A private window has no login cookie, so it shows what a stranger will see. If the page needs a session, the QR code will send most people to a sign-in screen.\n\nWatch for three failures:\n\n- The link points at a preview or staging host that is not public.\n- The link goes through a shortener with an expiry date or a redirect chain you do not control.\n- The page is HTTP, so some scanners warn before opening it.\n\n## Scan it before you share it\n\nPoint a phone camera at the preview while the page is still open. The phone should offer the exact URL. Do this on a second phone if the code is going on a sign; camera apps differ in how they handle a link that is slightly damaged.\n\nIf the code opens the wrong page, edit the field and scan again. Nothing is encoded until the moment you download, so the preview and the export always match.\n\n## Download\n\n**Download SVG** gives a vector file for a designer or a printer. **Download PNG** gives a bitmap at the size selected in the export panel, from 512 to 4096 pixels. A link code is usually shared on a screen, so 512 or 1024 is enough. For anything printed, see [print a QR code](/guides/print-a-qr-code).\n\n## When the destination changes\n\nA static code cannot be edited. If the link moves, the old code keeps pointing at the old address until it fails. The usual workaround is a redirect on a domain you own, so you can change the target without reprinting. If you use one, test the redirect from a private window and keep the same URL for as long as the code is in use.\n\n> A free shortener is a third party holding the only copy of your destination. Use your own domain or keep the full address in the code.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or make a [Wi-Fi code](/guides/wifi-qr-code) for the same room."
+        "title": "Créer un QR code pour un lien",
+        "description": "Visez avec un téléphone un lien auquel vous pouvez faire confiance. Comment saisir l’URL, la vérifier avant de la partager et éviter les codes qui cassent après impression.",
+        "body": "Un code pour un lien est le plus simple des QR codes, et le plus facile à rater. Le motif est figé au téléchargement : une faute de frappe ou une redirection que vous ne contrôlez pas suit le code tant qu’il est utilisé.\n\n## Saisir l’adresse\n\nOuvrez l’onglet **Site web** et tapez l’adresse. Un domaine nu suffit : `example.com` devient `https://example.com`. Gardez le chemin et la chaîne de requête exactement tels qu’ils apparaissent dans le navigateur, majuscules comprises. Beaucoup de serveurs traitent `/Menu` et `/menu` comme deux pages différentes.\n\nL’aperçu se redessine à chaque frappe. La ligne en dessous indique la version QR, le nombre de modules et le niveau de correction d’erreur, par exemple `Version 3 · 29 × 29 modules · EC M`. Servez-vous de ce nombre pour comparer deux versions du même lien : une adresse plus longue produit un code plus dense.\n\n## Vérifier le lien avant de créer le code\n\nOuvrez d’abord l’adresse dans une fenêtre de navigation privée. Une fenêtre privée n’a pas de cookie de session : elle montre ce que verra un inconnu. Si la page exige une session, le QR code enverra la plupart des gens vers un écran de connexion.\n\nSurveillez trois échecs :\n\n- Le lien pointe vers un hôte d’aperçu ou de préproduction qui n’est pas public.\n- Le lien passe par un raccourcisseur avec une date d’expiration ou une chaîne de redirections que vous ne contrôlez pas.\n- La page est en HTTP, et certains lecteurs avertissent avant de l’ouvrir.\n\n## Le scanner avant de le partager\n\nVisez l’aperçu avec l’appareil photo d’un téléphone, la page encore ouverte. Le téléphone doit proposer l’URL exacte. Refaites le test avec un second téléphone si le code part sur un panneau : les applications photo ne gèrent pas toutes de la même façon un lien légèrement abîmé.\n\nSi le code ouvre la mauvaise page, corrigez le champ et scannez à nouveau. Rien n’est encodé avant le téléchargement : l’aperçu et l’export correspondent toujours.\n\n## Télécharger\n\n**Télécharger le SVG** donne un fichier vectoriel pour un graphiste ou un imprimeur. **Télécharger le PNG** donne une image bitmap à la taille choisie dans le panneau d’export, de 512 à 4096 pixels. Un code pour un lien se partage surtout à l’écran : 512 ou 1024 pixels suffisent. Pour tout ce qui s’imprime, voir [imprimer un QR code](/guides/print-a-qr-code).\n\n## Quand la destination change\n\nUn code statique ne se modifie pas. Si le lien bouge, l’ancien code continue de pointer vers l’ancienne adresse jusqu’à ce qu’il échoue. La solution habituelle est une redirection sur un domaine que vous possédez, pour changer la cible sans réimprimer. Si vous en utilisez une, testez la redirection depuis une fenêtre privée et gardez la même URL tant que le code est en service.\n\n> Un raccourcisseur gratuit, c’est un tiers qui détient la seule copie de votre destination. Utilisez votre propre domaine ou gardez l’adresse complète dans le code.\n\nEnsuite : [imprimer un QR code qui se scanne](/guides/print-a-qr-code), ou créer un [code Wi-Fi](/guides/wifi-qr-code) pour la même salle."
       },
       "wifi-qr-code": {
-        "title": "Make a Wi-Fi QR code",
-        "description": "Let guests join your network without typing a password. Set the SSID, security type and hidden flag, then weigh who can read the code.",
-        "body": "A Wi-Fi code saves a guest from spelling out a password from a card. The phone reads the network name and password from the pattern and offers to join. The same data is readable by anyone with a camera, so decide where the code belongs before you print it.\n\n## Anyone who scans it can read the password\n\nThe password is stored in the code as plain text inside the Wi-Fi payload. There is no encryption and no account check. Any scanner app, including ones that show the raw contents instead of joining, will display it.\n\nTreat the printed code as a password written on the wall. Put it where guests already are: a table, a room, a counter. Keep it away from a street-facing window if the network is the one your own devices use. If the code is only for visitors, create a guest network and print a code for that instead.\n\n## Fill in the network details\n\nOpen the **Wi-Fi** tab. The fields map to the standard Wi-Fi payload:\n\n- **Network name (SSID)** must match exactly. Spaces and capitals count.\n- **Security** is WPA / WPA2 / WPA3 for almost every current router. Choose WEP only for old hardware, and Open, no password for a network with no password.\n- **Password** is the network password, not the router admin password.\n- **This network is hidden** adds the hidden flag. It does not make the network safer and it does not let a phone find a network that is out of range.\n\nThe encoder escapes the characters that would otherwise break the payload: backslash, semicolon, comma, colon and double quote. A password containing those characters still works, but test it on a phone before you print a hundred cards.\n\n## Check it on both phone types\n\nScan the preview with an iPhone and with an Android phone. Both should show the network name and offer to join without asking you to type anything. If one joins and the other does not, the security type is the usual cause. Change it and scan again.\n\nThe app on the phone does the joining. Some Android cameras open a prompt first, and some older phones ignore hidden networks until Bluetooth or location is on. That is the phone, not the code.\n\n## Changing the password\n\nA Wi-Fi code is static. Change the router password and every printed code stops working. Keep the source file or a note with the SSID and security type so you can make a replacement without guessing. The password itself is not saved by this site, so keep it somewhere you control.\n\n## Print and place it\n\nUse **Download SVG** for a printed sign or **Download PNG** at 1024 pixels or more for a screen. Keep four modules of quiet zone around the code and test the print at full size. The [print guide](/guides/print-a-qr-code) covers size and contrast.\n\n> A guest network with a rotating password is the safe version of this idea. The code leaks the password by design, so give it a password you are willing to publish.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or read about [adding a logo](/guides/qr-code-with-a-logo)."
+        "title": "Créer un QR code Wi-Fi",
+        "description": "Laissez vos invités rejoindre le réseau sans taper de mot de passe. Réglez le SSID, le type de sécurité et l’indicateur de réseau masqué, puis pesez qui peut lire le code.",
+        "body": "Un code Wi-Fi évite à un invité d’épeler un mot de passe écrit sur un carton. Le téléphone lit le nom du réseau et le mot de passe dans le motif et propose de s’y connecter. Les mêmes données sont lisibles par quiconque a un appareil photo : décidez donc où le code a sa place avant de l’imprimer.\n\n## Quiconque le scanne peut lire le mot de passe\n\nLe mot de passe est stocké en clair dans la charge Wi-Fi du code. Pas de chiffrement, pas de vérification de compte. N’importe quelle application de scan, y compris celles qui affichent le contenu brut au lieu de se connecter, le montrera.\n\nTraitez le code imprimé comme un mot de passe écrit au mur. Placez-le là où les invités sont déjà : une table, une salle, un comptoir. Gardez-le loin d’une vitrine si le réseau est celui que vos propres appareils utilisent. Si le code ne sert qu’aux visiteurs, créez un réseau invité et imprimez un code pour celui-là.\n\n## Remplir les détails du réseau\n\nOuvrez l’onglet **Wi-Fi**. Les champs correspondent à la charge Wi-Fi standard :\n\n- **Nom du réseau (SSID)** doit correspondre exactement. Les espaces et les majuscules comptent.\n- **Sécurité** est WPA / WPA2 / WPA3 pour presque tout routeur actuel. Choisissez WEP seulement pour du vieux matériel, et Open, sans mot de passe pour un réseau sans mot de passe.\n- **Mot de passe** est celui du réseau, pas celui d’administration du routeur.\n- **Ce réseau est masqué** ajoute l’indicateur masqué. Cela ne rend pas le réseau plus sûr et ne permet pas à un téléphone de trouver un réseau hors de portée.\n\nL’encodeur échappe les caractères qui casseraient la charge : barre oblique inverse, point-virgule, virgule, deux-points et guillemet double. Un mot de passe qui les contient fonctionne quand même, mais testez-le sur un téléphone avant d’imprimer cent cartons.\n\n## Le tester sur les deux types de téléphone\n\nScannez l’aperçu avec un iPhone et avec un téléphone Android. Les deux doivent afficher le nom du réseau et proposer de le rejoindre sans rien vous demander de taper. Si l’un se connecte et pas l’autre, le type de sécurité est la cause habituelle. Changez-le et scannez à nouveau.\n\nC’est l’application du téléphone qui fait la connexion. Certains appareils photo Android ouvrent d’abord une invite, et certains téléphones plus anciens ignorent les réseaux masqués tant que le Bluetooth ou la localisation sont éteints. C’est le téléphone, pas le code.\n\n## Changer le mot de passe\n\nUn code Wi-Fi est statique. Changez le mot de passe du routeur et tous les codes imprimés cessent de fonctionner. Gardez le fichier source ou une note avec le SSID et le type de sécurité pour refaire un code sans deviner. Le mot de passe lui-même n’est pas enregistré par ce site : gardez-le là où vous le contrôlez.\n\n## Imprimer et placer\n\nUtilisez **Télécharger le SVG** pour un panneau imprimé, ou **Télécharger le PNG** à 1024 pixels ou plus pour un écran. Gardez quatre modules de zone de silence autour du code et testez l’impression en taille réelle. Le [guide d’impression](/guides/print-a-qr-code) traite de la taille et du contraste.\n\n> Un réseau invité avec un mot de passe qui tourne est la version sûre de cette idée. Le code divulgue le mot de passe par construction : donnez-lui un mot de passe que vous acceptez de publier.\n\nEnsuite : [imprimer un QR code qui se scanne](/guides/print-a-qr-code), ou lire comment [ajouter un logo](/guides/qr-code-with-a-logo)."
       },
       "qr-code-with-a-logo": {
-        "title": "Put a logo in a QR code",
-        "description": "Add a logo without breaking the scan. How error correction, logo size and the quiet zone interact, and what to check before exporting.",
-        "body": "A logo in the middle of a QR code works because the format stores spare data for recovery. Cover too much of the pattern and a scanner has nothing left to read. The safe range is narrower than it looks.\n\n## How the recovery works\n\nError correction adds redundant data so a scanner can rebuild damaged modules. The four levels recover roughly 7%, 15%, 25% and 30% of the code. With a logo in place, the tool switches to H, the 30% level, when error correction is set to Auto.\n\nThat 30% is a budget, not free space. It also has to cover print defects, glare and a camera at an angle. A logo that uses the whole budget leaves nothing for the real world.\n\n## Add the file\n\nOpen **Style and size**, then **Choose image**. PNG, JPEG, SVG and WebP are accepted, up to 4 MB. The file is read in your browser with the FileReader API and held in memory as a data URL. It is not uploaded, and it is not saved with your style preferences: reload the page and the logo is gone.\n\nA square image with a transparent background gives the cleanest result. The size slider runs from 10% to 25% of the code width.\n\n## Keep the logo small\n\nThe check panel calculates the covered area from the logo box and its shape. Above 15% it warns that the logo is large. Above 22% it reports an error and says to keep the logo under 20%. Use the error as a hard stop and the warning as a reason to scan with more phones.\n\nThe backing shape matters. A circle covers less than a square of the same width, so the same slider value is slightly safer with **Circle backing** than with **Rounded backing**. **No backing** leaves the modules visible behind the logo, which only works for a logo with a transparent background.\n\n## Contrast and the quiet zone\n\nA logo does not excuse low contrast. Dark modules on a light background scan best. The panel tests both stops of a gradient against the background and reports an error under 3:1 and a warning under 4.5:1.\n\nKeep the quiet zone at four modules. The slider goes to zero, and a code printed without that margin can fail even when the rest of the pattern is perfect. The check panel reports an error below two modules.\n\n## Test the export, not the preview\n\nDownload the PNG or SVG and open the downloaded file, then scan that. The preview and the export use the same scene, but scanning the file catches a wrong size choice. For print, take the SVG and check that the logo is embedded rather than linked.\n\nScan with at least two phones, one held close and one at arm's length. If either hesitates, shrink the logo by a few percent and scan again.\n\n> The logo is decoration on top of a data format. If the code has to scan first time, use a smaller logo or none at all.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or go back to [making a link code](/guides/qr-code-for-a-link)."
+        "title": "Mettre un logo dans un QR code",
+        "description": "Ajoutez un logo sans casser le scan. Comment la correction d’erreur, la taille du logo et la zone de silence interagissent, et ce qu’il faut vérifier avant l’export.",
+        "body": "Un logo au centre d’un QR code fonctionne parce que le format stocke des données de secours. Couvrez trop du motif et le lecteur n’a plus rien à lire. La plage sûre est plus étroite qu’elle n’en a l’air.\n\n## Comment marche la récupération\n\nLa correction d’erreur ajoute des données redondantes pour qu’un lecteur puisse reconstruire des modules abîmés. Les quatre niveaux récupèrent environ 7 %, 15 %, 25 % et 30 % du code. Avec un logo en place, l’outil passe à H, le niveau de 30 %, quand la correction d’erreur est sur Auto.\n\nCes 30 % sont un budget, pas de la place gratuite. Il doit aussi couvrir les défauts d’impression, les reflets et un appareil photo en biais. Un logo qui consomme tout le budget ne laisse rien pour la réalité.\n\n## Ajouter le fichier\n\nOuvrez **Style et taille**, puis **Choisir une image**. PNG, JPEG, SVG et WebP sont acceptés, jusqu’à 4 Mo. Le fichier est lu dans votre navigateur avec l’API FileReader et gardé en mémoire sous forme de data URL. Il n’est pas envoyé et n’est pas enregistré avec vos préférences de style : rechargez la page et le logo disparaît.\n\nUne image carrée sur fond transparent donne le résultat le plus net. Le curseur de taille va de 10 % à 25 % de la largeur du code.\n\n## Garder le logo petit\n\nLe panneau de contrôle calcule la surface couverte à partir du cadre du logo et de sa forme. Au-delà de 15 %, il avertit que le logo est grand. Au-delà de 22 %, il signale une erreur et conseille de rester sous 20 %. Prenez l’erreur comme un arrêt net et l’avertissement comme une raison de scanner avec plus de téléphones.\n\nLa forme du fond compte. Un cercle couvre moins qu’un carré de même largeur : à valeur égale du curseur, **Fond circulaire** est donc un peu plus sûr que **Fond arrondi**. **Sans fond** laisse les modules visibles derrière le logo, ce qui ne marche qu’avec un logo sur fond transparent.\n\n## Contraste et zone de silence\n\nUn logo ne dispense pas d’un bon contraste. Des modules sombres sur fond clair se scannent le mieux. Le panneau teste les deux extrémités d’un dégradé sur le fond et signale une erreur sous 3:1 et un avertissement sous 4,5:1.\n\nGardez la zone de silence à quatre modules. Le curseur va jusqu’à zéro, et un code imprimé sans cette marge peut échouer même si le reste du motif est parfait. Le panneau signale une erreur sous deux modules.\n\n## Tester l’export, pas l’aperçu\n\nTéléchargez le PNG ou le SVG, ouvrez le fichier téléchargé, puis scannez-le. L’aperçu et l’export utilisent la même scène, mais scanner le fichier attrape un mauvais choix de taille. Pour l’impression, prenez le SVG et vérifiez que le logo est intégré et non lié.\n\nScannez avec au moins deux téléphones, l’un tenu de près et l’autre à bout de bras. Si l’un hésite, réduisez le logo de quelques pour cent et scannez à nouveau.\n\n> Le logo est une décoration posée sur un format de données. Si le code doit scanner du premier coup, prenez un logo plus petit ou pas de logo.\n\nEnsuite : [imprimer un QR code qui se scanne](/guides/print-a-qr-code), ou revenir à [la création d’un code pour un lien](/guides/qr-code-for-a-link)."
       },
       "print-a-qr-code": {
-        "title": "Print a QR code that scans",
-        "description": "Choose SVG or PNG, size it for the distance people will scan from, and check contrast and quiet zone before the printer runs.",
-        "body": "A code that scans on screen can still fail on paper. Printers soften edges, shrink the layout and add a sheen that reflects a phone flash. Size, contrast and the quiet zone are what decide whether the printed version works.\n\n## Choose SVG or PNG\n\n**SVG** is the vector export. It scales to any physical size without losing the sharp module edges, so it is the better choice for a printer, a sign shop or a designer. Send the SVG as a file, not a screenshot of it.\n\n**PNG** is a bitmap at 512, 1024, 2048 or 4096 pixels. Use it when the printer or the layout tool cannot take SVG. The check panel warns when the selected size gives fewer than four pixels per module.\n\nA 4 cm code printed at 300 dpi needs about 472 pixels across. At 1024 pixels you have room to spare. Do not print a 512 pixel file at 10 cm and expect sharp edges.\n\n## Size it for the distance\n\nThe rough rule from sign work: the code should be about one tenth of the distance it will be scanned from. A code read from 30 cm needs to be around 3 cm across. A poster read from three metres needs about 30 cm.\n\nFor a phone held close, do not go below 2 cm across. That is the practical floor for a clean print, and a dense code needs more.\n\n## Keep the quiet zone\n\nThe quiet zone is the empty border around the pattern. Four modules is the safe minimum. The margin slider in **Style and size** controls it, and the check panel reports an error below two modules.\n\nWhen you place the code in a layout, do not crop the border to make it fit. Give it its own white box, and keep other text and graphics outside that box.\n\n## Use dark modules on a light background\n\nScanners expect dark modules on a light surface. A light code on a dark background looks good and fails on a fair number of phones. If the design needs a dark panel, put the code on a white patch inside it.\n\nAvoid gradients behind the code and low contrast between the two colours. A gradient inside the modules is supported, but the panel tests both ends of it for contrast.\n\n## Pick the right surface\n\nMatte paper scans better than gloss. A laminated sign under a downlight can throw glare straight into the camera. If the sign is outdoors, keep the code out of direct sun and make it larger than the indoor version.\n\nPlace it where someone can stand square to it. A code on a curved surface or at a steep angle is harder to read, and a code behind glass adds a reflection.\n\n## Test the print, not the screen\n\nPrint one copy at 100% and scan it with two phones. Check the paper version at the distance people will actually use, not with the phone pressed against the page. If the print is being scaled by the printer dialog, turn that off: a code printed at 90% has thinner modules and a smaller quiet zone than the one you checked.\n\nOnly then run the full batch. A failed print run is more expensive than one test sheet.\n\n> The checks panel measures the file. The test sheet measures the printer. Do both before a large order.\n\nNext: [add a logo](/guides/qr-code-with-a-logo) if the code needs a mark, or go back to [making a link code](/guides/qr-code-for-a-link)."
+        "title": "Imprimer un QR code qui se scanne",
+        "description": "Choisissez SVG ou PNG, dimensionnez pour la distance de lecture et vérifiez le contraste et la zone de silence avant que l’imprimeur démarre.",
+        "body": "Un code qui se scanne à l’écran peut échouer sur papier. Les imprimeurs adoucissent les bords, réduisent la mise en page et ajoutent un brillant qui renvoie le flash du téléphone. La taille, le contraste et la zone de silence décident si la version imprimée fonctionne.\n\n## Choisir SVG ou PNG\n\n**SVG** est l’export vectoriel. Il s’adapte à n’importe quelle taille physique sans perdre la netteté des modules : c’est le meilleur choix pour un imprimeur, un atelier d’enseignes ou un graphiste. Envoyez le fichier SVG, pas une capture d’écran.\n\n**PNG** est une image bitmap à 512, 1024, 2048 ou 4096 pixels. Utilisez-la quand l’imprimeur ou l’outil de mise en page ne prend pas le SVG. Le panneau de contrôle avertit quand la taille choisie donne moins de quatre pixels par module.\n\nUn code de 4 cm imprimé à 300 dpi demande environ 472 pixels de large. À 1024 pixels, vous avez de la marge. N’imprimez pas un fichier de 512 pixels sur 10 cm en espérant des bords nets.\n\n## Dimensionner pour la distance\n\nLa règle approximative du métier : le code doit faire environ un dixième de la distance depuis laquelle on le scanne. Un code lu à 30 cm doit faire environ 3 cm de large. Une affiche lue à trois mètres demande environ 30 cm.\n\nPour un téléphone tenu de près, ne descendez pas sous 2 cm de large. C’est le plancher pratique pour une impression propre, et un code dense demande plus.\n\n## Garder la zone de silence\n\nLa zone de silence est la bordure vide autour du motif. Quatre modules est le minimum sûr. Le curseur de marge dans **Style et taille** la contrôle, et le panneau signale une erreur sous deux modules.\n\nQuand vous placez le code dans une mise en page, ne rognez pas la bordure pour le faire entrer. Donnez-lui sa propre zone blanche et gardez textes et graphiques en dehors.\n\n## Des modules sombres sur fond clair\n\nLes lecteurs attendent des modules sombres sur une surface claire. Un code clair sur fond sombre est joli et échoue sur un bon nombre de téléphones. Si la maquette exige un fond sombre, placez le code sur une pastille blanche à l’intérieur.\n\nÉvitez les dégradés derrière le code et le faible contraste entre les deux couleurs. Un dégradé dans les modules est pris en charge, mais le panneau teste ses deux extrémités.\n\n## Choisir la bonne surface\n\nLe papier mat se scanne mieux que le brillant. Un panneau plastifié sous un spot peut renvoyer un reflet droit dans l’appareil photo. En extérieur, gardez le code hors du soleil direct et faites-le plus grand que la version intérieure.\n\nPlacez-le là où quelqu’un peut se tenir bien en face. Un code sur une surface courbe ou très inclinée se lit moins bien, et un code derrière une vitre ajoute un reflet.\n\n## Tester l’impression, pas l’écran\n\nImprimez un exemplaire à 100 % et scannez-le avec deux téléphones. Testez la version papier à la distance réelle d’usage, pas avec le téléphone collé à la feuille. Si la boîte d’impression met le document à l’échelle, désactivez cette option : un code imprimé à 90 % a des modules plus fins et une zone de silence plus petite que ce que vous avez vérifié.\n\nLancez ensuite le tirage complet. Un tirage raté coûte plus cher qu’une feuille de test.\n\n> Le panneau mesure le fichier. La feuille de test mesure l’imprimeur. Faites les deux avant une grosse commande.\n\nEnsuite : [ajouter un logo](/guides/qr-code-with-a-logo) si le code a besoin d’une marque, ou revenir à [la création d’un code pour un lien](/guides/qr-code-for-a-link)."
       }
     }
   },
   "tool": {
-    "tablistLabel": "What the QR code should contain",
+    "tablistLabel": "Contenu du QR code",
     "tabs": {
-      "url": "Website",
-      "text": "Text",
+      "url": "Site web",
+      "text": "Texte",
       "wifi": "Wi-Fi",
       "vcard": "Contact",
-      "email": "Email",
+      "email": "E-mail",
       "sms": "SMS",
-      "phone": "Phone",
-      "geo": "Location",
-      "event": "Event"
+      "phone": "Téléphone",
+      "geo": "Lieu",
+      "event": "Événement"
     },
-    "errorTooMuch": "That is too much data for one QR code. Shorten the text or use a link.",
+    "errorTooMuch": "C’est trop de données pour un seul QR code. Raccourcissez le texte ou utilisez un lien.",
     "meta": {
       "version": "Version {version}",
       "modules": "{count} × {count} modules",
       "ecl": "EC {ecl}",
-      "autoLowered": "(auto-lowered to fit)",
+      "autoLowered": "(réduit automatiquement pour tenir)",
       "join": " · "
     },
     "status": {
-      "imageFailed": "The browser could not create the image.",
-      "copyUnsupported": "Copying images is not supported in this browser. Use Download PNG.",
-      "copied": "Copied to clipboard.",
-      "clipboardBlocked": "The browser blocked the clipboard. Use Download PNG instead.",
-      "notImage": "That file is not an image.",
-      "logoTooBig": "Keep the logo under 4 MB.",
-      "logoAdded": "Logo added.",
-      "imageUnreadable": "That image could not be read."
+      "imageFailed": "Le navigateur n’a pas pu créer l’image.",
+      "copyUnsupported": "La copie d’images n’est pas prise en charge par ce navigateur. Utilisez Télécharger le PNG.",
+      "copied": "Copié dans le presse-papiers.",
+      "clipboardBlocked": "Le navigateur a bloqué le presse-papiers. Utilisez plutôt Télécharger le PNG.",
+      "notImage": "Ce fichier n’est pas une image.",
+      "logoTooBig": "Gardez le logo sous 4 Mo.",
+      "logoAdded": "Logo ajouté.",
+      "imageUnreadable": "Cette image n’a pas pu être lue."
     },
-    "logoNone": "No logo",
+    "logoNone": "Sans logo",
     "filePrefix": "qr",
     "url": {
-      "label": "Website address",
+      "label": "Adresse du site",
       "placeholder": "https://example.com",
-      "hintBefore": "A domain works too. ",
+      "hintBefore": "Un domaine suffit aussi. ",
       "hintExample": "example.com",
-      "hintMiddle": " becomes ",
+      "hintMiddle": " devient ",
       "hintUrl": "https://example.com"
     },
     "text": {
-      "label": "Text",
-      "placeholder": "Any text: a coupon code, a note, a serial number",
-      "hint": "Up to about 1,200 characters. Very long text creates a dense code that needs a larger print."
+      "label": "Texte",
+      "placeholder": "N’importe quel texte : un code promo, une note, un numéro de série",
+      "hint": "Jusqu’à environ 1 200 caractères. Un texte très long crée un code dense qui demande une impression plus grande."
     },
     "wifi": {
-      "ssid": "Network name (SSID)",
+      "ssid": "Nom du réseau (SSID)",
       "ssidPlaceholder": "Cafe Guest",
-      "security": "Security",
+      "security": "Sécurité",
       "securityWpa": "WPA / WPA2 / WPA3",
       "securityWep": "WEP",
-      "securityOpen": "Open, no password",
-      "password": "Password",
-      "passwordPlaceholder": "Password",
-      "hidden": "This network is hidden"
+      "securityOpen": "Ouvert, sans mot de passe",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Mot de passe",
+      "hidden": "Ce réseau est masqué"
     },
     "vcard": {
-      "firstName": "First name",
-      "lastName": "Last name",
-      "company": "Company",
-      "jobTitle": "Job title",
-      "phone": "Phone",
-      "email": "Email",
-      "website": "Website",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "company": "Société",
+      "jobTitle": "Fonction",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "website": "Site web",
       "websitePlaceholder": "example.com",
-      "address": "Address",
+      "address": "Adresse",
       "note": "Note",
-      "notePlaceholder": "Anything the contact should know"
+      "notePlaceholder": "Tout ce que le contact devrait savoir"
     },
     "email": {
-      "to": "Send to",
+      "to": "Destinataire",
       "toPlaceholder": "hello@example.com",
-      "subject": "Subject",
+      "subject": "Objet",
       "message": "Message",
-      "messagePlaceholder": "The email body"
+      "messagePlaceholder": "Le corps de l’e-mail"
     },
     "sms": {
-      "number": "Phone number",
+      "number": "Numéro de téléphone",
       "numberPlaceholder": "+1 555 0100",
       "message": "Message",
-      "messagePlaceholder": "Pre-filled text message"
+      "messagePlaceholder": "SMS prérempli"
     },
     "phone": {
-      "number": "Phone number",
+      "number": "Numéro de téléphone",
       "numberPlaceholder": "+1 555 0100",
-      "hint": "Scanning opens the dialler with the number filled in. It does not call on its own."
+      "hint": "Le scan ouvre le composeur avec le numéro rempli. Il n’appelle pas tout seul."
     },
     "geo": {
       "lat": "Latitude",
       "latPlaceholder": "48.8584",
       "lng": "Longitude",
       "lngPlaceholder": "2.2945",
-      "hint": "Tip: right-click a spot in Google Maps to copy its coordinates."
+      "hint": "Astuce : faites un clic droit sur un point dans Google Maps pour copier ses coordonnées."
     },
     "event": {
-      "name": "Event name",
-      "namePlaceholder": "Launch party",
-      "start": "Starts",
-      "end": "Ends (optional)",
-      "location": "Location",
+      "name": "Nom de l’événement",
+      "namePlaceholder": "Soirée de lancement",
+      "start": "Début",
+      "end": "Fin (facultatif)",
+      "location": "Lieu",
       "locationPlaceholder": "The Old Print Works, London",
       "description": "Description",
-      "descriptionPlaceholder": "What is happening"
+      "descriptionPlaceholder": "Ce qui se passe"
     },
     "style": {
-      "summary": "Style and size",
-      "errorCorrection": "Error correction",
-      "eclAuto": "Auto (recommended)",
-      "eclL": "L, 7% recovery",
-      "eclM": "M, 15%",
-      "eclQ": "Q, 25%",
-      "eclH": "H, 30%, best for logos",
-      "quietZone": "Quiet zone",
-      "moduleShape": "Module shape",
-      "moduleSquare": "Square",
-      "moduleRounded": "Rounded",
-      "moduleDots": "Dots",
-      "cornerShape": "Corner shape",
-      "cornerSquare": "Square",
-      "cornerRounded": "Rounded",
-      "cornerCircle": "Circle",
-      "codeColour": "Code colour",
-      "background": "Background",
-      "gradient": "Gradient code",
-      "gradientTo": "Gradient second colour",
-      "gradientAngle": "Gradient angle",
+      "summary": "Style et taille",
+      "errorCorrection": "Correction d’erreur",
+      "eclAuto": "Auto (recommandé)",
+      "eclL": "L, 7 % de récupération",
+      "eclM": "M, 15 %",
+      "eclQ": "Q, 25 %",
+      "eclH": "H, 30 %, idéal avec un logo",
+      "quietZone": "Zone de silence",
+      "moduleShape": "Forme des modules",
+      "moduleSquare": "Carré",
+      "moduleRounded": "Arrondi",
+      "moduleDots": "Points",
+      "cornerShape": "Forme des coins",
+      "cornerSquare": "Carré",
+      "cornerRounded": "Arrondi",
+      "cornerCircle": "Cercle",
+      "codeColour": "Couleur du code",
+      "background": "Fond",
+      "gradient": "Code en dégradé",
+      "gradientTo": "Seconde couleur du dégradé",
+      "gradientAngle": "Angle du dégradé",
       "logo": "Logo",
-      "chooseImage": "Choose image",
-      "remove": "Remove",
-      "logoSize": "Logo size",
-      "logoShape": "Logo background shape",
-      "logoRounded": "Rounded backing",
-      "logoCircle": "Circle backing",
-      "logoNone": "No backing",
-      "presets": "Presets",
-      "presetClassic": "Classic",
-      "presetPaper": "Paper",
+      "chooseImage": "Choisir une image",
+      "remove": "Retirer",
+      "logoSize": "Taille du logo",
+      "logoShape": "Forme du fond du logo",
+      "logoRounded": "Fond arrondi",
+      "logoCircle": "Fond circulaire",
+      "logoNone": "Sans fond",
+      "presets": "Préréglages",
+      "presetClassic": "Classique",
+      "presetPaper": "Papier",
       "presetViolet": "Violet"
     },
     "preview": {
-      "label": "Preview and download",
-      "pngSize": "PNG size",
-      "downloadPng": "Download PNG",
-      "downloadSvg": "Download SVG",
-      "copyImage": "Copy image"
+      "label": "Aperçu et téléchargement",
+      "pngSize": "Taille du PNG",
+      "downloadPng": "Télécharger le PNG",
+      "downloadSvg": "Télécharger le SVG",
+      "copyImage": "Copier l’image"
     },
     "checks": {
-      "contrastError": "Contrast is too low. Increase the difference between the code and the background.",
-      "contrastWarn": "Contrast is low. Darker modules or a lighter background scan better.",
-      "quietError": "Leave at least a 4-module quiet zone or scanners may not find the code.",
-      "quietWarn": "A 4-module quiet zone is the safe minimum for print.",
-      "logoError": "The logo covers too much of the code. Keep it under 20%.",
-      "logoWarn": "The logo is large. Use error correction H and test with several phones.",
-      "logoEcl": "A logo needs error correction H. Set it to auto or H.",
-      "roundedModules": "Dense code with rounded modules can be hard to scan. Try square modules.",
-      "smallExport": "This export is small for the number of modules. Choose a larger PNG.",
-      "sample": "This is a sample. Add your own content above.",
-      "ok": "Looks good. Test it with two different phones before printing."
+      "contrastError": "Le contraste est trop faible. Augmentez la différence entre le code et le fond.",
+      "contrastWarn": "Le contraste est faible. Des modules plus sombres ou un fond plus clair se scannent mieux.",
+      "quietError": "Laissez une zone de silence d’au moins 4 modules, sinon les lecteurs risquent de ne pas trouver le code.",
+      "quietWarn": "Une zone de silence de 4 modules est le minimum sûr pour l’impression.",
+      "logoError": "Le logo couvre trop du code. Gardez-le sous 20 %.",
+      "logoWarn": "Le logo est grand. Utilisez la correction d’erreur H et testez avec plusieurs téléphones.",
+      "logoEcl": "Un logo demande la correction d’erreur H. Réglez-la sur auto ou H.",
+      "roundedModules": "Un code dense avec des modules arrondis peut être difficile à scanner. Essayez des modules carrés.",
+      "smallExport": "Cet export est petit pour le nombre de modules. Choisissez un PNG plus grand.",
+      "sample": "Ceci est un exemple. Ajoutez votre propre contenu ci-dessus.",
+      "ok": "Ça a l’air bon. Testez avec deux téléphones différents avant d’imprimer."
     },
     "describe": {
-      "url": "QR code linking to {value}",
-      "urlFallback": "a website",
-      "text": "QR code containing text",
-      "wifi": "QR code that joins the Wi-Fi network {value}",
-      "vcard": "QR code with the contact card",
-      "vcardNamed": "QR code with the contact card for {value}",
-      "email": "QR code that opens an email draft",
-      "sms": "QR code that opens a text message",
-      "phone": "QR code that dials a phone number",
-      "geo": "QR code that opens a map location",
-      "event": "QR code that adds the event {value} to a calendar",
+      "url": "QR code vers {value}",
+      "urlFallback": "un site web",
+      "text": "QR code contenant du texte",
+      "wifi": "QR code pour rejoindre le réseau Wi-Fi {value}",
+      "vcard": "QR code avec la carte de visite",
+      "vcardNamed": "QR code avec la carte de visite de {value}",
+      "email": "QR code qui ouvre un brouillon d’e-mail",
+      "sms": "QR code qui ouvre un SMS",
+      "phone": "QR code qui compose un numéro de téléphone",
+      "geo": "QR code qui ouvre un lieu sur une carte",
+      "event": "QR code qui ajoute l’événement {value} à un agenda",
       "fallback": "QR code"
     }
   }

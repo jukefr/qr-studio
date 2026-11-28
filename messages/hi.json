@@ -1,448 +1,448 @@
 {
   "common": {
-    "skipToContent": "Skip to content",
-    "mainNavLabel": "Main",
+    "skipToContent": "मुख्य सामग्री पर जाएँ",
+    "mainNavLabel": "मुख्य",
     "nav": {
-      "home": "Home",
-      "guides": "Guides",
-      "faq": "FAQ",
-      "about": "About",
-      "privacy": "Privacy",
-      "terms": "Terms",
-      "contact": "Contact"
+      "home": "होम",
+      "guides": "गाइड",
+      "faq": "सामान्य प्रश्न",
+      "about": "परिचय",
+      "privacy": "गोपनीयता",
+      "terms": "शर्तें",
+      "contact": "संपर्क"
     },
     "footer": {
-      "product": "Product",
-      "site": "Site",
-      "tagline": "Free QR codes made in your browser.",
+      "product": "उत्पाद",
+      "site": "साइट",
+      "tagline": "मुफ़्त क्यूआर कोड, आपके ब्राउज़र में बने।",
       "github": "GitHub",
-      "builtWith": "Built with Bun, Next.js and Bulma"
+      "builtWith": "Bun, Next.js और Bulma से बना"
     },
-    "languageLabel": "Language",
-    "advertisement": "Advertisement",
-    "allGuides": "All guides",
+    "languageLabel": "भाषा",
+    "advertisement": "विज्ञापन",
+    "allGuides": "सभी गाइड",
     "consent": {
-      "label": "Advertising cookies",
-      "body": "This site shows ads to stay free. Ads may set cookies.",
-      "decline": "No ads",
-      "accept": "Accept"
+      "label": "विज्ञापन कुकीज़",
+      "body": "यह साइट मुफ़्त रहने के लिए विज्ञापन दिखाती है। विज्ञापन कुकीज़ सेट कर सकते हैं।",
+      "decline": "विज्ञापन नहीं",
+      "accept": "स्वीकार करें"
     }
   },
   "home": {
     "meta": {
-      "title": "QR Studio · Free QR codes made in your browser.",
-      "description": "Make a QR code for a link, Wi-Fi, a contact card, email, SMS, a map or a calendar event. Style it, add a logo, download PNG or SVG. Nothing is uploaded."
+      "title": "QR Studio · मुफ़्त क्यूआर कोड, आपके ब्राउज़र में बने।",
+      "description": "लिंक, वाई-फ़ाई, संपर्क कार्ड, ईमेल, SMS, नक्शे या कैलेंडर इवेंट के लिए क्यूआर कोड बनाएँ। स्टाइल चुनें, लोगो लगाएँ, PNG या SVG डाउनलोड करें। कुछ भी अपलोड नहीं होता।"
     },
     "hero": {
-      "eyebrow": "Client-side QR codes",
-      "title": "QR codes that {emphasis}.",
-      "emphasis": "keep working",
-      "lede": "Make one for a link, a Wi-Fi network, a contact card, an email, a text, a phone number, a map pin or a calendar event. Your browser builds the code, so nothing is uploaded."
+      "eyebrow": "ब्राउज़र में बने क्यूआर कोड",
+      "title": "ऐसे क्यूआर कोड जो {emphasis}।",
+      "emphasis": "काम करते रहें",
+      "lede": "लिंक, वाई-फ़ाई नेटवर्क, संपर्क कार्ड, ईमेल, मैसेज, फ़ोन नंबर, नक्शे पर जगह या कैलेंडर इवेंट के लिए कोड बनाएँ। कोड आपका ब्राउज़र बनाता है, इसलिए कुछ भी अपलोड नहीं होता।"
     },
-    "toolSectionLabel": "QR code generator",
+    "toolSectionLabel": "क्यूआर कोड जनरेटर",
     "device": {
-      "title": "Made on your device",
-      "description": "The tool runs in the browser. There is no queue, no account and no upload.",
+      "title": "आपके डिवाइस पर बना",
+      "description": "यह टूल ब्राउज़र में चलता है। कोई कतार नहीं, कोई खाता नहीं और कोई अपलोड नहीं।",
       "cells": [
         {
           "label": "01",
-          "title": "Nothing leaves the page",
-          "body": "JavaScript builds the matrix from what you type. Wi-Fi passwords, contact cards and links never reach a server."
+          "title": "कुछ भी पेज से बाहर नहीं जाता",
+          "body": "JavaScript आपके टाइप किए हुए से मैट्रिक्स बनाता है। वाई-फ़ाई पासवर्ड, संपर्क कार्ड और लिंक किसी सर्वर तक नहीं पहुँचते।"
         },
         {
           "label": "02",
-          "title": "Static, not rented",
-          "body": "There is no redirect service between the code and its destination. Print it once and it keeps working as long as the link or number behind it exists."
+          "title": "स्थिर, किराए पर नहीं",
+          "body": "कोड और उसकी मंज़िल के बीच कोई रीडायरेक्ट सेवा नहीं है। एक बार छापें और जब तक उसके पीछे का लिंक या नंबर मौजूद है, कोड चलता रहेगा।"
         },
         {
           "label": "03",
-          "title": "Files for screen and print",
-          "body": "Download SVG for a printer or PNG from 512 to 4096 pixels. Colours, gradients and a logo are included, with no watermark."
+          "title": "स्क्रीन और प्रिंट, दोनों के लिए फ़ाइलें",
+          "body": "प्रिंटर के लिए SVG डाउनलोड करें या 512 से 4096 पिक्सेल तक PNG। रंग, ग्रेडिएंट और लोगो शामिल हैं, बिना वॉटरमार्क।"
         }
       ]
     },
     "checks": {
-      "title": "Checks before you download",
-      "description": "The check panel computes these from the same numbers the export uses.",
+      "title": "डाउनलोड से पहले जाँच",
+      "description": "जाँच पैनल इन्हें उन्हीं आँकड़ों से निकालता है जिनसे एक्सपोर्ट बनता है।",
       "cells": [
         {
-          "label": "Contrast",
-          "title": "Modules against background",
-          "body": "Under 3:1 is an error. Between 3:1 and 4.5:1 is a warning. Both stops of a gradient are tested."
+          "label": "कंट्रास्ट",
+          "title": "मॉड्यूल और बैकग्राउंड",
+          "body": "3:1 से कम त्रुटि है। 3:1 से 4.5:1 के बीच चेतावनी है। ग्रेडिएंट के दोनों सिरे जाँचे जाते हैं।"
         },
         {
-          "label": "Quiet zone",
-          "title": "Space around the code",
-          "body": "Four modules of empty space is the safe minimum. At two or fewer, a scanner can miss the code entirely."
+          "label": "क्वाइट ज़ोन",
+          "title": "कोड के चारों ओर जगह",
+          "body": "चार मॉड्यूल की खाली जगह सुरक्षित न्यूनतम है। दो या उससे कम पर स्कैनर कोड पूरी तरह चूक सकता है।"
         },
         {
-          "label": "Logo",
-          "title": "Error correction and coverage",
-          "body": "Adding a logo switches the code to error correction H when the setting is on Auto. The panel also checks how much of the code the logo box covers."
+          "label": "लोगो",
+          "title": "त्रुटि सुधार और कवरेज",
+          "body": "लोगो जोड़ने पर, जब सेटिंग ऑटो पर हो, कोड त्रुटि सुधार H पर चला जाता है। पैनल यह भी जाँचता है कि लोगो का बॉक्स कोड का कितना हिस्सा ढकता है।"
         },
         {
-          "label": "Export",
-          "title": "Pixels per module",
-          "body": "A larger PNG is not automatically a better print. The check compares the file size with the module count and warns when each module gets less than four pixels."
+          "label": "एक्सपोर्ट",
+          "title": "प्रति मॉड्यूल पिक्सेल",
+          "body": "बड़ा PNG अपने आप बेहतर प्रिंट नहीं होता। जाँच फ़ाइल के आकार की तुलना मॉड्यूल की संख्या से करती है और चेतावनी देती है जब हर मॉड्यूल को चार पिक्सेल से कम मिलते हैं।"
         }
       ]
     },
     "guides": {
-      "title": "Before you print",
-      "description": "Four guides on the choices that decide whether a code scans."
+      "title": "छापने से पहले",
+      "description": "चार गाइड उन फ़ैसलों पर जो तय करते हैं कि कोड स्कैन होगा या नहीं।"
     },
     "faq": {
-      "title": "Questions that come up",
-      "description": "Short answers about expiry, privacy and the reasons a code fails to scan.",
+      "title": "अक्सर आने वाले सवाल",
+      "description": "समय-सीमा, गोपनीयता और कोड स्कैन न होने के कारणों पर छोटे जवाब।",
       "items": [
         {
-          "q": "Do the QR codes expire?",
-          "a": "No. The data is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists."
+          "q": "क्या क्यूआर कोड की कोई समय-सीमा होती है?",
+          "a": "नहीं। जानकारी पैटर्न में ही रखी होती है। कोई रीडायरेक्ट सेवा नहीं है और कोई खाता नहीं, इसलिए जब तक उसके पीछे का पेज, नंबर या नेटवर्क मौजूद है, कोड काम करता रहता है।"
         },
         {
-          "q": "Is anything uploaded?",
-          "a": "No. JavaScript generates the SVG and PNG on your device. The page keeps only your colour and shape preferences in local storage. Form fields are not saved."
+          "q": "क्या कुछ अपलोड होता है?",
+          "a": "नहीं। SVG और PNG आपके डिवाइस पर JavaScript बनाता है। पेज सिर्फ़ आपके रंग और आकार की पसंद local storage में रखता है। फ़ॉर्म के खाने सहेजे नहीं जाते।"
         },
         {
-          "q": "Why does a code stop scanning?",
-          "a": "Usually contrast, size or the quiet zone. Use dark modules on a light background, leave four modules of space around the code, and print it large enough for the distance. The checks list warns before you download."
+          "q": "कोड स्कैन होना क्यों बंद हो जाता है?",
+          "a": "आम तौर पर कंट्रास्ट, आकार या क्वाइट ज़ोन की वजह से। हल्के बैकग्राउंड पर गहरे मॉड्यूल रखें, कोड के चारों ओर चार मॉड्यूल की जगह छोड़ें और दूरी के हिसाब से इतना बड़ा छापें। जाँच की सूची डाउनलोड से पहले चेतावनी देती है।"
         },
         {
-          "q": "What does error correction do?",
-          "a": "It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser."
+          "q": "त्रुटि सुधार क्या करता है?",
+          "a": "यह अतिरिक्त डेटा रखता है ताकि स्कैनर नुकसान, चमक या लोगो से उबर सके। L कोड का लगभग 7% ठीक करता है, M 15%, Q 25% और H 30%। H पैटर्न को घना बनाता है।"
         },
         {
-          "q": "Can I use the codes commercially?",
-          "a": "Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms cover the short version."
+          "q": "क्या मैं कोड व्यावसायिक रूप से इस्तेमाल कर सकता हूँ?",
+          "a": "हाँ। यहाँ बने कोड आपके हैं, आप उन्हें मेन्यू, पैकेजिंग, कार्ड या साइन पर छाप सकते हैं। शर्तों में छोटा संस्करण दिया है।"
         }
       ]
     },
-    "styleNote": "Style preferences stay in this browser.",
+    "styleNote": "स्टाइल की पसंद इसी ब्राउज़र में रहती है।",
     "webApplication": {
-      "operatingSystem": "Any modern browser",
-      "browserRequirements": "Requires JavaScript"
+      "operatingSystem": "कोई भी आधुनिक ब्राउज़र",
+      "browserRequirements": "JavaScript ज़रूरी है"
     }
   },
   "about": {
     "meta": {
-      "title": "About QR Studio, a browser-only QR code generator",
-      "description": "A browser-only QR generator for links, Wi-Fi and contact cards. What it stores, how it is paid for and who makes it."
+      "title": "QR Studio के बारे में, ब्राउज़र में चलने वाला क्यूआर कोड जनरेटर",
+      "description": "लिंक, वाई-फ़ाई और संपर्क कार्ड के लिए ब्राउज़र में चलने वाला क्यूआर जनरेटर। यह क्या सहेजता है, इसका ख़र्च कैसे निकलता है और इसे कौन बनाता है।"
     },
     "hero": {
-      "eyebrow": "About",
-      "title": "A QR generator that runs on {emphasis}.",
-      "emphasis": "your device",
-      "lede": "QR Studio builds the pattern in your browser. Nothing you type is uploaded, and there is no account to create."
+      "eyebrow": "परिचय",
+      "title": "वह क्यूआर जनरेटर जो {emphasis} पर चलता है।",
+      "emphasis": "आपके डिवाइस",
+      "lede": "QR Studio पैटर्न आपके ब्राउज़र में बनाता है। आप जो भी टाइप करते हैं वह अपलोड नहीं होता, और कोई खाता बनाने की ज़रूरत नहीं।"
     },
-    "body": "## Why it exists\n\nMost free QR tools upload the content to a server and hand back an image. Some add a redirect in the middle so the destination can change later. Others put the SVG export behind an account. That is a lot of machinery for a pattern that a browser can draw on its own.\n\nQR Studio keeps the whole job local. The matrix, the preview, the checks and the export all run in the page. Turn off the network after the page loads and it still works.\n\n## What it makes\n\nNine payload types: a website link, plain text, a Wi-Fi network, a contact card, an email, a text message, a phone number, a map location and a calendar event. Each one has real fields rather than a box for raw syntax, so the escaping is handled for you.\n\nThe style panel changes module shape, corner shape, colours, gradients and the quiet zone. A logo can sit in the middle, with error correction raised to match. Before you export, the page checks contrast, quiet zone, logo coverage and pixels per module.\n\n## What it stores\n\nThe server stores nothing about your codes. Form values live in page memory until you reload. Style choices are saved in your browser under `qrstudiostyle.v1`, so the next visit starts with the same colours and shapes. The logo file is not part of that record: it stays in memory for the current page only.\n\nThe [privacy page](/privacy) lists the full picture, including what happens if advertising is switched on.\n\n## Who makes it\n\nQR Studio is a small tool built by one team, without a sales call or an enterprise plan. Bug reports and licensing questions go to [{email}](mailto:{email}).\n\n## How it is paid for\n\nAdvertising, when it is enabled, and nothing else. There is no paid tier, no redirect service and no limit on downloads. Ads stay off until they are approved, and the [privacy page](/privacy) explains the consent gate.\n\n## Credits\n\nThe QR encoder is qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licensed. Parts of the matrix and render code are adapted from kateqr, also MIT licensed. The licence files ship in the repository.\n\nStart with [a link code](/guides/qr-code-for-a-link) or [printing one that scans](/guides/print-a-qr-code)."
+    "body": "## यह क्यों है\n\nज़्यादातर मुफ़्त क्यूआर टूल सामग्री सर्वर पर अपलोड करते हैं और बदले में एक इमेज देते हैं। कुछ बीच में रीडायरेक्ट जोड़ देते हैं ताकि मंज़िल बाद में बदली जा सके। कुछ SVG एक्सपोर्ट को खाते के पीछे रखते हैं। एक ऐसे पैटर्न के लिए बहुत सारा इंतज़ाम, जिसे ब्राउज़र ख़ुद बना सकता है।\n\nQR Studio पूरा काम यहीं रखता है। मैट्रिक्स, प्रीव्यू, जाँच और एक्सपोर्ट सब पेज में चलते हैं। पेज लोड होने के बाद नेटवर्क बंद कर दें, फिर भी यह चलता रहता है।\n\n## यह क्या बनाता है\n\nनौ तरह की सामग्री: वेबसाइट लिंक, सादा टेक्स्ट, वाई-फ़ाई नेटवर्क, संपर्क कार्ड, ईमेल, टेक्स्ट मैसेज, फ़ोन नंबर, नक्शे पर जगह और कैलेंडर इवेंट। हर एक में कच्चा सिंटैक्स भरने का खाना नहीं, असली फ़ील्ड हैं, इसलिए escaping आपके लिए संभाली जाती है।\n\nस्टाइल पैनल मॉड्यूल का आकार, कोने का आकार, रंग, ग्रेडिएंट और क्वाइट ज़ोन बदलता है। बीच में लोगो बैठाया जा सकता है, और उसके हिसाब से त्रुटि सुधार बढ़ा दिया जाता है। एक्सपोर्ट से पहले पेज कंट्रास्ट, क्वाइट ज़ोन, लोगो कवरेज और प्रति मॉड्यूल पिक्सेल जाँचता है।\n\n## यह क्या सहेजता है\n\nसर्वर आपके कोड के बारे में कुछ नहीं सहेजता। फ़ॉर्म की वैल्यू पेज की मेमोरी में रहती हैं जब तक आप रीलोड नहीं करते। स्टाइल की पसंद आपके ब्राउज़र में `qrstudiostyle.v1` के तहत सहेजी जाती है, इसलिए अगली बार वही रंग और आकार मिलते हैं। लोगो फ़ाइल उस रिकॉर्ड का हिस्सा नहीं है: वह सिर्फ़ इस पेज के लिए मेमोरी में रहती है।\n\nपूरी तस्वीर [गोपनीयता पेज](/privacy) पर है, जिसमें यह भी कि विज्ञापन चालू होने पर क्या होता है।\n\n## इसे कौन बनाता है\n\nQR Studio एक छोटा टूल है, जिसे एक टीम बनाती है, बिना किसी सेल्स कॉल या एंटरप्राइज़ प्लान के। बग की रिपोर्ट और लाइसेंस के सवाल [{email}](mailto:{email}) पर भेजें।\n\n## इसका ख़र्च कैसे निकलता है\n\nविज्ञापन, जब वह चालू हो, और कुछ नहीं। कोई पेड टियर नहीं, कोई रीडायरेक्ट सेवा नहीं और डाउनलोड की कोई सीमा नहीं। विज्ञापन मंज़ूरी मिलने तक बंद रहते हैं, और [गोपनीयता पेज](/privacy) सहमति के नियम समझाता है।\n\n## श्रेय\n\nक्यूआर एनकोडर qrcode-generator 2.0.4 है, Kazuhiko Arase का, MIT लाइसेंस के तहत। मैट्रिक्स और रेंडर कोड के कुछ हिस्से kateqr से लिए गए हैं, वह भी MIT लाइसेंस के तहत। लाइसेंस फ़ाइलें रिपॉज़िटरी के साथ आती हैं।\n\n[लिंक का कोड](/guides/qr-code-for-a-link) बनाकर शुरू करें या [ऐसा कोड छापना](/guides/print-a-qr-code) सीखें जो स्कैन हो।"
   },
   "notFound": {
-    "metaTitle": "Page not found",
+    "metaTitle": "पेज नहीं मिला",
     "eyebrow": "404",
-    "title": "That page is not here.",
-    "lede": "It may have moved, or the link may be wrong. The guides are a good place to restart.",
-    "home": "Open the home page",
-    "guides": "Browse guides"
+    "title": "वह पेज यहाँ नहीं है।",
+    "lede": "वह कहीं और चला गया होगा, या लिंक ग़लत है। गाइड से फिर शुरू करना ठीक रहेगा।",
+    "home": "होम पेज खोलें",
+    "guides": "गाइड देखें"
   },
   "contact": {
     "meta": {
-      "title": "Contact QR Studio about a code that will not scan",
-      "description": "Report a scan failure, ask a licensing question, or send a correction about a guide. One address, read by a person."
+      "title": "ऐसे कोड के बारे में QR Studio से संपर्क करें जो स्कैन नहीं होता",
+      "description": "स्कैन की नाकामी बताएँ, लाइसेंस का सवाल पूछें, या किसी गाइड में सुधार भेजें। एक ही पता, जिसे एक इंसान पढ़ता है।"
     },
     "hero": {
-      "eyebrow": "Contact",
-      "title": "One address, read by a {emphasis}.",
-      "emphasis": "person",
-      "lede": "No form, no ticket system, no chat widget. Email is the whole support desk."
+      "eyebrow": "संपर्क",
+      "title": "एक ही पता, जिसे एक {emphasis} पढ़ता है।",
+      "emphasis": "इंसान",
+      "lede": "कोई फ़ॉर्म नहीं, कोई टिकट सिस्टम नहीं, कोई चैट विजेट नहीं। ईमेल ही पूरा सपोर्ट डेस्क है।"
     },
-    "body": "## Good reasons to write\n\n- A code that will not scan. Include the payload type, the file you exported, the phone model and whether the preview worked.\n- A page that renders wrong. Include the route and the browser.\n- A commercial or licensing question about the tool or its output.\n- A factual correction in a guide, with the source.\n\n## What to expect\n\nA reply within a few days, usually. This is a small project, not a support desk with shifts. There are no accounts to recover and no stored codes to delete, because the site keeps neither.\n\nIf the problem is a password or a private link, do not send the real value. Send a test value with the same shape, or describe the pattern.\n\n## Before you write\n\nThe [FAQ](/faq) covers expiry, uploads and Wi-Fi passwords. The [guides](/guides) cover the common print and logo failures. Both are shorter than waiting for an email."
+    "body": "## लिखने की सही वजहें\n\n- ऐसा कोड जो स्कैन नहीं होता। सामग्री का प्रकार, एक्सपोर्ट की गई फ़ाइल, फ़ोन का मॉडल और यह लिखें कि प्रीव्यू चला या नहीं।\n- ऐसा पेज जो ग़लत दिखता है। रूट और ब्राउज़र लिखें।\n- टूल या उसके नतीजे के बारे में व्यावसायिक या लाइसेंस से जुड़ा सवाल।\n- किसी गाइड में तथ्य की सुधार, स्रोत के साथ।\n\n## क्या उम्मीद रखें\n\nआम तौर पर कुछ दिनों में जवाब। यह छोटा प्रोजेक्ट है, शिफ़्ट वाला सपोर्ट डेस्क नहीं। न खाते वापस पाने हैं और न सहेजे हुए कोड मिटाने हैं, क्योंकि साइट दोनों में से कुछ नहीं रखती।\n\nअगर मामला पासवर्ड या निजी लिंक का है, तो असली वैल्यू न भेजें। उसी शक्ल की कोई टेस्ट वैल्यू भेजें, या पैटर्न बताएँ।\n\n## लिखने से पहले\n\n[सामान्य प्रश्न](/faq) में समय-सीमा, अपलोड और वाई-फ़ाई पासवर्ड के जवाब हैं। [गाइड](/guides) में प्रिंट और लोगो की आम नाकामियाँ हैं। दोनों ईमेल का इंतज़ार करने से छोटे हैं।"
   },
   "faq": {
     "meta": {
-      "title": "QR code questions about expiry, Wi-Fi and print · QR Studio",
-      "description": "Do codes expire, is anything uploaded, can someone read a Wi-Fi password, and which file goes to a printer. Short answers."
+      "title": "क्यूआर कोड के सवाल: समय-सीमा, वाई-फ़ाई और प्रिंट · QR Studio",
+      "description": "क्या कोड की समय-सीमा होती है, क्या कुछ अपलोड होता है, क्या कोई वाई-फ़ाई पासवर्ड पढ़ सकता है, और प्रिंटर पर कौन सी फ़ाइल जाए। छोटे जवाब।"
     },
     "hero": {
-      "eyebrow": "FAQ",
-      "title": "Before you {emphasis}.",
-      "emphasis": "print it",
-      "lede": "Short answers about expiry, privacy, Wi-Fi passwords and the reasons a code fails to scan."
+      "eyebrow": "सामान्य प्रश्न",
+      "title": "छापने से पहले {emphasis}।",
+      "emphasis": "जान लें",
+      "lede": "समय-सीमा, गोपनीयता, वाई-फ़ाई पासवर्ड और कोड स्कैन न होने के कारणों पर छोटे जवाब।"
     },
     "items": [
       {
-        "q": "Do the QR codes expire?",
-        "a": "No. The destination is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists."
+        "q": "क्या क्यूआर कोड की कोई समय-सीमा होती है?",
+        "a": "नहीं। मंज़िल पैटर्न में ही रखी होती है। कोई रीडायरेक्ट सेवा नहीं है और कोई खाता नहीं, इसलिए जब तक उसके पीछे का पेज, नंबर या नेटवर्क मौजूद है, कोड काम करता रहता है।"
       },
       {
-        "q": "Is anything uploaded?",
-        "a": "No. The matrix, SVG and PNG are built in your browser. Text you type and logo files stay in the page memory, and neither is sent to a server."
+        "q": "क्या कुछ अपलोड होता है?",
+        "a": "नहीं। मैट्रिक्स, SVG और PNG आपके ब्राउज़र में बनते हैं। आपका टाइप किया टेक्स्ट और लोगो फ़ाइलें पेज की मेमोरी में रहती हैं, और दोनों में से कुछ सर्वर पर नहीं भेजा जाता।"
       },
       {
-        "q": "Can anyone read the Wi-Fi password in the code?",
-        "a": "Yes. A Wi-Fi code contains the network password as plain text. Anyone who scans it, including a scanner app that shows the raw payload, can read the password. Use a guest network for codes you print in public."
+        "q": "क्या कोई कोड में से वाई-फ़ाई पासवर्ड पढ़ सकता है?",
+        "a": "हाँ। वाई-फ़ाई कोड में नेटवर्क का पासवर्ड सादे टेक्स्ट में होता है। जो भी उसे स्कैन करे, वह पासवर्ड पढ़ सकता है, ऐसा स्कैनर ऐप भी जो कच्ची सामग्री दिखाता है। सार्वजनिक जगह पर लगाने वाले कोड के लिए गेस्ट नेटवर्क इस्तेमाल करें।"
       },
       {
-        "q": "Why does a printed code stop scanning?",
-        "a": "Usually contrast, size or the quiet zone. The print may also be scaled down, glossy or placed behind glass. Keep dark modules on a light background, leave four modules of empty space, and test one printed copy before the full run."
+        "q": "छपा हुआ कोड स्कैन होना क्यों बंद कर देता है?",
+        "a": "आम तौर पर कंट्रास्ट, आकार या क्वाइट ज़ोन की वजह से। प्रिंट छोटा किया गया हो, चमकदार हो या शीशे के पीछे लगा हो, तब भी ऐसा होता है। हल्के बैकग्राउंड पर गहरे मॉड्यूल रखें, चार मॉड्यूल की खाली जगह छोड़ें, और पूरा बैच छापने से पहले एक प्रति जाँचें।"
       },
       {
-        "q": "What does error correction do?",
-        "a": "It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser, and the tool switches to it when you add a logo and leave error correction on Auto."
+        "q": "त्रुटि सुधार क्या करता है?",
+        "a": "यह अतिरिक्त डेटा रखता है ताकि स्कैनर नुकसान, चमक या लोगो से उबर सके। L कोड का लगभग 7% ठीक करता है, M 15%, Q 25% और H 30%। H पैटर्न को घना बनाता है, और जब आप लोगो जोड़ते हैं और त्रुटि सुधार ऑटो पर छोड़ते हैं तो टूल उसी पर चला जाता है।"
       },
       {
-        "q": "Is my logo saved?",
-        "a": "No. The file is read in the browser and kept in memory for the current page. Style choices such as colours and module shape are saved in local storage, but the logo image is left out."
+        "q": "क्या मेरा लोगो सहेजा जाता है?",
+        "a": "नहीं। फ़ाइल ब्राउज़र में पढ़ी जाती है और इस पेज के लिए मेमोरी में रहती है। रंग और मॉड्यूल का आकार जैसी स्टाइल पसंद local storage में सहेजी जाती है, पर लोगो इमेज उसमें नहीं आती।"
       },
       {
-        "q": "Which file should I send to a printer?",
-        "a": "Send the SVG when the printer accepts it. It scales without losing sharp edges. Use PNG when the layout tool needs a bitmap, and pick 1024 pixels or more for anything larger than a few centimetres."
+        "q": "प्रिंटर पर कौन सी फ़ाइल भेजनी चाहिए?",
+        "a": "अगर प्रिंटर SVG लेता है तो SVG भेजें। वह तेज़ किनारे खोए बिना किसी भी आकार में बढ़ता है। जब लेआउट टूल को बिटमैप चाहिए तो PNG लें, और कुछ सेंटीमीटर से बड़ी किसी भी चीज़ के लिए 1024 पिक्सेल या ज़्यादा चुनें।"
       },
       {
-        "q": "Can I use the codes commercially?",
-        "a": "Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms page covers the short version."
+        "q": "क्या मैं कोड व्यावसायिक रूप से इस्तेमाल कर सकता हूँ?",
+        "a": "हाँ। यहाँ बने कोड आपके हैं, आप उन्हें मेन्यू, पैकेजिंग, कार्ड या साइन पर छाप सकते हैं। शर्तों का पेज छोटा संस्करण बताता है।"
       }
     ],
-    "footer": "Still stuck? [Send a note](/contact), or read the [guides](/guides)."
+    "footer": "अब भी अटके हैं? [संदेश भेजें](/contact), या [गाइड](/guides) पढ़ें।"
   },
   "privacy": {
     "meta": {
-      "title": "Privacy: what QR Studio keeps in your browser",
-      "description": "What the QR generator keeps in your browser, what a logo file does, what local storage holds, and when advertising could load."
+      "title": "गोपनीयता: QR Studio आपके ब्राउज़र में क्या रखता है",
+      "description": "क्यूआर जनरेटर आपके ब्राउज़र में क्या रखता है, लोगो फ़ाइल का क्या होता है, local storage में क्या रहता है, और विज्ञापन कब लोड हो सकता है।"
     },
     "hero": {
-      "eyebrow": "Privacy",
-      "title": "Your codes stay in {emphasis}.",
-      "emphasis": "this browser",
-      "lede": "Last updated 28 November 2026."
+      "eyebrow": "गोपनीयता",
+      "title": "आपके कोड {emphasis} में ही रहते हैं।",
+      "emphasis": "इस ब्राउज़र",
+      "lede": "आख़िरी बदलाव 28 नवंबर 2026।"
     },
-    "body": "## What you type into the generator\n\nThe fields for a link, Wi-Fi network, contact card or event are held in page memory by the running JavaScript. They are not sent to this server and not written to disk. When you reload or close the page, they are gone.\n\nThe page makes no network request while you edit or export a code. Once the code has loaded, the generator keeps working if the connection drops.\n\n## Logo files\n\nA logo is read with the browser's FileReader API and converted to a data URL in memory. The page uses that copy to draw the preview and the exported file. The image is never uploaded, and it is not included when style preferences are saved.\n\n## What stays on your device\n\nStyle choices are saved in `localStorage` under `qrstudiostyle.v1`. The record holds the error correction level, quiet zone, module and corner shapes, colours, gradient angle, logo size and shape, and the selected PNG size. It does not hold the payload you typed or the logo image.\n\nYou can remove it through your browser's site-data settings. The page will fall back to the default style on the next visit.\n\n## Downloads and the clipboard\n\nPNG and SVG files are generated in the browser from a blob URL. The download goes from the page to your device; no copy passes through the server. The copy button writes a PNG to the system clipboard only when you press it, and only if the browser allows it.\n\n## Advertising\n\nAdvertising is off in this build. No AdSense script loads, no cookies are set for ads, and the consent dialog does not appear. The slot markup renders nothing while the setting is false, so there is no reserved empty space either.\n\nIf advertising is enabled later, Google AdSense will load only after you accept the consent dialog. The answer is stored under `consent.ads.v1`. Google and its partners may then set cookies or use device identifiers to measure and personalise ads. Declining prevents the script from loading.\n\nGoogle describes its handling of partner data in the [Google privacy and terms](https://policies.google.com/technologies/partner-sites). Personalised advertising can be controlled at [adssettings.google.com](https://adssettings.google.com).\n\n## Analytics\n\nNo analytics script is configured. If one is added, it will need the same consent gate as advertising, and this page will name the provider before it ships.\n\n## Server logs\n\nThe hosting provider records standard request data: IP address, user agent, requested URL and time. Those logs are used for security and uptime, not for profiles. They do not contain anything you typed into the generator.\n\n## Fonts and third parties\n\nFonts are served from this domain through the framework's font pipeline, so visiting a page does not contact Google Fonts. While advertising is off, there are no third-party scripts on the site.\n\n## Your rights\n\nBecause the server keeps no codes, there is usually nothing to export or delete. For a question about this policy, write to [{email}](mailto:{email}).\n\n## Children\n\nThe site is not directed at children under 13 and does not knowingly collect information from them.\n\n## Changes\n\nIf this policy changes, the date at the top changes with it. Material changes will be noted on the [about page](/about)."
+    "body": "## जनरेटर में आप जो टाइप करते हैं\n\nलिंक, वाई-फ़ाई नेटवर्क, संपर्क कार्ड या इवेंट के खाने चल रहा JavaScript पेज की मेमोरी में रखता है। वे इस सर्वर पर नहीं भेजे जाते और डिस्क पर नहीं लिखे जाते। पेज रीलोड या बंद करने पर वे चले जाते हैं।\n\nकोड बनाते या एक्सपोर्ट करते समय पेज कोई नेटवर्क रिक्वेस्ट नहीं करता। एक बार कोड लोड हो जाने पर कनेक्शन टूटने से भी जनरेटर चलता रहता है।\n\n## लोगो फ़ाइलें\n\nलोगो ब्राउज़र के FileReader API से पढ़ा जाता है और मेमोरी में data URL बनाकर बदला जाता है। पेज उसी कॉपी से प्रीव्यू और एक्सपोर्ट की गई फ़ाइल बनाता है। इमेज कभी अपलोड नहीं होती, और स्टाइल पसंद सहेजते समय वह शामिल नहीं होती।\n\n## आपके डिवाइस पर क्या रहता है\n\nस्टाइल की पसंद `localStorage` में `qrstudiostyle.v1` के तहत सहेजी जाती हैं। रिकॉर्ड में त्रुटि सुधार का स्तर, क्वाइट ज़ोन, मॉड्यूल और कोने का आकार, रंग, ग्रेडिएंट कोण, लोगो का आकार और शक्ल, और चुना हुआ PNG आकार रहता है। इसमें आपकी टाइप की सामग्री या लोगो इमेज नहीं रहती।\n\nआप इसे ब्राउज़र की साइट-डेटा सेटिंग से हटा सकते हैं। अगली बार पेज डिफ़ॉल्ट स्टाइल पर लौट आएगा।\n\n## डाउनलोड और क्लिपबोर्ड\n\nPNG और SVG फ़ाइलें ब्राउज़र में blob URL से बनती हैं। डाउनलोड पेज से सीधे आपके डिवाइस पर जाता है; कोई कॉपी सर्वर से नहीं गुज़रती। कॉपी बटन सिर्फ़ आपके दबाने पर, और सिर्फ़ तब जब ब्राउज़र अनुमति दे, PNG को सिस्टम क्लिपबोर्ड में लिखता है।\n\n## विज्ञापन\n\nइस बिल्ड में विज्ञापन बंद है। कोई AdSense स्क्रिप्ट लोड नहीं होती, विज्ञापन के लिए कोई कुकी सेट नहीं होती, और सहमति संवाद नहीं दिखता। सेटिंग झूठी रहने तक स्लॉट का मार्कअप कुछ नहीं दिखाता, इसलिए खाली जगह भी नहीं बचती।\n\nअगर बाद में विज्ञापन चालू किया गया, तो Google AdSense सहमति संवाद स्वीकार करने के बाद ही लोड होगा। जवाब `consent.ads.v1` के तहत रखा जाता है। तब Google और उसके साझेदार विज्ञापन मापने और निजी बनाने के लिए कुकी सेट कर सकते हैं या डिवाइस पहचानकर्ता इस्तेमाल कर सकते हैं। मना करने पर स्क्रिप्ट लोड नहीं होती।\n\nGoogle साझेदार डेटा के अपने इस्तेमाल को [Google की गोपनीयता और शर्तें](https://policies.google.com/technologies/partner-sites) में बताता है। निजी विज्ञापन [adssettings.google.com](https://adssettings.google.com) पर नियंत्रित किए जा सकते हैं।\n\n## एनालिटिक्स\n\nकोई एनालिटिक्स स्क्रिप्ट सेट नहीं है। अगर कोई जोड़ी गई, तो उसे विज्ञापन जैसी ही सहमति चाहिए होगी, और शिप होने से पहले यह पेज प्रदाता का नाम बताएगा।\n\n## सर्वर लॉग\n\nहोस्टिंग प्रदाता सामान्य रिक्वेस्ट डेटा दर्ज करता है: IP पता, user agent, माँगा गया URL और समय। ये लॉग सुरक्षा और अपटाइम के लिए हैं, प्रोफ़ाइल बनाने के लिए नहीं। इनमें वह कुछ नहीं होता जो आपने जनरेटर में टाइप किया।\n\n## फ़ॉन्ट और तीसरे पक्ष\n\nफ़ॉन्ट इसी डोमेन से फ़्रेमवर्क की फ़ॉन्ट पाइपलाइन से मिलते हैं, इसलिए पेज खोलने पर Google Fonts से संपर्क नहीं होता। जब तक विज्ञापन बंद है, साइट पर तीसरे पक्ष की कोई स्क्रिप्ट नहीं है।\n\n## आपके अधिकार\n\nचूँकि सर्वर कोई कोड नहीं रखता, आम तौर पर एक्सपोर्ट या मिटाने को कुछ नहीं होता। इस नीति के बारे में सवाल के लिए [{email}](mailto:{email}) पर लिखें।\n\n## बच्चे\n\nयह साइट 13 वर्ष से कम उम्र के बच्चों के लिए नहीं है और जान-बूझकर उनसे कोई जानकारी नहीं लेती।\n\n## बदलाव\n\nअगर यह नीति बदलती है, तो ऊपर की तारीख़ भी बदलेगी। बड़े बदलाव [परिचय पेज](/about) पर लिखे जाएँगे।"
   },
   "terms": {
     "meta": {
-      "title": "QR Studio terms: ownership, acceptable use and liability",
-      "description": "The short terms for QR Studio: free to use, your codes stay yours, no warranty, and the rules for acceptable use."
+      "title": "QR Studio की शर्तें: स्वामित्व, स्वीकार्य उपयोग और ज़िम्मेदारी",
+      "description": "QR Studio की छोटी शर्तें: इस्तेमाल मुफ़्त, कोड आपके ही रहते हैं, कोई वारंटी नहीं, और स्वीकार्य उपयोग के नियम।"
     },
     "hero": {
-      "eyebrow": "Terms",
-      "title": "The {emphasis}.",
-      "emphasis": "short version",
-      "lede": "Last updated 28 November 2026."
+      "eyebrow": "शर्तें",
+      "title": "{emphasis} में बात।",
+      "emphasis": "संक्षेप",
+      "lede": "आख़िरी बदलाव 28 नवंबर 2026।"
     },
-    "body": "## Using the site\n\nYou may use the generator for personal and commercial work at no cost. No account is required and there is no download limit.\n\n## Your codes\n\nYou keep the rights to anything you enter. Because the generator runs in your browser, the operator never receives a copy and cannot recover, change or delete it.\n\nA code is static. Once it is printed or shared, it points at the destination you chose until that destination changes or disappears. There is no redirect service and no way to edit a code after export.\n\n## Acceptable use\n\nDo not use the site to create or distribute:\n\n- malware, phishing pages or fraudulent forms;\n- codes that impersonate a person, network or organisation in order to deceive;\n- content that infringes someone else's rights.\n\n## Wi-Fi and other shared data\n\nA Wi-Fi code contains the network password in readable form. You are responsible for deciding where that code is printed and who can see it. The same applies to contact details and any other payload you choose to publish.\n\n## No warranty\n\nThe site is provided as is, without warranty of any kind. A code that scans on screen may fail on paper, on an old phone or behind glass. Test anything you generate before you print it, publish it or rely on it.\n\n## Limitation of liability\n\nTo the extent permitted by law, the operator is not liable for indirect or consequential loss arising from use of the site, including a failed print run or a code that stops matching its destination.\n\n## Advertising\n\nPages may show third-party ads when advertising is enabled. Advertisers are responsible for their own content. See the [privacy policy](/privacy) for how consent and cookies work.\n\n## Changes\n\nThese terms may be updated. The date above changes when they do. Continued use after a change means you accept the new version.\n\n## Contact\n\nQuestions go to [{email}](mailto:{email}) or the [contact page](/contact)."
+    "body": "## साइट का इस्तेमाल\n\nआप जनरेटर का इस्तेमाल निजी और व्यावसायिक काम के लिए बिना किसी ख़र्च के कर सकते हैं। कोई खाता ज़रूरी नहीं और डाउनलोड की कोई सीमा नहीं।\n\n## आपके कोड\n\nआप जो भी दर्ज करते हैं, उसके अधिकार आपके पास रहते हैं। चूँकि जनरेटर आपके ब्राउज़र में चलता है, ऑपरेटर को कभी कोई कॉपी नहीं मिलती और वह उसे वापस नहीं पा सकता, बदल नहीं सकता या मिटा नहीं सकता।\n\nकोड स्थिर है। एक बार छप जाने या साझा हो जाने के बाद वह उसी मंज़िल की ओर इशारा करता है जो आपने चुनी, जब तक वह मंज़िल बदले या हटे नहीं। कोई रीडायरेक्ट सेवा नहीं है और एक्सपोर्ट के बाद कोड में बदलाव करने का कोई तरीका नहीं।\n\n## स्वीकार्य उपयोग\n\nसाइट का इस्तेमाल इन्हें बनाने या बाँटने के लिए न करें:\n\n- मैलवेयर, फ़िशिंग पेज या धोखेबाज़ फ़ॉर्म;\n- ऐसे कोड जो किसी व्यक्ति, नेटवर्क या संगठन का रूप धरकर धोखा दें;\n- ऐसी सामग्री जो किसी और के अधिकारों का उल्लंघन करे।\n\n## वाई-फ़ाई और दूसरा साझा डेटा\n\nवाई-फ़ाई कोड में नेटवर्क का पासवर्ड पढ़ने लायक रूप में होता है। वह कोड कहाँ छपेगा और उसे कौन देख सकता है, यह तय करना आपकी ज़िम्मेदारी है। यही संपर्क विवरण और आपकी प्रकाशित की हुई किसी भी दूसरी सामग्री पर लागू है।\n\n## कोई वारंटी नहीं\n\nयह साइट जैसी है वैसी दी जाती है, किसी भी तरह की वारंटी के बिना। स्क्रीन पर स्कैन होने वाला कोड काग़ज़ पर, पुराने फ़ोन पर या शीशे के पीछे नाकाम हो सकता है। जो भी बनाएँ, उसे छापने, प्रकाशित करने या उस पर निर्भर होने से पहले जाँचें।\n\n## ज़िम्मेदारी की सीमा\n\nक़ानून जहाँ तक अनुमति देता है, साइट के इस्तेमाल से होने वाले अप्रत्यक्ष या परिणामी नुकसान के लिए ऑपरेटर ज़िम्मेदार नहीं है, जिसमें बिगड़ा हुआ प्रिंट रन या ऐसा कोड भी शामिल है जो अपनी मंज़िल से मेल खाना बंद कर दे।\n\n## विज्ञापन\n\nविज्ञापन चालू होने पर पेज तीसरे पक्ष के विज्ञापन दिखा सकते हैं। विज्ञापनदाता अपनी सामग्री के ख़ुद ज़िम्मेदार हैं। सहमति और कुकीज़ कैसे काम करती हैं, यह [गोपनीयता नीति](/privacy) में देखें।\n\n## बदलाव\n\nये शर्तें अपडेट हो सकती हैं। जब होंगी, ऊपर की तारीख़ बदलेगी। बदलाव के बाद साइट का इस्तेमाल जारी रखने का मतलब है कि आप नया संस्करण स्वीकार करते हैं।\n\n## संपर्क\n\nसवाल [{email}](mailto:{email}) पर या [संपर्क पेज](/contact) से भेजें।"
   },
   "guides": {
     "meta": {
-      "title": "QR code guides for link, Wi-Fi and print · QR Studio",
-      "description": "Make a link code that survives a print run, a Wi-Fi code guests can join, a logo that still scans, and a file sized for paper."
+      "title": "लिंक, वाई-फ़ाई और प्रिंट के लिए क्यूआर कोड गाइड · QR Studio",
+      "description": "ऐसा लिंक कोड बनाएँ जो प्रिंट रन में चले, ऐसा वाई-फ़ाई कोड जिससे मेहमान जुड़ सकें, ऐसा लोगो जो फिर भी स्कैन हो, और काग़ज़ के हिसाब से फ़ाइल।"
     },
     "hero": {
-      "eyebrow": "Guides",
-      "title": "Codes that work {emphasis}.",
-      "emphasis": "off the screen",
-      "lede": "Four short guides for the parts that decide whether a code scans: the destination, the network password, the logo and the paper."
+      "eyebrow": "गाइड",
+      "title": "वे कोड जो {emphasis} काम करते हैं।",
+      "emphasis": "स्क्रीन से बाहर",
+      "lede": "चार छोटी गाइड उन हिस्सों पर जो तय करते हैं कि कोड स्कैन होगा या नहीं: मंज़िल, नेटवर्क पासवर्ड, लोगो और काग़ज़।"
     },
-    "action": "Make a code",
-    "body": "## Start with the destination\n\nMost failures happen before the design: a link that needs a login, a network password typed once and never tested, or a logo covering more of the code than the recovery data can replace. Fix the content first, then the style.\n\nEvery guide ends with the next step so you can move from a link to a print file without hunting through the site. The [generator](/) is on the home page and runs in your browser.",
-    "minRead": "{minutes} min read",
-    "listMinutes": "{minutes} min",
+    "action": "कोड बनाएँ",
+    "body": "## मंज़िल से शुरू करें\n\nज़्यादातर नाकामियाँ डिज़ाइन से पहले होती हैं: ऐसा लिंक जिसमें लॉगिन चाहिए, एक बार टाइप किया और कभी न जाँचा गया नेटवर्क पासवर्ड, या ऐसा लोगो जो कोड का उतना हिस्सा ढक लेता है जितना रिकवरी डेटा भर नहीं सकता। पहले सामग्री ठीक करें, फिर स्टाइल।\n\nहर गाइड अगले क़दम पर ख़त्म होती है, ताकि आप साइट में ढूँढ़े बिना लिंक से प्रिंट फ़ाइल तक पहुँच सकें। [जनरेटर](/) होम पेज पर है और आपके ब्राउज़र में चलता है।",
+    "minRead": "{minutes} मिनट पढ़ें",
+    "listMinutes": "{minutes} मिनट",
     "guideMeta": "{readTime} · {date}",
-    "backLabel": "All guides",
+    "backLabel": "सभी गाइड",
     "items": {
       "qr-code-for-a-link": {
-        "title": "Make a QR code for a link",
-        "description": "Point a phone at a link you can trust. How to enter the URL, check it before you share it, and avoid codes that break after printing.",
-        "body": "A link code is the simplest QR code and the easiest one to get wrong. The pattern is fixed when you download it, so a typo or a redirect you do not control follows the code for as long as it is in use.\n\n## Enter the address\n\nOpen the **Website** tab and type the address. A bare domain is fine: `example.com` becomes `https://example.com`. Keep the path and query string exactly as they appear in the browser, including capital letters. Many servers treat `/Menu` and `/menu` as different pages.\n\nThe preview redraws on every keystroke. The line under it reports the QR version, the module count and the error correction level, for example `Version 3 · 29 × 29 modules · EC M`. Use that number when you compare two versions of the same link: a longer address produces a denser code.\n\n## Check the link before you make the code\n\nOpen the address in a private window first. A private window has no login cookie, so it shows what a stranger will see. If the page needs a session, the QR code will send most people to a sign-in screen.\n\nWatch for three failures:\n\n- The link points at a preview or staging host that is not public.\n- The link goes through a shortener with an expiry date or a redirect chain you do not control.\n- The page is HTTP, so some scanners warn before opening it.\n\n## Scan it before you share it\n\nPoint a phone camera at the preview while the page is still open. The phone should offer the exact URL. Do this on a second phone if the code is going on a sign; camera apps differ in how they handle a link that is slightly damaged.\n\nIf the code opens the wrong page, edit the field and scan again. Nothing is encoded until the moment you download, so the preview and the export always match.\n\n## Download\n\n**Download SVG** gives a vector file for a designer or a printer. **Download PNG** gives a bitmap at the size selected in the export panel, from 512 to 4096 pixels. A link code is usually shared on a screen, so 512 or 1024 is enough. For anything printed, see [print a QR code](/guides/print-a-qr-code).\n\n## When the destination changes\n\nA static code cannot be edited. If the link moves, the old code keeps pointing at the old address until it fails. The usual workaround is a redirect on a domain you own, so you can change the target without reprinting. If you use one, test the redirect from a private window and keep the same URL for as long as the code is in use.\n\n> A free shortener is a third party holding the only copy of your destination. Use your own domain or keep the full address in the code.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or make a [Wi-Fi code](/guides/wifi-qr-code) for the same room."
+        "title": "लिंक के लिए क्यूआर कोड बनाएँ",
+        "description": "फ़ोन को ऐसे लिंक पर लगाएँ जिस पर आप भरोसा कर सकें। URL कैसे भरें, साझा करने से पहले कैसे जाँचें, और छपाई के बाद टूटने वाले कोड से कैसे बचें।",
+        "body": "लिंक का कोड सबसे सीधा क्यूआर कोड है और ग़लत होने की सबसे ज़्यादा गुंजाइश वाला भी। डाउनलोड करते ही पैटर्न तय हो जाता है, इसलिए कोई टाइपो या ऐसा रीडायरेक्ट जो आपके हाथ में नहीं, कोड के साथ तब तक रहेगा जब तक वह इस्तेमाल में है।\n\n## पता भरें\n\n**वेबसाइट** टैब खोलें और पता टाइप करें। सिर्फ़ डोमेन भी चलेगा: `example.com` से `https://example.com` बन जाता है। पाथ और query string बिल्कुल वैसे रखें जैसे ब्राउज़र में दिखते हैं, बड़े अक्षरों समेत। कई सर्वर `/Menu` और `/menu` को अलग पेज मानते हैं।\n\nहर अक्षर टाइप करने पर प्रीव्यू फिर बनता है। उसके नीचे की पंक्ति क्यूआर वर्ज़न, मॉड्यूल की संख्या और त्रुटि सुधार का स्तर बताती है, जैसे `Version 3 · 29 × 29 modules · EC M`। इस संख्या से एक ही लिंक के दो संस्करणों की तुलना करें: लंबा पता ज़्यादा घना कोड बनाता है।\n\n## कोड बनाने से पहले लिंक जाँचें\n\nपहले पता प्राइवेट विंडो में खोलें। प्राइवेट विंडो में लॉगिन कुकी नहीं होती, इसलिए वह दिखाती है जो कोई अजनबी देखेगा। अगर पेज को सेशन चाहिए, तो क्यूआर कोड ज़्यादातर लोगों को साइन-इन स्क्रीन पर भेज देगा।\n\nतीन नाकामियों पर ध्यान दें:\n\n- लिंक ऐसे प्रीव्यू या स्टेजिंग होस्ट पर जाता है जो सार्वजनिक नहीं है।\n- लिंक ऐसे शॉर्टनर से गुज़रता है जिसकी कोई समय-सीमा है, या ऐसी रीडायरेक्ट चेन से जो आपके हाथ में नहीं।\n- पेज HTTP पर है, इसलिए कुछ स्कैनर खोलने से पहले चेतावनी देते हैं।\n\n## साझा करने से पहले स्कैन करें\n\nपेज खुला रहते ही फ़ोन का कैमरा प्रीव्यू पर लगाएँ। फ़ोन को ठीक वही URL दिखाना चाहिए। अगर कोड किसी साइन पर लगना है, तो दूसरे फ़ोन पर भी ऐसा करें; थोड़ा ख़राब लिंक को कैमरा ऐप कैसे संभालते हैं, यह अलग-अलग होता है।\n\nअगर कोड ग़लत पेज खोलता है, तो खाना बदलें और फिर स्कैन करें। डाउनलोड करने के क्षण तक कुछ भी एनकोड नहीं होता, इसलिए प्रीव्यू और एक्सपोर्ट हमेशा एक जैसे होते हैं।\n\n## डाउनलोड\n\n**SVG डाउनलोड करें** डिज़ाइनर या प्रिंटर के लिए वेक्टर फ़ाइल देता है। **PNG डाउनलोड करें** एक्सपोर्ट पैनल में चुने आकार का बिटमैप देता है, 512 से 4096 पिक्सेल तक। लिंक का कोड आम तौर पर स्क्रीन पर साझा होता है, इसलिए 512 या 1024 काफ़ी हैं। छपाई के लिए [क्यूआर कोड छापें](/guides/print-a-qr-code) देखें।\n\n## जब मंज़िल बदल जाए\n\nस्थिर कोड में बदलाव नहीं किया जा सकता। अगर लिंक हट जाए, तो पुराना कोड पुराने पते की ओर इशारा करता रहेगा जब तक वह नाकाम न हो जाए। आम तोड़ यह है कि अपने डोमेन पर रीडायरेक्ट रखा जाए, ताकि दोबारा छापे बिना लक्ष्य बदला जा सके। अगर ऐसा करें, तो रीडायरेक्ट प्राइवेट विंडो से जाँचें और जब तक कोड इस्तेमाल में है, वही URL रखें।\n\n> मुफ़्त शॉर्टनर एक तीसरा पक्ष है जिसके पास आपकी मंज़िल की इकलौती कॉपी होती है। अपना डोमेन इस्तेमाल करें या पूरा पता कोड में ही रखें।\n\nआगे: [ऐसा क्यूआर कोड छापें जो स्कैन हो](/guides/print-a-qr-code), या उसी कमरे के लिए [वाई-फ़ाई कोड](/guides/wifi-qr-code) बनाएँ।"
       },
       "wifi-qr-code": {
-        "title": "Make a Wi-Fi QR code",
-        "description": "Let guests join your network without typing a password. Set the SSID, security type and hidden flag, then weigh who can read the code.",
-        "body": "A Wi-Fi code saves a guest from spelling out a password from a card. The phone reads the network name and password from the pattern and offers to join. The same data is readable by anyone with a camera, so decide where the code belongs before you print it.\n\n## Anyone who scans it can read the password\n\nThe password is stored in the code as plain text inside the Wi-Fi payload. There is no encryption and no account check. Any scanner app, including ones that show the raw contents instead of joining, will display it.\n\nTreat the printed code as a password written on the wall. Put it where guests already are: a table, a room, a counter. Keep it away from a street-facing window if the network is the one your own devices use. If the code is only for visitors, create a guest network and print a code for that instead.\n\n## Fill in the network details\n\nOpen the **Wi-Fi** tab. The fields map to the standard Wi-Fi payload:\n\n- **Network name (SSID)** must match exactly. Spaces and capitals count.\n- **Security** is WPA / WPA2 / WPA3 for almost every current router. Choose WEP only for old hardware, and Open, no password for a network with no password.\n- **Password** is the network password, not the router admin password.\n- **This network is hidden** adds the hidden flag. It does not make the network safer and it does not let a phone find a network that is out of range.\n\nThe encoder escapes the characters that would otherwise break the payload: backslash, semicolon, comma, colon and double quote. A password containing those characters still works, but test it on a phone before you print a hundred cards.\n\n## Check it on both phone types\n\nScan the preview with an iPhone and with an Android phone. Both should show the network name and offer to join without asking you to type anything. If one joins and the other does not, the security type is the usual cause. Change it and scan again.\n\nThe app on the phone does the joining. Some Android cameras open a prompt first, and some older phones ignore hidden networks until Bluetooth or location is on. That is the phone, not the code.\n\n## Changing the password\n\nA Wi-Fi code is static. Change the router password and every printed code stops working. Keep the source file or a note with the SSID and security type so you can make a replacement without guessing. The password itself is not saved by this site, so keep it somewhere you control.\n\n## Print and place it\n\nUse **Download SVG** for a printed sign or **Download PNG** at 1024 pixels or more for a screen. Keep four modules of quiet zone around the code and test the print at full size. The [print guide](/guides/print-a-qr-code) covers size and contrast.\n\n> A guest network with a rotating password is the safe version of this idea. The code leaks the password by design, so give it a password you are willing to publish.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or read about [adding a logo](/guides/qr-code-with-a-logo)."
+        "title": "वाई-फ़ाई क्यूआर कोड बनाएँ",
+        "description": "मेहमानों को पासवर्ड टाइप किए बिना आपके नेटवर्क से जुड़ने दें। SSID, सुरक्षा का प्रकार और hidden फ़्लैग सेट करें, फिर सोचें कि कोड कौन पढ़ सकता है।",
+        "body": "वाई-फ़ाई कोड मेहमान को कार्ड से पासवर्ड बोलकर बताने से बचाता है। फ़ोन पैटर्न से नेटवर्क का नाम और पासवर्ड पढ़कर जुड़ने का विकल्प देता है। वही डेटा कैमरा रखने वाला कोई भी पढ़ सकता है, इसलिए छापने से पहले तय करें कि कोड कहाँ लगेगा।\n\n## जो भी स्कैन करेगा, पासवर्ड पढ़ सकेगा\n\nपासवर्ड कोड में वाई-फ़ाई पेलोड के अंदर सादे टेक्स्ट में रखा जाता है। कोई एन्क्रिप्शन नहीं और कोई खाता जाँच नहीं। कोई भी स्कैनर ऐप उसे दिखा देगा, ऐसे ऐप भी जो जुड़ने के बजाय कच्ची सामग्री दिखाते हैं।\n\nछपे हुए कोड को दीवार पर लिखे पासवर्ड की तरह समझें। उसे वहीं लगाएँ जहाँ मेहमान पहले से हैं: मेज़, कमरा, काउंटर। अगर यह वही नेटवर्क है जिसका इस्तेमाल आपके अपने डिवाइस करते हैं, तो उसे सड़क की ओर वाली खिड़की से दूर रखें। अगर कोड सिर्फ़ मेहमानों के लिए है, तो गेस्ट नेटवर्क बनाएँ और उसके लिए कोड छापें।\n\n## नेटवर्क का ब्यौरा भरें\n\n**वाई-फ़ाई** टैब खोलें। खाने मानक वाई-फ़ाई पेलोड से मेल खाते हैं:\n\n- **नेटवर्क का नाम (SSID)** बिल्कुल वैसा ही होना चाहिए। स्पेस और बड़े अक्षर गिने जाते हैं।\n- **सुरक्षा** लगभग हर मौजूदा राउटर पर WPA / WPA2 / WPA3 होती है। WEP सिर्फ़ पुराने हार्डवेयर के लिए चुनें, और बिना पासवर्ड वाले नेटवर्क के लिए Open, no password।\n- **पासवर्ड** नेटवर्क का पासवर्ड है, राउटर का एडमिन पासवर्ड नहीं।\n- **यह नेटवर्क छिपा है** hidden फ़्लैग जोड़ता है। इससे नेटवर्क ज़्यादा सुरक्षित नहीं होता और दायरे से बाहर के नेटवर्क को फ़ोन नहीं ढूँढ़ पाता।\n\nएनकोडर उन अक्षरों को escape करता है जो वरना पेलोड तोड़ देंगे: backslash, अर्धविराम, अल्पविराम, कोलन और दोहरा उद्धरण चिह्न। इन अक्षरों वाला पासवर्ड फिर भी चलता है, पर सौ कार्ड छापने से पहले उसे फ़ोन पर जाँचें।\n\n## दोनों तरह के फ़ोन पर जाँचें\n\nप्रीव्यू को iPhone और Android फ़ोन, दोनों से स्कैन करें। दोनों को नेटवर्क का नाम दिखाना चाहिए और बिना कुछ टाइप कराए जुड़ने का विकल्प देना चाहिए। अगर एक जुड़ता है और दूसरा नहीं, तो आम वजह सुरक्षा का प्रकार होता है। उसे बदलें और फिर स्कैन करें।\n\nजुड़ने का काम फ़ोन का ऐप करता है। कुछ Android कैमरे पहले एक प्रॉम्प्ट खोलते हैं, और कुछ पुराने फ़ोन छिपे नेटवर्क को तब तक नहीं मानते जब तक Bluetooth या location चालू न हो। यह फ़ोन की बात है, कोड की नहीं।\n\n## पासवर्ड बदलना\n\nवाई-फ़ाई कोड स्थिर है। राउटर का पासवर्ड बदलते ही हर छपा हुआ कोड काम करना बंद कर देता है। सोर्स फ़ाइल या SSID और सुरक्षा के प्रकार वाला नोट रखें, ताकि अंदाज़े के बिना नया कोड बना सकें। पासवर्ड ख़ुद यह साइट सहेजती नहीं, इसलिए उसे अपनी जगह पर रखें।\n\n## छापें और लगाएँ\n\nछपे साइन के लिए **SVG डाउनलोड करें** और स्क्रीन के लिए 1024 पिक्सेल या ज़्यादा का **PNG डाउनलोड करें** इस्तेमाल करें। कोड के चारों ओर चार मॉड्यूल का क्वाइट ज़ोन रखें और प्रिंट को पूरे आकार में जाँचें। [प्रिंट गाइड](/guides/print-a-qr-code) आकार और कंट्रास्ट बताती है।\n\n> बदलता रहने वाले पासवर्ड वाला गेस्ट नेटवर्क इस विचार का सुरक्षित रूप है। कोड पासवर्ड को जान-बूझकर खोल देता है, इसलिए ऐसा पासवर्ड रखें जिसे सार्वजनिक करने में आपको कोई दिक्कत न हो।\n\nआगे: [ऐसा क्यूआर कोड छापें जो स्कैन हो](/guides/print-a-qr-code), या [लोगो जोड़ने](/guides/qr-code-with-a-logo) के बारे में पढ़ें।"
       },
       "qr-code-with-a-logo": {
-        "title": "Put a logo in a QR code",
-        "description": "Add a logo without breaking the scan. How error correction, logo size and the quiet zone interact, and what to check before exporting.",
-        "body": "A logo in the middle of a QR code works because the format stores spare data for recovery. Cover too much of the pattern and a scanner has nothing left to read. The safe range is narrower than it looks.\n\n## How the recovery works\n\nError correction adds redundant data so a scanner can rebuild damaged modules. The four levels recover roughly 7%, 15%, 25% and 30% of the code. With a logo in place, the tool switches to H, the 30% level, when error correction is set to Auto.\n\nThat 30% is a budget, not free space. It also has to cover print defects, glare and a camera at an angle. A logo that uses the whole budget leaves nothing for the real world.\n\n## Add the file\n\nOpen **Style and size**, then **Choose image**. PNG, JPEG, SVG and WebP are accepted, up to 4 MB. The file is read in your browser with the FileReader API and held in memory as a data URL. It is not uploaded, and it is not saved with your style preferences: reload the page and the logo is gone.\n\nA square image with a transparent background gives the cleanest result. The size slider runs from 10% to 25% of the code width.\n\n## Keep the logo small\n\nThe check panel calculates the covered area from the logo box and its shape. Above 15% it warns that the logo is large. Above 22% it reports an error and says to keep the logo under 20%. Use the error as a hard stop and the warning as a reason to scan with more phones.\n\nThe backing shape matters. A circle covers less than a square of the same width, so the same slider value is slightly safer with **Circle backing** than with **Rounded backing**. **No backing** leaves the modules visible behind the logo, which only works for a logo with a transparent background.\n\n## Contrast and the quiet zone\n\nA logo does not excuse low contrast. Dark modules on a light background scan best. The panel tests both stops of a gradient against the background and reports an error under 3:1 and a warning under 4.5:1.\n\nKeep the quiet zone at four modules. The slider goes to zero, and a code printed without that margin can fail even when the rest of the pattern is perfect. The check panel reports an error below two modules.\n\n## Test the export, not the preview\n\nDownload the PNG or SVG and open the downloaded file, then scan that. The preview and the export use the same scene, but scanning the file catches a wrong size choice. For print, take the SVG and check that the logo is embedded rather than linked.\n\nScan with at least two phones, one held close and one at arm's length. If either hesitates, shrink the logo by a few percent and scan again.\n\n> The logo is decoration on top of a data format. If the code has to scan first time, use a smaller logo or none at all.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or go back to [making a link code](/guides/qr-code-for-a-link)."
+        "title": "क्यूआर कोड में लोगो लगाएँ",
+        "description": "स्कैन बिगाड़े बिना लोगो जोड़ें। त्रुटि सुधार, लोगो का आकार और क्वाइट ज़ोन एक-दूसरे पर कैसे असर डालते हैं, और एक्सपोर्ट से पहले क्या जाँचें।",
+        "body": "क्यूआर कोड के बीच में लोगो इसलिए चलता है क्योंकि फ़ॉर्मैट रिकवरी के लिए अतिरिक्त डेटा रखता है। पैटर्न का बहुत ज़्यादा हिस्सा ढक दें, तो स्कैनर के पास पढ़ने को कुछ नहीं बचता। सुरक्षित दायरा दिखने से छोटा है।\n\n## रिकवरी कैसे काम करती है\n\nत्रुटि सुधार अतिरिक्त डेटा जोड़ता है ताकि स्कैनर ख़राब मॉड्यूल फिर बना सके। चारों स्तर कोड का मोटे तौर पर 7%, 15%, 25% और 30% ठीक करते हैं। लोगो लगा होने पर, जब त्रुटि सुधार ऑटो पर हो, टूल H यानी 30% स्तर पर चला जाता है।\n\nवह 30% एक बजट है, खाली जगह नहीं। उसे प्रिंट की ख़राबी, चमक और तिरछे कोण से लगे कैमरे भी संभालने हैं। पूरा बजट खत्म करने वाला लोगो असली दुनिया के लिए कुछ नहीं छोड़ता।\n\n## फ़ाइल जोड़ें\n\n**स्टाइल और आकार** खोलें, फिर **इमेज चुनें**। PNG, JPEG, SVG और WebP चलते हैं, 4 MB तक। फ़ाइल आपके ब्राउज़र में FileReader API से पढ़ी जाती है और मेमोरी में data URL के रूप में रहती है। वह अपलोड नहीं होती, और आपकी स्टाइल पसंद के साथ सहेजी नहीं जाती: पेज रीलोड करते ही लोगो चला जाता है।\n\nपारदर्शी बैकग्राउंड वाली वर्गाकार इमेज सबसे साफ़ नतीजा देती है। आकार का स्लाइडर कोड की चौड़ाई के 10% से 25% तक चलता है।\n\n## लोगो छोटा रखें\n\nजाँच पैनल लोगो के बॉक्स और उसकी शक्ल से ढके हुए हिस्से का हिसाब लगाता है। 15% से ऊपर वह चेतावनी देता है कि लोगो बड़ा है। 22% से ऊपर वह त्रुटि दिखाता है और कहता है कि लोगो 20% से कम रखें। त्रुटि को सख़्त सीमा मानें और चेतावनी को ज़्यादा फ़ोन पर स्कैन करने की वजह।\n\nबैकिंग की शक्ल मायने रखती है। वर्ग के मुक़ाबले गोला कम हिस्सा ढकता है, इसलिए स्लाइडर की वही वैल्यू **गोल बैकिंग** के साथ **गोल कोने वाली बैकिंग** से थोड़ी ज़्यादा सुरक्षित है। **बिना बैकिंग** लोगो के पीछे मॉड्यूल दिखने देती है, जो सिर्फ़ पारदर्शी बैकग्राउंड वाले लोगो के साथ चलती है।\n\n## कंट्रास्ट और क्वाइट ज़ोन\n\nलोगो कम कंट्रास्ट की छूट नहीं देता। हल्के बैकग्राउंड पर गहरे मॉड्यूल सबसे अच्छे स्कैन होते हैं। पैनल ग्रेडिएंट के दोनों सिरों को बैकग्राउंड के सामने जाँचता है और 3:1 से कम पर त्रुटि, 4.5:1 से कम पर चेतावनी देता है।\n\nक्वाइट ज़ोन चार मॉड्यूल पर रखें। स्लाइडर शून्य तक जाता है, और उस हाशिये के बिना छपा कोड तब भी नाकाम हो सकता है जब बाक़ी पैटर्न बिल्कुल ठीक हो। जाँच पैनल दो मॉड्यूल से कम पर त्रुटि दिखाता है।\n\n## प्रीव्यू नहीं, एक्सपोर्ट जाँचें\n\nPNG या SVG डाउनलोड करें, डाउनलोड की गई फ़ाइल खोलें और उसी को स्कैन करें। प्रीव्यू और एक्सपोर्ट एक ही सीन से बनते हैं, पर फ़ाइल स्कैन करने से आकार की ग़लत पसंद पकड़ में आती है। प्रिंट के लिए SVG लें और जाँचें कि लोगो लिंक नहीं, फ़ाइल में शामिल है।\n\nकम से कम दो फ़ोन से स्कैन करें, एक पास से और एक हाथ भर की दूरी से। अगर किसी एक को भी देर लगे, तो लोगो कुछ प्रतिशत छोटा करें और फिर स्कैन करें।\n\n> लोगो डेटा फ़ॉर्मैट के ऊपर सजावट है। अगर कोड पहली बार में ही स्कैन होना ज़रूरी है, तो छोटा लोगो रखें या बिल्कुल न रखें।\n\nआगे: [ऐसा क्यूआर कोड छापें जो स्कैन हो](/guides/print-a-qr-code), या [लिंक का कोड बनाने](/guides/qr-code-for-a-link) पर लौटें।"
       },
       "print-a-qr-code": {
-        "title": "Print a QR code that scans",
-        "description": "Choose SVG or PNG, size it for the distance people will scan from, and check contrast and quiet zone before the printer runs.",
-        "body": "A code that scans on screen can still fail on paper. Printers soften edges, shrink the layout and add a sheen that reflects a phone flash. Size, contrast and the quiet zone are what decide whether the printed version works.\n\n## Choose SVG or PNG\n\n**SVG** is the vector export. It scales to any physical size without losing the sharp module edges, so it is the better choice for a printer, a sign shop or a designer. Send the SVG as a file, not a screenshot of it.\n\n**PNG** is a bitmap at 512, 1024, 2048 or 4096 pixels. Use it when the printer or the layout tool cannot take SVG. The check panel warns when the selected size gives fewer than four pixels per module.\n\nA 4 cm code printed at 300 dpi needs about 472 pixels across. At 1024 pixels you have room to spare. Do not print a 512 pixel file at 10 cm and expect sharp edges.\n\n## Size it for the distance\n\nThe rough rule from sign work: the code should be about one tenth of the distance it will be scanned from. A code read from 30 cm needs to be around 3 cm across. A poster read from three metres needs about 30 cm.\n\nFor a phone held close, do not go below 2 cm across. That is the practical floor for a clean print, and a dense code needs more.\n\n## Keep the quiet zone\n\nThe quiet zone is the empty border around the pattern. Four modules is the safe minimum. The margin slider in **Style and size** controls it, and the check panel reports an error below two modules.\n\nWhen you place the code in a layout, do not crop the border to make it fit. Give it its own white box, and keep other text and graphics outside that box.\n\n## Use dark modules on a light background\n\nScanners expect dark modules on a light surface. A light code on a dark background looks good and fails on a fair number of phones. If the design needs a dark panel, put the code on a white patch inside it.\n\nAvoid gradients behind the code and low contrast between the two colours. A gradient inside the modules is supported, but the panel tests both ends of it for contrast.\n\n## Pick the right surface\n\nMatte paper scans better than gloss. A laminated sign under a downlight can throw glare straight into the camera. If the sign is outdoors, keep the code out of direct sun and make it larger than the indoor version.\n\nPlace it where someone can stand square to it. A code on a curved surface or at a steep angle is harder to read, and a code behind glass adds a reflection.\n\n## Test the print, not the screen\n\nPrint one copy at 100% and scan it with two phones. Check the paper version at the distance people will actually use, not with the phone pressed against the page. If the print is being scaled by the printer dialog, turn that off: a code printed at 90% has thinner modules and a smaller quiet zone than the one you checked.\n\nOnly then run the full batch. A failed print run is more expensive than one test sheet.\n\n> The checks panel measures the file. The test sheet measures the printer. Do both before a large order.\n\nNext: [add a logo](/guides/qr-code-with-a-logo) if the code needs a mark, or go back to [making a link code](/guides/qr-code-for-a-link)."
+        "title": "ऐसा क्यूआर कोड छापें जो स्कैन हो",
+        "description": "SVG या PNG चुनें, जितनी दूरी से लोग स्कैन करेंगे उसके हिसाब से आकार दें, और प्रिंटर चलने से पहले कंट्रास्ट और क्वाइट ज़ोन जाँचें।",
+        "body": "स्क्रीन पर स्कैन होने वाला कोड काग़ज़ पर फिर भी नाकाम हो सकता है। प्रिंटर किनारे नरम कर देते हैं, लेआउट छोटा कर देते हैं और ऐसी चमक जोड़ देते हैं जो फ़ोन की फ़्लैश चमका देती है। छपे संस्करण का चलना आकार, कंट्रास्ट और क्वाइट ज़ोन तय करते हैं।\n\n## SVG या PNG चुनें\n\n**SVG** वेक्टर एक्सपोर्ट है। वह मॉड्यूल के तेज़ किनारे खोए बिना किसी भी भौतिक आकार में बढ़ता है, इसलिए प्रिंटर, साइन की दुकान या डिज़ाइनर के लिए यही बेहतर है। SVG फ़ाइल के रूप में भेजें, उसका स्क्रीनशॉट नहीं।\n\n**PNG** 512, 1024, 2048 या 4096 पिक्सेल का बिटमैप है। जब प्रिंटर या लेआउट टूल SVG न ले, तब इसे इस्तेमाल करें। चुना हुआ आकार हर मॉड्यूल को चार पिक्सेल से कम दे, तो जाँच पैनल चेतावनी देता है।\n\n300 dpi पर छपे 4 सेमी के कोड को चौड़ाई में लगभग 472 पिक्सेल चाहिए। 1024 पिक्सेल पर थोड़ी जगह बचती है। 512 पिक्सेल की फ़ाइल 10 सेमी पर छापकर तेज़ किनारों की उम्मीद न करें।\n\n## दूरी के हिसाब से आकार दें\n\nसाइन के काम का मोटा नियम: कोड उस दूरी का लगभग दसवाँ हिस्सा होना चाहिए जितनी दूर से वह स्कैन होगा। 30 सेमी से पढ़े जाने वाले कोड की चौड़ाई क़रीब 3 सेमी होनी चाहिए। तीन मीटर से पढ़े जाने वाले पोस्टर को लगभग 30 सेमी चाहिए।\n\nपास से पकड़े फ़ोन के लिए चौड़ाई 2 सेमी से नीचे न जाएँ। साफ़ प्रिंट के लिए यही व्यावहारिक निचला स्तर है, और घने कोड को उससे ज़्यादा चाहिए।\n\n## क्वाइट ज़ोन रखें\n\nक्वाइट ज़ोन पैटर्न के चारों ओर खाली किनारा है। चार मॉड्यूल सुरक्षित न्यूनतम है। **स्टाइल और आकार** में हाशिये का स्लाइडर इसे नियंत्रित करता है, और जाँच पैनल दो मॉड्यूल से कम पर त्रुटि दिखाता है।\n\nलेआउट में कोड लगाते समय फ़िट कराने के लिए किनारा काटें नहीं। उसे अपना सफ़ेद बॉक्स दें, और बाक़ी टेक्स्ट व ग्राफ़िक्स उस बॉक्स से बाहर रखें।\n\n## हल्के बैकग्राउंड पर गहरे मॉड्यूल\n\nस्कैनर हल्की सतह पर गहरे मॉड्यूल की उम्मीद करते हैं। गहरे बैकग्राउंड पर हल्का कोड दिखने में अच्छा लगता है और काफ़ी फ़ोन पर नाकाम हो जाता है। अगर डिज़ाइन में गहरा पैनल चाहिए, तो कोड को उसके अंदर सफ़ेद हिस्से पर रखें।\n\nकोड के पीछे ग्रेडिएंट और दोनों रंगों के बीच कम कंट्रास्ट से बचें। मॉड्यूल के अंदर ग्रेडिएंट समर्थित है, पर पैनल उसके दोनों सिरों का कंट्रास्ट जाँचता है।\n\n## सही सतह चुनें\n\nमैट काग़ज़ चमकदार से बेहतर स्कैन होता है। डाउनलाइट के नीचे लैमिनेटेड साइन सीधे कैमरे में चमक डाल सकता है। अगर साइन बाहर है, तो कोड को सीधी धूप से बचाएँ और अंदर वाले संस्करण से बड़ा रखें।\n\nउसे वहाँ लगाएँ जहाँ कोई सामने खड़ा हो सके। मुड़ी सतह पर या तेज़ कोण पर लगा कोड पढ़ना मुश्किल होता है, और शीशे के पीछे वाला कोड परावर्तन जोड़ देता है।\n\n## स्क्रीन नहीं, प्रिंट जाँचें\n\n100% पर एक प्रति छापें और दो फ़ोन से स्कैन करें। काग़ज़ वाले संस्करण को उस दूरी से जाँचें जितनी लोग असल में इस्तेमाल करेंगे, फ़ोन को पेज से सटाकर नहीं। अगर प्रिंटर डायलॉग प्रिंट को स्केल कर रहा है, तो उसे बंद करें: 90% पर छपे कोड के मॉड्यूल पतले और क्वाइट ज़ोन छोटा होता है, उसके मुक़ाबले जिसे आपने जाँचा था।\n\nउसके बाद ही पूरा बैच चलाएँ। बिगड़ा हुआ प्रिंट रन एक टेस्ट शीट से ज़्यादा महंगा पड़ता है।\n\n> जाँच पैनल फ़ाइल नापता है। टेस्ट शीट प्रिंटर नापती है। बड़ा ऑर्डर देने से पहले दोनों करें।\n\nआगे: अगर कोड पर कोई निशान चाहिए तो [लोगो जोड़ें](/guides/qr-code-with-a-logo), या [लिंक का कोड बनाने](/guides/qr-code-for-a-link) पर लौटें।"
       }
     }
   },
   "tool": {
-    "tablistLabel": "What the QR code should contain",
+    "tablistLabel": "क्यूआर कोड में क्या होना चाहिए",
     "tabs": {
-      "url": "Website",
-      "text": "Text",
-      "wifi": "Wi-Fi",
-      "vcard": "Contact",
-      "email": "Email",
+      "url": "वेबसाइट",
+      "text": "टेक्स्ट",
+      "wifi": "वाई-फ़ाई",
+      "vcard": "संपर्क",
+      "email": "ईमेल",
       "sms": "SMS",
-      "phone": "Phone",
-      "geo": "Location",
-      "event": "Event"
+      "phone": "फ़ोन",
+      "geo": "जगह",
+      "event": "इवेंट"
     },
-    "errorTooMuch": "That is too much data for one QR code. Shorten the text or use a link.",
+    "errorTooMuch": "एक क्यूआर कोड के लिए यह बहुत ज़्यादा डेटा है। टेक्स्ट छोटा करें या लिंक इस्तेमाल करें।",
     "meta": {
-      "version": "Version {version}",
-      "modules": "{count} × {count} modules",
+      "version": "वर्ज़न {version}",
+      "modules": "{count} × {count} मॉड्यूल",
       "ecl": "EC {ecl}",
-      "autoLowered": "(auto-lowered to fit)",
+      "autoLowered": "(फ़िट करने के लिए अपने आप घटाया)",
       "join": " · "
     },
     "status": {
-      "imageFailed": "The browser could not create the image.",
-      "copyUnsupported": "Copying images is not supported in this browser. Use Download PNG.",
-      "copied": "Copied to clipboard.",
-      "clipboardBlocked": "The browser blocked the clipboard. Use Download PNG instead.",
-      "notImage": "That file is not an image.",
-      "logoTooBig": "Keep the logo under 4 MB.",
-      "logoAdded": "Logo added.",
-      "imageUnreadable": "That image could not be read."
+      "imageFailed": "ब्राउज़र इमेज नहीं बना सका।",
+      "copyUnsupported": "इस ब्राउज़र में इमेज कॉपी करना समर्थित नहीं है। PNG डाउनलोड करें।",
+      "copied": "क्लिपबोर्ड पर कॉपी हो गया।",
+      "clipboardBlocked": "ब्राउज़र ने क्लिपबोर्ड रोक दिया। इसके बजाय PNG डाउनलोड करें।",
+      "notImage": "वह फ़ाइल इमेज नहीं है।",
+      "logoTooBig": "लोगो 4 MB से कम रखें।",
+      "logoAdded": "लोगो जुड़ गया।",
+      "imageUnreadable": "वह इमेज पढ़ी नहीं जा सकी।"
     },
-    "logoNone": "No logo",
+    "logoNone": "कोई लोगो नहीं",
     "filePrefix": "qr",
     "url": {
-      "label": "Website address",
+      "label": "वेबसाइट का पता",
       "placeholder": "https://example.com",
-      "hintBefore": "A domain works too. ",
+      "hintBefore": "सिर्फ़ डोमेन भी चलेगा। ",
       "hintExample": "example.com",
-      "hintMiddle": " becomes ",
+      "hintMiddle": " का मतलब ",
       "hintUrl": "https://example.com"
     },
     "text": {
-      "label": "Text",
-      "placeholder": "Any text: a coupon code, a note, a serial number",
-      "hint": "Up to about 1,200 characters. Very long text creates a dense code that needs a larger print."
+      "label": "टेक्स्ट",
+      "placeholder": "कोई भी टेक्स्ट: कूपन कोड, नोट, सीरियल नंबर",
+      "hint": "क़रीब 1,200 अक्षर तक। बहुत लंबा टेक्स्ट घना कोड बनाता है जिसे बड़े प्रिंट की ज़रूरत होती है।"
     },
     "wifi": {
-      "ssid": "Network name (SSID)",
+      "ssid": "नेटवर्क का नाम (SSID)",
       "ssidPlaceholder": "Cafe Guest",
-      "security": "Security",
+      "security": "सुरक्षा",
       "securityWpa": "WPA / WPA2 / WPA3",
       "securityWep": "WEP",
-      "securityOpen": "Open, no password",
-      "password": "Password",
-      "passwordPlaceholder": "Password",
-      "hidden": "This network is hidden"
+      "securityOpen": "Open, बिना पासवर्ड",
+      "password": "पासवर्ड",
+      "passwordPlaceholder": "पासवर्ड",
+      "hidden": "यह नेटवर्क छिपा है"
     },
     "vcard": {
-      "firstName": "First name",
-      "lastName": "Last name",
-      "company": "Company",
-      "jobTitle": "Job title",
-      "phone": "Phone",
-      "email": "Email",
-      "website": "Website",
+      "firstName": "पहला नाम",
+      "lastName": "उपनाम",
+      "company": "कंपनी",
+      "jobTitle": "पद",
+      "phone": "फ़ोन",
+      "email": "ईमेल",
+      "website": "वेबसाइट",
       "websitePlaceholder": "example.com",
-      "address": "Address",
-      "note": "Note",
-      "notePlaceholder": "Anything the contact should know"
+      "address": "पता",
+      "note": "नोट",
+      "notePlaceholder": "जो कुछ संपर्क को पता होना चाहिए"
     },
     "email": {
-      "to": "Send to",
+      "to": "प्राप्तकर्ता",
       "toPlaceholder": "hello@example.com",
-      "subject": "Subject",
-      "message": "Message",
-      "messagePlaceholder": "The email body"
+      "subject": "विषय",
+      "message": "संदेश",
+      "messagePlaceholder": "ईमेल का मुख्य भाग"
     },
     "sms": {
-      "number": "Phone number",
+      "number": "फ़ोन नंबर",
       "numberPlaceholder": "+1 555 0100",
-      "message": "Message",
-      "messagePlaceholder": "Pre-filled text message"
+      "message": "संदेश",
+      "messagePlaceholder": "पहले से भरा टेक्स्ट मैसेज"
     },
     "phone": {
-      "number": "Phone number",
+      "number": "फ़ोन नंबर",
       "numberPlaceholder": "+1 555 0100",
-      "hint": "Scanning opens the dialler with the number filled in. It does not call on its own."
+      "hint": "स्कैन करने पर डायलर खुलता है जिसमें नंबर भरा होता है। अपने आप कॉल नहीं लगाता।"
     },
     "geo": {
-      "lat": "Latitude",
+      "lat": "अक्षांश",
       "latPlaceholder": "48.8584",
-      "lng": "Longitude",
+      "lng": "देशांतर",
       "lngPlaceholder": "2.2945",
-      "hint": "Tip: right-click a spot in Google Maps to copy its coordinates."
+      "hint": "सुझाव: Google Maps में किसी जगह पर राइट-क्लिक करके उसके निर्देशांक कॉपी करें।"
     },
     "event": {
-      "name": "Event name",
-      "namePlaceholder": "Launch party",
-      "start": "Starts",
-      "end": "Ends (optional)",
-      "location": "Location",
+      "name": "इवेंट का नाम",
+      "namePlaceholder": "लॉन्च पार्टी",
+      "start": "शुरू",
+      "end": "ख़त्म (वैकल्पिक)",
+      "location": "जगह",
       "locationPlaceholder": "The Old Print Works, London",
-      "description": "Description",
-      "descriptionPlaceholder": "What is happening"
+      "description": "विवरण",
+      "descriptionPlaceholder": "क्या हो रहा है"
     },
     "style": {
-      "summary": "Style and size",
-      "errorCorrection": "Error correction",
-      "eclAuto": "Auto (recommended)",
-      "eclL": "L, 7% recovery",
+      "summary": "स्टाइल और आकार",
+      "errorCorrection": "त्रुटि सुधार",
+      "eclAuto": "ऑटो (सुझाया गया)",
+      "eclL": "L, 7% रिकवरी",
       "eclM": "M, 15%",
       "eclQ": "Q, 25%",
-      "eclH": "H, 30%, best for logos",
-      "quietZone": "Quiet zone",
-      "moduleShape": "Module shape",
-      "moduleSquare": "Square",
-      "moduleRounded": "Rounded",
-      "moduleDots": "Dots",
-      "cornerShape": "Corner shape",
-      "cornerSquare": "Square",
-      "cornerRounded": "Rounded",
-      "cornerCircle": "Circle",
-      "codeColour": "Code colour",
-      "background": "Background",
-      "gradient": "Gradient code",
-      "gradientTo": "Gradient second colour",
-      "gradientAngle": "Gradient angle",
-      "logo": "Logo",
-      "chooseImage": "Choose image",
-      "remove": "Remove",
-      "logoSize": "Logo size",
-      "logoShape": "Logo background shape",
-      "logoRounded": "Rounded backing",
-      "logoCircle": "Circle backing",
-      "logoNone": "No backing",
-      "presets": "Presets",
-      "presetClassic": "Classic",
-      "presetPaper": "Paper",
-      "presetViolet": "Violet"
+      "eclH": "H, 30%, लोगो के लिए सबसे अच्छा",
+      "quietZone": "क्वाइट ज़ोन",
+      "moduleShape": "मॉड्यूल का आकार",
+      "moduleSquare": "वर्ग",
+      "moduleRounded": "गोल कोने",
+      "moduleDots": "बिंदु",
+      "cornerShape": "कोने का आकार",
+      "cornerSquare": "वर्ग",
+      "cornerRounded": "गोल कोने",
+      "cornerCircle": "गोला",
+      "codeColour": "कोड का रंग",
+      "background": "बैकग्राउंड",
+      "gradient": "ग्रेडिएंट कोड",
+      "gradientTo": "ग्रेडिएंट का दूसरा रंग",
+      "gradientAngle": "ग्रेडिएंट कोण",
+      "logo": "लोगो",
+      "chooseImage": "इमेज चुनें",
+      "remove": "हटाएँ",
+      "logoSize": "लोगो का आकार",
+      "logoShape": "लोगो बैकग्राउंड की शक्ल",
+      "logoRounded": "गोल कोने वाली बैकिंग",
+      "logoCircle": "गोल बैकिंग",
+      "logoNone": "बिना बैकिंग",
+      "presets": "प्रीसेट",
+      "presetClassic": "क्लासिक",
+      "presetPaper": "पेपर",
+      "presetViolet": "वायलेट"
     },
     "preview": {
-      "label": "Preview and download",
-      "pngSize": "PNG size",
-      "downloadPng": "Download PNG",
-      "downloadSvg": "Download SVG",
-      "copyImage": "Copy image"
+      "label": "प्रीव्यू और डाउनलोड",
+      "pngSize": "PNG आकार",
+      "downloadPng": "PNG डाउनलोड करें",
+      "downloadSvg": "SVG डाउनलोड करें",
+      "copyImage": "इमेज कॉपी करें"
     },
     "checks": {
-      "contrastError": "Contrast is too low. Increase the difference between the code and the background.",
-      "contrastWarn": "Contrast is low. Darker modules or a lighter background scan better.",
-      "quietError": "Leave at least a 4-module quiet zone or scanners may not find the code.",
-      "quietWarn": "A 4-module quiet zone is the safe minimum for print.",
-      "logoError": "The logo covers too much of the code. Keep it under 20%.",
-      "logoWarn": "The logo is large. Use error correction H and test with several phones.",
-      "logoEcl": "A logo needs error correction H. Set it to auto or H.",
-      "roundedModules": "Dense code with rounded modules can be hard to scan. Try square modules.",
-      "smallExport": "This export is small for the number of modules. Choose a larger PNG.",
-      "sample": "This is a sample. Add your own content above.",
-      "ok": "Looks good. Test it with two different phones before printing."
+      "contrastError": "कंट्रास्ट बहुत कम है। कोड और बैकग्राउंड के बीच फ़र्क़ बढ़ाएँ।",
+      "contrastWarn": "कंट्रास्ट कम है। गहरे मॉड्यूल या हल्का बैकग्राउंड बेहतर स्कैन होता है।",
+      "quietError": "कम से कम 4 मॉड्यूल का क्वाइट ज़ोन छोड़ें, वरना स्कैनर कोड नहीं ढूँढ़ पाएँगे।",
+      "quietWarn": "4 मॉड्यूल का क्वाइट ज़ोन प्रिंट के लिए सुरक्षित न्यूनतम है।",
+      "logoError": "लोगो कोड का बहुत ज़्यादा हिस्सा ढक रहा है। इसे 20% से कम रखें।",
+      "logoWarn": "लोगो बड़ा है। त्रुटि सुधार H रखें और कई फ़ोन पर जाँचें।",
+      "logoEcl": "लोगो के लिए त्रुटि सुधार H चाहिए। इसे ऑटो या H पर रखें।",
+      "roundedModules": "घना कोड और गोल मॉड्यूल मिलकर स्कैन करना मुश्किल बना सकते हैं। वर्ग मॉड्यूल आज़माएँ।",
+      "smallExport": "मॉड्यूल की संख्या के हिसाब से यह एक्सपोर्ट छोटा है। बड़ा PNG चुनें।",
+      "sample": "यह नमूना है। ऊपर अपनी सामग्री जोड़ें।",
+      "ok": "ठीक लग रहा है। छापने से पहले दो अलग फ़ोन पर जाँचें।"
     },
     "describe": {
-      "url": "QR code linking to {value}",
-      "urlFallback": "a website",
-      "text": "QR code containing text",
-      "wifi": "QR code that joins the Wi-Fi network {value}",
-      "vcard": "QR code with the contact card",
-      "vcardNamed": "QR code with the contact card for {value}",
-      "email": "QR code that opens an email draft",
-      "sms": "QR code that opens a text message",
-      "phone": "QR code that dials a phone number",
-      "geo": "QR code that opens a map location",
-      "event": "QR code that adds the event {value} to a calendar",
-      "fallback": "QR code"
+      "url": "{value} पर जाने वाला क्यूआर कोड",
+      "urlFallback": "कोई वेबसाइट",
+      "text": "टेक्स्ट वाला क्यूआर कोड",
+      "wifi": "{value} वाई-फ़ाई नेटवर्क से जोड़ने वाला क्यूआर कोड",
+      "vcard": "संपर्क कार्ड वाला क्यूआर कोड",
+      "vcardNamed": "{value} का संपर्क कार्ड वाला क्यूआर कोड",
+      "email": "ईमेल ड्राफ़्ट खोलने वाला क्यूआर कोड",
+      "sms": "टेक्स्ट मैसेज खोलने वाला क्यूआर कोड",
+      "phone": "फ़ोन नंबर डायल करने वाला क्यूआर कोड",
+      "geo": "नक्शे पर जगह खोलने वाला क्यूआर कोड",
+      "event": "{value} इवेंट कैलेंडर में जोड़ने वाला क्यूआर कोड",
+      "fallback": "क्यूआर कोड"
     }
   }
 }

@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
+import { createRequire } from 'node:module';
 
 import { site } from '../site.config';
 import { LOCALES } from '../lib/i18n/locales';
+
+// Playwright's transform refuses a bare JSON import without an import attribute,
+// so the catalogues are loaded the way tool.e2e.ts loads its helpers.
+const require = createRequire(import.meta.url);
+const de = require('../messages/de.json') as typeof import('../messages/en.json');
+const ar = require('../messages/ar.json') as typeof import('../messages/en.json');
 
 const RETIRED = ['add-a-page', 'deploy-to-a-vps', 'turn-on-adsense'];
 
@@ -222,11 +229,15 @@ test.describe('internationalisation', () => {
     await expect(page).toHaveURL(/\/de$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     await expect(page.getByTestId('qr-studio')).toHaveAttribute('data-hydrated', 'true');
-    await expect(page.getByRole('button', { name: 'Download PNG' })).toBeVisible();
-    await expect(switcher.getByRole('link', { name: 'Deutsch' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    // The tool is translated, not just the page around it: the button carries
+    // German, read from the message file rather than hard-coded here.
+    await expect(page.getByRole('button', { name: de.tool.preview.downloadPng })).toBeVisible();
+    // The switcher's own label is translated too, so it is looked up again.
+    await expect(
+      page
+        .getByRole('navigation', { name: de.common.languageLabel })
+        .getByRole('link', { name: 'Deutsch' }),
+    ).toHaveAttribute('aria-current', 'page');
   });
 
   test('the switcher keeps the reader on the same page', async ({ page }) => {
@@ -255,14 +266,19 @@ test.describe('internationalisation', () => {
   });
 
   test('translated pages keep the accessibility basics', async ({ page }) => {
-    for (const route of ['/de', '/ar']) {
+    for (const [route, messages] of [
+      ['/de', de],
+      ['/ar', ar],
+    ] as const) {
       await page.goto(route);
 
       // One h1, a labelled main landmark and a labelled language switcher. The
       // tool's form controls keep their labels and their focus order.
       await expect(page.locator('h1'), `${route} h1 count`).toHaveCount(1);
       await expect(page.getByRole('main')).toHaveCount(1);
-      await expect(page.getByRole('navigation', { name: 'Language' })).toBeVisible();
+      await expect(
+        page.getByRole('navigation', { name: messages.common.languageLabel }),
+      ).toBeVisible();
 
       const unnamed = await page.locator('a[href]').evaluateAll((nodes) =>
         nodes

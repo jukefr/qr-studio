@@ -1,448 +1,448 @@
 {
   "common": {
-    "skipToContent": "Skip to content",
-    "mainNavLabel": "Main",
+    "skipToContent": "跳到主要内容",
+    "mainNavLabel": "主导航",
     "nav": {
-      "home": "Home",
-      "guides": "Guides",
-      "faq": "FAQ",
-      "about": "About",
-      "privacy": "Privacy",
-      "terms": "Terms",
-      "contact": "Contact"
+      "home": "首页",
+      "guides": "指南",
+      "faq": "常见问题",
+      "about": "关于",
+      "privacy": "隐私",
+      "terms": "条款",
+      "contact": "联系"
     },
     "footer": {
-      "product": "Product",
-      "site": "Site",
-      "tagline": "Free QR codes made in your browser.",
+      "product": "产品",
+      "site": "站点",
+      "tagline": "在浏览器里生成的免费二维码。",
       "github": "GitHub",
-      "builtWith": "Built with Bun, Next.js and Bulma"
+      "builtWith": "使用 Bun、Next.js 和 Bulma 构建"
     },
-    "languageLabel": "Language",
-    "advertisement": "Advertisement",
-    "allGuides": "All guides",
+    "languageLabel": "语言",
+    "advertisement": "广告",
+    "allGuides": "全部指南",
     "consent": {
-      "label": "Advertising cookies",
-      "body": "This site shows ads to stay free. Ads may set cookies.",
-      "decline": "No ads",
-      "accept": "Accept"
+      "label": "广告 Cookie",
+      "body": "本站靠广告维持免费。广告可能会设置 Cookie。",
+      "decline": "不要广告",
+      "accept": "接受"
     }
   },
   "home": {
     "meta": {
-      "title": "QR Studio · Free QR codes made in your browser.",
-      "description": "Make a QR code for a link, Wi-Fi, a contact card, email, SMS, a map or a calendar event. Style it, add a logo, download PNG or SVG. Nothing is uploaded."
+      "title": "QR Studio · 在浏览器里生成的免费二维码",
+      "description": "为链接、Wi-Fi、联系人名片、邮件、短信、地图或日历事件生成二维码。可以调整样式、添加标志、下载 PNG 或 SVG。不会上传任何内容。"
     },
     "hero": {
-      "eyebrow": "Client-side QR codes",
-      "title": "QR codes that {emphasis}.",
-      "emphasis": "keep working",
-      "lede": "Make one for a link, a Wi-Fi network, a contact card, an email, a text, a phone number, a map pin or a calendar event. Your browser builds the code, so nothing is uploaded."
+      "eyebrow": "浏览器端二维码",
+      "title": "{emphasis}的二维码。",
+      "emphasis": "始终有效",
+      "lede": "为链接、Wi-Fi 网络、联系人名片、邮件、文本、电话号码、地图位置或日历事件生成一个。二维码由你的浏览器生成，因此不会上传任何内容。"
     },
-    "toolSectionLabel": "QR code generator",
+    "toolSectionLabel": "二维码生成器",
     "device": {
-      "title": "Made on your device",
-      "description": "The tool runs in the browser. There is no queue, no account and no upload.",
+      "title": "在你的设备上生成",
+      "description": "工具在浏览器里运行。没有排队，没有账号，也不上传。",
       "cells": [
         {
           "label": "01",
-          "title": "Nothing leaves the page",
-          "body": "JavaScript builds the matrix from what you type. Wi-Fi passwords, contact cards and links never reach a server."
+          "title": "内容不会离开这个页面",
+          "body": "JavaScript 用你输入的内容生成矩阵。Wi-Fi 密码、联系人名片和链接都不会到达服务器。"
         },
         {
           "label": "02",
-          "title": "Static, not rented",
-          "body": "There is no redirect service between the code and its destination. Print it once and it keeps working as long as the link or number behind it exists."
+          "title": "静态，不是租来的",
+          "body": "二维码和它的目标之间没有跳转服务。印一次，只要背后的链接或号码还在，它就一直有效。"
         },
         {
           "label": "03",
-          "title": "Files for screen and print",
-          "body": "Download SVG for a printer or PNG from 512 to 4096 pixels. Colours, gradients and a logo are included, with no watermark."
+          "title": "屏幕和印刷都能用的文件",
+          "body": "下载 SVG 交给印刷，或下载 512 到 4096 像素的 PNG。颜色、渐变和标志都包含在内，没有水印。"
         }
       ]
     },
     "checks": {
-      "title": "Checks before you download",
-      "description": "The check panel computes these from the same numbers the export uses.",
+      "title": "下载前的检查",
+      "description": "检查面板用导出时的同一组数值来计算这些结果。",
       "cells": [
         {
-          "label": "Contrast",
-          "title": "Modules against background",
-          "body": "Under 3:1 is an error. Between 3:1 and 4.5:1 is a warning. Both stops of a gradient are tested."
+          "label": "对比度",
+          "title": "模块与背景",
+          "body": "低于 3:1 是错误，3:1 到 4.5:1 之间是警告。渐变的两个端点都会测试。"
         },
         {
-          "label": "Quiet zone",
-          "title": "Space around the code",
-          "body": "Four modules of empty space is the safe minimum. At two or fewer, a scanner can miss the code entirely."
+          "label": "静区",
+          "title": "二维码周围的空间",
+          "body": "四个模块的空白是安全下限。只剩两个或更少时，扫描器可能完全找不到二维码。"
         },
         {
-          "label": "Logo",
-          "title": "Error correction and coverage",
-          "body": "Adding a logo switches the code to error correction H when the setting is on Auto. The panel also checks how much of the code the logo box covers."
+          "label": "标志",
+          "title": "纠错级别与覆盖面积",
+          "body": "添加标志后，如果纠错设置为自动，工具会把二维码切换到 H 级。面板还会检查标志框覆盖了二维码的多大比例。"
         },
         {
-          "label": "Export",
-          "title": "Pixels per module",
-          "body": "A larger PNG is not automatically a better print. The check compares the file size with the module count and warns when each module gets less than four pixels."
+          "label": "导出",
+          "title": "每个模块的像素",
+          "body": "更大的 PNG 不一定印得更好。检查会把文件大小和模块数量对比，每个模块少于四个像素时给出警告。"
         }
       ]
     },
     "guides": {
-      "title": "Before you print",
-      "description": "Four guides on the choices that decide whether a code scans."
+      "title": "打印之前",
+      "description": "四篇指南，讲决定二维码能否扫出来的几个选择。"
     },
     "faq": {
-      "title": "Questions that come up",
-      "description": "Short answers about expiry, privacy and the reasons a code fails to scan.",
+      "title": "常见的问题",
+      "description": "关于有效期、隐私，以及二维码扫不出来的原因，简短回答。",
       "items": [
         {
-          "q": "Do the QR codes expire?",
-          "a": "No. The data is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists."
+          "q": "二维码会过期吗？",
+          "a": "不会。数据就存在图案本身里。没有跳转服务，也没有账号，只要背后的页面、号码或网络还在，二维码就一直有效。"
         },
         {
-          "q": "Is anything uploaded?",
-          "a": "No. JavaScript generates the SVG and PNG on your device. The page keeps only your colour and shape preferences in local storage. Form fields are not saved."
+          "q": "会上传什么吗？",
+          "a": "不会。SVG 和 PNG 由 JavaScript 在你的设备上生成。页面只在本地存储里保存你的颜色和形状偏好。表单内容不会被保存。"
         },
         {
-          "q": "Why does a code stop scanning?",
-          "a": "Usually contrast, size or the quiet zone. Use dark modules on a light background, leave four modules of space around the code, and print it large enough for the distance. The checks list warns before you download."
+          "q": "为什么二维码突然扫不出来了？",
+          "a": "通常是对比度、尺寸或静区的问题。用浅色背景上的深色模块，二维码周围留四个模块的空白，并且印得足够大。下载前的检查列表会提前提醒。"
         },
         {
-          "q": "What does error correction do?",
-          "a": "It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser."
+          "q": "纠错是做什么的？",
+          "a": "它会存储额外的数据，让扫描器能从破损、反光或标志遮挡中恢复。L 能恢复约 7%，M 是 15%，Q 是 25%，H 是 30%。H 会让图案更密。"
         },
         {
-          "q": "Can I use the codes commercially?",
-          "a": "Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms cover the short version."
+          "q": "生成的二维码可以商用吗？",
+          "a": "可以。你在这里生成的二维码可以印在菜单、包装、名片或招牌上。条款里有简短的说明。"
         }
       ]
     },
-    "styleNote": "Style preferences stay in this browser.",
+    "styleNote": "样式偏好只保存在这个浏览器里。",
     "webApplication": {
-      "operatingSystem": "Any modern browser",
-      "browserRequirements": "Requires JavaScript"
+      "operatingSystem": "任何现代浏览器",
+      "browserRequirements": "需要启用 JavaScript"
     }
   },
   "about": {
     "meta": {
-      "title": "About QR Studio, a browser-only QR code generator",
-      "description": "A browser-only QR generator for links, Wi-Fi and contact cards. What it stores, how it is paid for and who makes it."
+      "title": "关于 QR Studio，一个纯浏览器端的二维码生成器",
+      "description": "一个只在浏览器里运行的二维码生成器，支持链接、Wi-Fi 和联系人名片。它保存什么，靠什么维持，由谁开发。"
     },
     "hero": {
-      "eyebrow": "About",
-      "title": "A QR generator that runs on {emphasis}.",
-      "emphasis": "your device",
-      "lede": "QR Studio builds the pattern in your browser. Nothing you type is uploaded, and there is no account to create."
+      "eyebrow": "关于",
+      "title": "在{emphasis}上运行的二维码生成器。",
+      "emphasis": "你的设备",
+      "lede": "QR Studio 在你的浏览器里生成图案。你输入的内容不会被上传，也不需要注册账号。"
     },
-    "body": "## Why it exists\n\nMost free QR tools upload the content to a server and hand back an image. Some add a redirect in the middle so the destination can change later. Others put the SVG export behind an account. That is a lot of machinery for a pattern that a browser can draw on its own.\n\nQR Studio keeps the whole job local. The matrix, the preview, the checks and the export all run in the page. Turn off the network after the page loads and it still works.\n\n## What it makes\n\nNine payload types: a website link, plain text, a Wi-Fi network, a contact card, an email, a text message, a phone number, a map location and a calendar event. Each one has real fields rather than a box for raw syntax, so the escaping is handled for you.\n\nThe style panel changes module shape, corner shape, colours, gradients and the quiet zone. A logo can sit in the middle, with error correction raised to match. Before you export, the page checks contrast, quiet zone, logo coverage and pixels per module.\n\n## What it stores\n\nThe server stores nothing about your codes. Form values live in page memory until you reload. Style choices are saved in your browser under `qrstudiostyle.v1`, so the next visit starts with the same colours and shapes. The logo file is not part of that record: it stays in memory for the current page only.\n\nThe [privacy page](/privacy) lists the full picture, including what happens if advertising is switched on.\n\n## Who makes it\n\nQR Studio is a small tool built by one team, without a sales call or an enterprise plan. Bug reports and licensing questions go to [{email}](mailto:{email}).\n\n## How it is paid for\n\nAdvertising, when it is enabled, and nothing else. There is no paid tier, no redirect service and no limit on downloads. Ads stay off until they are approved, and the [privacy page](/privacy) explains the consent gate.\n\n## Credits\n\nThe QR encoder is qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licensed. Parts of the matrix and render code are adapted from kateqr, also MIT licensed. The licence files ship in the repository.\n\nStart with [a link code](/guides/qr-code-for-a-link) or [printing one that scans](/guides/print-a-qr-code)."
+    "body": "## 为什么做这个\n\n大多数免费二维码工具会把内容上传到服务器，再返回一张图片。有些在中间加一层跳转，方便日后更换目标。还有些把 SVG 导出放在账号后面。为了一个浏览器自己就能画出来的图案，这套机器太多了。\n\nQR Studio 把整件事留在本地。矩阵、预览、检查和导出都在页面里运行。页面加载完之后断网，它照样能用。\n\n## 它能生成什么\n\n九种内容类型：网站链接、纯文本、Wi-Fi 网络、联系人名片、邮件、短信、电话号码、地图位置和日历事件。每一种都有真实的输入框，而不是一个填写原始语法的框，转义由工具处理。\n\n样式面板可以改模块形状、定位角形状、颜色、渐变和静区。中间可以放标志，纠错级别会相应提高。导出之前，页面会检查对比度、静区、标志覆盖面积和每个模块的像素。\n\n## 它保存什么\n\n服务器不保存任何与你二维码有关的东西。表单内容留在页面内存里，刷新就没了。样式选择保存在浏览器的 `qrstudiostyle.v1` 下，下次打开还是同样的颜色和形状。标志文件不属于这份记录：它只在当前页面留在内存中。\n\n[隐私页面](/privacy)列出了完整情况，包括广告开启后会发生什么。\n\n## 谁在做\n\nQR Studio 是一个小团队做的小工具，没有销售电话，也没有企业版方案。问题反馈和授权咨询请发到 [{email}](mailto:{email})。\n\n## 靠什么维持\n\n靠广告（开启之后），没有别的。没有付费版本，没有跳转服务，下载次数也没有限制。广告在通过审核之前保持关闭，[隐私页面](/privacy)说明了同意流程。\n\n## 致谢\n\n二维码编码器是 Kazuhiko Arase 的 qrcode-generator 2.0.4，MIT 许可。矩阵和渲染代码有一部分改编自 kateqr，同样是 MIT 许可。许可文件随代码一起放在仓库里。\n\n从[链接二维码](/guides/qr-code-for-a-link)开始，或者先看[如何印出能扫的二维码](/guides/print-a-qr-code)。"
   },
   "notFound": {
-    "metaTitle": "Page not found",
+    "metaTitle": "页面未找到",
     "eyebrow": "404",
-    "title": "That page is not here.",
-    "lede": "It may have moved, or the link may be wrong. The guides are a good place to restart.",
-    "home": "Open the home page",
-    "guides": "Browse guides"
+    "title": "这个页面不在这里。",
+    "lede": "它可能已经搬走，或者链接有误。可以从指南重新开始。",
+    "home": "打开首页",
+    "guides": "浏览指南"
   },
   "contact": {
     "meta": {
-      "title": "Contact QR Studio about a code that will not scan",
-      "description": "Report a scan failure, ask a licensing question, or send a correction about a guide. One address, read by a person."
+      "title": "联系 QR Studio，反馈扫不出来的二维码",
+      "description": "报告扫码失败、咨询授权，或指出指南里的错误。只有一个邮箱，由人来读。"
     },
     "hero": {
-      "eyebrow": "Contact",
-      "title": "One address, read by a {emphasis}.",
-      "emphasis": "person",
-      "lede": "No form, no ticket system, no chat widget. Email is the whole support desk."
+      "eyebrow": "联系",
+      "title": "一个邮箱，由{emphasis}来读。",
+      "emphasis": "真人",
+      "lede": "没有表单，没有工单系统，没有聊天插件。邮件就是全部的支持渠道。"
     },
-    "body": "## Good reasons to write\n\n- A code that will not scan. Include the payload type, the file you exported, the phone model and whether the preview worked.\n- A page that renders wrong. Include the route and the browser.\n- A commercial or licensing question about the tool or its output.\n- A factual correction in a guide, with the source.\n\n## What to expect\n\nA reply within a few days, usually. This is a small project, not a support desk with shifts. There are no accounts to recover and no stored codes to delete, because the site keeps neither.\n\nIf the problem is a password or a private link, do not send the real value. Send a test value with the same shape, or describe the pattern.\n\n## Before you write\n\nThe [FAQ](/faq) covers expiry, uploads and Wi-Fi passwords. The [guides](/guides) cover the common print and logo failures. Both are shorter than waiting for an email."
+    "body": "## 适合写信的情况\n\n- 二维码扫不出来。请附上内容类型、你导出的文件、手机型号，以及预览是否正常。\n- 页面显示不对。请附上路由和浏览器。\n- 关于工具或其产物的商业或授权问题。\n- 指南里的事实错误，请附上来源。\n\n## 会得到什么回复\n\n通常几天内会有回复。这是个小项目，不是轮班值守的支持台。没有账号需要找回，也没有存下来的二维码需要删除，因为本站两样都不留。\n\n如果问题涉及密码或私有链接，不要发送真实值。发一个形状相同的测试值，或者描述它的构成。\n\n## 写信之前\n\n[常见问题](/faq)覆盖了有效期、上传和 Wi-Fi 密码。[指南](/guides)覆盖了常见的印刷和标志问题。两边都比等一封邮件快。"
   },
   "faq": {
     "meta": {
-      "title": "QR code questions about expiry, Wi-Fi and print · QR Studio",
-      "description": "Do codes expire, is anything uploaded, can someone read a Wi-Fi password, and which file goes to a printer. Short answers."
+      "title": "关于有效期、Wi-Fi 和印刷的二维码问题 · QR Studio",
+      "description": "二维码会过期吗，会上传什么吗，别人能读到 Wi-Fi 密码吗，该给印刷厂哪个文件。简短回答。"
     },
     "hero": {
-      "eyebrow": "FAQ",
-      "title": "Before you {emphasis}.",
-      "emphasis": "print it",
-      "lede": "Short answers about expiry, privacy, Wi-Fi passwords and the reasons a code fails to scan."
+      "eyebrow": "常见问题",
+      "title": "在{emphasis}之前。",
+      "emphasis": "打印",
+      "lede": "关于有效期、隐私、Wi-Fi 密码，以及二维码扫不出来的原因，简短回答。"
     },
     "items": [
       {
-        "q": "Do the QR codes expire?",
-        "a": "No. The destination is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists."
+        "q": "二维码会过期吗？",
+        "a": "不会。目标就存在图案本身里。没有跳转服务，也没有账号，只要背后的页面、号码或网络还在，二维码就一直有效。"
       },
       {
-        "q": "Is anything uploaded?",
-        "a": "No. The matrix, SVG and PNG are built in your browser. Text you type and logo files stay in the page memory, and neither is sent to a server."
+        "q": "会上传什么吗？",
+        "a": "不会。矩阵、SVG 和 PNG 都在你的浏览器里生成。你输入的文本和标志文件留在页面内存中，两者都不会发送到服务器。"
       },
       {
-        "q": "Can anyone read the Wi-Fi password in the code?",
-        "a": "Yes. A Wi-Fi code contains the network password as plain text. Anyone who scans it, including a scanner app that shows the raw payload, can read the password. Use a guest network for codes you print in public."
+        "q": "别人能读到二维码里的 Wi-Fi 密码吗？",
+        "a": "能。Wi-Fi 二维码以明文包含网络密码。任何扫描它的人都能读到密码，包括会显示原始内容的扫描应用。印在公共场合的二维码，请使用访客网络。"
       },
       {
-        "q": "Why does a printed code stop scanning?",
-        "a": "Usually contrast, size or the quiet zone. The print may also be scaled down, glossy or placed behind glass. Keep dark modules on a light background, leave four modules of empty space, and test one printed copy before the full run."
+        "q": "印出来的二维码为什么会扫不出来？",
+        "a": "通常是对比度、尺寸或静区的问题。也可能是印刷时被缩小、覆了膜，或者放在了玻璃后面。保持浅色背景上的深色模块，留四个模块的空白，整批印刷之前先印一张测试。"
       },
       {
-        "q": "What does error correction do?",
-        "a": "It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser, and the tool switches to it when you add a logo and leave error correction on Auto."
+        "q": "纠错是做什么的？",
+        "a": "它会存储额外的数据，让扫描器能从破损、反光或标志遮挡中恢复。L 能恢复约 7%，M 是 15%，Q 是 25%，H 是 30%。H 会让图案更密；添加标志且纠错保持自动时，工具会切换到 H。"
       },
       {
-        "q": "Is my logo saved?",
-        "a": "No. The file is read in the browser and kept in memory for the current page. Style choices such as colours and module shape are saved in local storage, but the logo image is left out."
+        "q": "我的标志会被保存吗？",
+        "a": "不会。文件在浏览器里读取，只在当前页面留在内存中。颜色和模块形状这类样式选择会保存在本地存储里，但标志图片不在其中。"
       },
       {
-        "q": "Which file should I send to a printer?",
-        "a": "Send the SVG when the printer accepts it. It scales without losing sharp edges. Use PNG when the layout tool needs a bitmap, and pick 1024 pixels or more for anything larger than a few centimetres."
+        "q": "该给印刷厂哪个文件？",
+        "a": "印刷厂接受 SVG 时就发 SVG。它缩放时不会丢失清晰的边缘。排版工具需要位图时用 PNG，尺寸大于几厘米就选 1024 像素或更高。"
       },
       {
-        "q": "Can I use the codes commercially?",
-        "a": "Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms page covers the short version."
+        "q": "生成的二维码可以商用吗？",
+        "a": "可以。你在这里生成的二维码可以印在菜单、包装、名片或招牌上。条款页面有简短的说明。"
       }
     ],
-    "footer": "Still stuck? [Send a note](/contact), or read the [guides](/guides)."
+    "footer": "还是没解决？[写封邮件](/contact)，或者读读[指南](/guides)。"
   },
   "privacy": {
     "meta": {
-      "title": "Privacy: what QR Studio keeps in your browser",
-      "description": "What the QR generator keeps in your browser, what a logo file does, what local storage holds, and when advertising could load."
+      "title": "隐私：QR Studio 在你的浏览器里保留什么",
+      "description": "二维码生成器在你的浏览器里保留什么，标志文件会怎样，本地存储里有什么，广告在什么情况下会加载。"
     },
     "hero": {
-      "eyebrow": "Privacy",
-      "title": "Your codes stay in {emphasis}.",
-      "emphasis": "this browser",
-      "lede": "Last updated 28 November 2026."
+      "eyebrow": "隐私",
+      "title": "你的二维码留在{emphasis}里。",
+      "emphasis": "这个浏览器",
+      "lede": "最后更新于 2026 年 11 月 28 日。"
     },
-    "body": "## What you type into the generator\n\nThe fields for a link, Wi-Fi network, contact card or event are held in page memory by the running JavaScript. They are not sent to this server and not written to disk. When you reload or close the page, they are gone.\n\nThe page makes no network request while you edit or export a code. Once the code has loaded, the generator keeps working if the connection drops.\n\n## Logo files\n\nA logo is read with the browser's FileReader API and converted to a data URL in memory. The page uses that copy to draw the preview and the exported file. The image is never uploaded, and it is not included when style preferences are saved.\n\n## What stays on your device\n\nStyle choices are saved in `localStorage` under `qrstudiostyle.v1`. The record holds the error correction level, quiet zone, module and corner shapes, colours, gradient angle, logo size and shape, and the selected PNG size. It does not hold the payload you typed or the logo image.\n\nYou can remove it through your browser's site-data settings. The page will fall back to the default style on the next visit.\n\n## Downloads and the clipboard\n\nPNG and SVG files are generated in the browser from a blob URL. The download goes from the page to your device; no copy passes through the server. The copy button writes a PNG to the system clipboard only when you press it, and only if the browser allows it.\n\n## Advertising\n\nAdvertising is off in this build. No AdSense script loads, no cookies are set for ads, and the consent dialog does not appear. The slot markup renders nothing while the setting is false, so there is no reserved empty space either.\n\nIf advertising is enabled later, Google AdSense will load only after you accept the consent dialog. The answer is stored under `consent.ads.v1`. Google and its partners may then set cookies or use device identifiers to measure and personalise ads. Declining prevents the script from loading.\n\nGoogle describes its handling of partner data in the [Google privacy and terms](https://policies.google.com/technologies/partner-sites). Personalised advertising can be controlled at [adssettings.google.com](https://adssettings.google.com).\n\n## Analytics\n\nNo analytics script is configured. If one is added, it will need the same consent gate as advertising, and this page will name the provider before it ships.\n\n## Server logs\n\nThe hosting provider records standard request data: IP address, user agent, requested URL and time. Those logs are used for security and uptime, not for profiles. They do not contain anything you typed into the generator.\n\n## Fonts and third parties\n\nFonts are served from this domain through the framework's font pipeline, so visiting a page does not contact Google Fonts. While advertising is off, there are no third-party scripts on the site.\n\n## Your rights\n\nBecause the server keeps no codes, there is usually nothing to export or delete. For a question about this policy, write to [{email}](mailto:{email}).\n\n## Children\n\nThe site is not directed at children under 13 and does not knowingly collect information from them.\n\n## Changes\n\nIf this policy changes, the date at the top changes with it. Material changes will be noted on the [about page](/about)."
+    "body": "## 你在生成器里输入的内容\n\n链接、Wi-Fi 网络、联系人名片或事件的输入框，由运行中的 JavaScript 保存在页面内存里。它们不会发送到本服务器，也不会写入磁盘。刷新或关闭页面后，它们就消失了。\n\n编辑或导出二维码时，页面不会发出任何网络请求。页面加载完成之后，即使连接中断，生成器仍然可用。\n\n## 标志文件\n\n标志通过浏览器的 FileReader API 读取，并在内存中转换成 data URL。页面用这份副本绘制预览和导出文件。图片不会被上传，保存样式偏好时也不包含它。\n\n## 留在你设备上的内容\n\n样式选择保存在 `localStorage` 的 `qrstudiostyle.v1` 下。记录里包含纠错级别、静区、模块和定位角形状、颜色、渐变角度、标志尺寸和形状，以及所选的 PNG 尺寸。它不包含你输入的内容，也不包含标志图片。\n\n你可以在浏览器的站点数据设置里删除它。下次访问时，页面会回到默认样式。\n\n## 下载与剪贴板\n\nPNG 和 SVG 文件在浏览器里通过 blob URL 生成。下载从页面直接到你的设备，没有任何副本经过服务器。只有你按下复制按钮、并且浏览器允许时，复制按钮才会把 PNG 写入系统剪贴板。\n\n## 广告\n\n这个版本里广告是关闭的。不会加载 AdSense 脚本，不会为广告设置 Cookie，同意对话框也不会出现。设置为关闭时，广告位标记不渲染任何内容，因此也不会留下空白区域。\n\n如果以后开启广告，只有在你接受同意对话框之后，Google AdSense 才会加载。你的选择保存在 `consent.ads.v1` 下。之后 Google 及其合作伙伴可能会设置 Cookie，或使用设备标识符来衡量和个性化广告。拒绝则脚本不会加载。\n\nGoogle 在 [Google 隐私与条款](https://policies.google.com/technologies/partner-sites)中说明了它如何处理合作伙伴数据。个性化广告可以在 [adssettings.google.com](https://adssettings.google.com) 调整。\n\n## 分析\n\n没有配置任何分析脚本。如果将来添加，它需要和广告一样的同意流程，并且在发布之前，本页面会写明提供方。\n\n## 服务器日志\n\n托管服务商会记录标准的请求数据：IP 地址、用户代理、请求的 URL 和时间。这些日志用于安全和可用性，不用于建立画像。它们不包含你在生成器里输入的任何内容。\n\n## 字体与第三方\n\n字体通过框架的字体管线从本站域名提供，因此访问页面不会连接 Google Fonts。广告关闭期间，站点上没有任何第三方脚本。\n\n## 你的权利\n\n因为服务器不保存任何二维码，通常没有什么可以导出或删除。如果对本政策有疑问，请写信到 [{email}](mailto:{email})。\n\n## 儿童\n\n本站不面向 13 岁以下的儿童，也不会在知情的情况下收集他们的信息。\n\n## 变更\n\n如果本政策发生变化，顶部的日期会随之更新。重大变更会在[关于页面](/about)上注明。"
   },
   "terms": {
     "meta": {
-      "title": "QR Studio terms: ownership, acceptable use and liability",
-      "description": "The short terms for QR Studio: free to use, your codes stay yours, no warranty, and the rules for acceptable use."
+      "title": "QR Studio 条款：所有权、可接受的使用与责任",
+      "description": "QR Studio 的简短条款：免费使用，你的二维码归你，不提供担保，以及可接受使用的规则。"
     },
     "hero": {
-      "eyebrow": "Terms",
-      "title": "The {emphasis}.",
-      "emphasis": "short version",
-      "lede": "Last updated 28 November 2026."
+      "eyebrow": "条款",
+      "title": "{emphasis}。",
+      "emphasis": "简要说明",
+      "lede": "最后更新于 2026 年 11 月 28 日。"
     },
-    "body": "## Using the site\n\nYou may use the generator for personal and commercial work at no cost. No account is required and there is no download limit.\n\n## Your codes\n\nYou keep the rights to anything you enter. Because the generator runs in your browser, the operator never receives a copy and cannot recover, change or delete it.\n\nA code is static. Once it is printed or shared, it points at the destination you chose until that destination changes or disappears. There is no redirect service and no way to edit a code after export.\n\n## Acceptable use\n\nDo not use the site to create or distribute:\n\n- malware, phishing pages or fraudulent forms;\n- codes that impersonate a person, network or organisation in order to deceive;\n- content that infringes someone else's rights.\n\n## Wi-Fi and other shared data\n\nA Wi-Fi code contains the network password in readable form. You are responsible for deciding where that code is printed and who can see it. The same applies to contact details and any other payload you choose to publish.\n\n## No warranty\n\nThe site is provided as is, without warranty of any kind. A code that scans on screen may fail on paper, on an old phone or behind glass. Test anything you generate before you print it, publish it or rely on it.\n\n## Limitation of liability\n\nTo the extent permitted by law, the operator is not liable for indirect or consequential loss arising from use of the site, including a failed print run or a code that stops matching its destination.\n\n## Advertising\n\nPages may show third-party ads when advertising is enabled. Advertisers are responsible for their own content. See the [privacy policy](/privacy) for how consent and cookies work.\n\n## Changes\n\nThese terms may be updated. The date above changes when they do. Continued use after a change means you accept the new version.\n\n## Contact\n\nQuestions go to [{email}](mailto:{email}) or the [contact page](/contact)."
+    "body": "## 使用本站\n\n你可以免费将生成器用于个人和商业用途。不需要账号，下载次数也没有限制。\n\n## 你的二维码\n\n你输入的任何内容，权利都归你。因为生成器在你的浏览器里运行，运营方从不会收到副本，也无法恢复、修改或删除它。\n\n二维码是静态的。一旦印出或分享，它就一直指向你选定的目标，直到该目标发生变化或消失。没有跳转服务，导出之后也无法再编辑二维码。\n\n## 可接受的使用\n\n不要用本站创建或传播：\n\n- 恶意软件、钓鱼页面或欺诈性表单；\n- 冒充他人、网络或组织以进行欺骗的二维码；\n- 侵犯他人权利的内容。\n\n## Wi-Fi 与其他共享数据\n\nWi-Fi 二维码以可读形式包含网络密码。印在哪里、谁能看到，由你负责。联系方式和任何你选择公开的内容也一样。\n\n## 不提供担保\n\n本站按现状提供，不附带任何形式的担保。在屏幕上能扫的二维码，印在纸上、在老手机上、或隔着玻璃时可能失败。在印刷、发布或依赖你生成的任何内容之前，先测试。\n\n## 责任限制\n\n在法律允许的范围内，运营方不对使用本站所产生的间接或后果性损失承担责任，包括一批印刷失败，或二维码不再指向其目标。\n\n## 广告\n\n开启广告后，页面可能展示第三方广告。广告主对自己的内容负责。同意与 Cookie 的工作方式见[隐私政策](/privacy)。\n\n## 变更\n\n这些条款可能会更新。更新时，上方的日期会随之变化。变更后继续使用即表示你接受新版本。\n\n## 联系\n\n有疑问请写信到 [{email}](mailto:{email})，或使用[联系页面](/contact)。"
   },
   "guides": {
     "meta": {
-      "title": "QR code guides for link, Wi-Fi and print · QR Studio",
-      "description": "Make a link code that survives a print run, a Wi-Fi code guests can join, a logo that still scans, and a file sized for paper."
+      "title": "链接、Wi-Fi 与印刷的二维码指南 · QR Studio",
+      "description": "做一个经得起印刷的链接二维码，一个客人能加入的 Wi-Fi 二维码，一个仍然能扫的标志，以及一个适合纸张的文件。"
     },
     "hero": {
-      "eyebrow": "Guides",
-      "title": "Codes that work {emphasis}.",
-      "emphasis": "off the screen",
-      "lede": "Four short guides for the parts that decide whether a code scans: the destination, the network password, the logo and the paper."
+      "eyebrow": "指南",
+      "title": "离开{emphasis}也能扫的二维码。",
+      "emphasis": "屏幕",
+      "lede": "四篇短指南，讲决定二维码能否扫出来的几个部分：目标、网络密码、标志和纸张。"
     },
-    "action": "Make a code",
-    "body": "## Start with the destination\n\nMost failures happen before the design: a link that needs a login, a network password typed once and never tested, or a logo covering more of the code than the recovery data can replace. Fix the content first, then the style.\n\nEvery guide ends with the next step so you can move from a link to a print file without hunting through the site. The [generator](/) is on the home page and runs in your browser.",
-    "minRead": "{minutes} min read",
-    "listMinutes": "{minutes} min",
+    "action": "生成二维码",
+    "body": "## 从目标开始\n\n大多数失败发生在设计之前：需要登录的链接、只输入过一次从未测试的网络密码，或者一个遮住太多内容、超出纠错数据补救能力的标志。先修内容，再修样式。\n\n每篇指南都以下一步结尾，这样你可以从链接一路走到印刷文件，不用在站内到处找。[生成器](/)在首页，在你的浏览器里运行。",
+    "minRead": "{minutes} 分钟阅读",
+    "listMinutes": "{minutes} 分钟",
     "guideMeta": "{readTime} · {date}",
-    "backLabel": "All guides",
+    "backLabel": "全部指南",
     "items": {
       "qr-code-for-a-link": {
-        "title": "Make a QR code for a link",
-        "description": "Point a phone at a link you can trust. How to enter the URL, check it before you share it, and avoid codes that break after printing.",
-        "body": "A link code is the simplest QR code and the easiest one to get wrong. The pattern is fixed when you download it, so a typo or a redirect you do not control follows the code for as long as it is in use.\n\n## Enter the address\n\nOpen the **Website** tab and type the address. A bare domain is fine: `example.com` becomes `https://example.com`. Keep the path and query string exactly as they appear in the browser, including capital letters. Many servers treat `/Menu` and `/menu` as different pages.\n\nThe preview redraws on every keystroke. The line under it reports the QR version, the module count and the error correction level, for example `Version 3 · 29 × 29 modules · EC M`. Use that number when you compare two versions of the same link: a longer address produces a denser code.\n\n## Check the link before you make the code\n\nOpen the address in a private window first. A private window has no login cookie, so it shows what a stranger will see. If the page needs a session, the QR code will send most people to a sign-in screen.\n\nWatch for three failures:\n\n- The link points at a preview or staging host that is not public.\n- The link goes through a shortener with an expiry date or a redirect chain you do not control.\n- The page is HTTP, so some scanners warn before opening it.\n\n## Scan it before you share it\n\nPoint a phone camera at the preview while the page is still open. The phone should offer the exact URL. Do this on a second phone if the code is going on a sign; camera apps differ in how they handle a link that is slightly damaged.\n\nIf the code opens the wrong page, edit the field and scan again. Nothing is encoded until the moment you download, so the preview and the export always match.\n\n## Download\n\n**Download SVG** gives a vector file for a designer or a printer. **Download PNG** gives a bitmap at the size selected in the export panel, from 512 to 4096 pixels. A link code is usually shared on a screen, so 512 or 1024 is enough. For anything printed, see [print a QR code](/guides/print-a-qr-code).\n\n## When the destination changes\n\nA static code cannot be edited. If the link moves, the old code keeps pointing at the old address until it fails. The usual workaround is a redirect on a domain you own, so you can change the target without reprinting. If you use one, test the redirect from a private window and keep the same URL for as long as the code is in use.\n\n> A free shortener is a third party holding the only copy of your destination. Use your own domain or keep the full address in the code.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or make a [Wi-Fi code](/guides/wifi-qr-code) for the same room."
+        "title": "为链接生成二维码",
+        "description": "让手机指向一个你能信任的链接。如何填写 URL，分享前如何检查，以及如何避免印完就失效的二维码。",
+        "body": "链接二维码是最简单的二维码，也最容易出错。图案在你下载时就固定了，所以一个拼写错误，或者一个不受你控制的跳转，会跟着这个二维码，直到它不再使用。\n\n## 填写地址\n\n打开 **网站** 标签，输入地址。只写域名也可以：`example.com` 会变成 `https://example.com`。路径和查询字符串要和浏览器里完全一致，包括大小写。很多服务器会把 `/Menu` 和 `/menu` 当成不同的页面。\n\n每次按键，预览都会重画。下面一行会显示二维码版本、模块数量和纠错级别，例如 `Version 3 · 29 × 29 modules · EC M`。对比同一链接的两个版本时，可以看这个数字：地址越长，图案越密。\n\n## 生成之前先检查链接\n\n先用无痕窗口打开这个地址。无痕窗口没有登录 Cookie，所以它显示的是陌生人会看到的内容。如果页面需要会话，二维码会把大多数人送到登录页。\n\n注意三种失败：\n\n- 链接指向一个不公开的预览或测试主机。\n- 链接经过一个有有效期、或者跳转链不受你控制的短链服务。\n- 页面是 HTTP，有些扫描器会在打开前提示。\n\n## 分享之前先扫一次\n\n页面还开着的时候，用手机相机对准预览。手机应该会给出那个确切的 URL。如果二维码要上招牌，换第二台手机再做一次；不同相机应用处理轻微损坏的链接时表现不一样。\n\n如果二维码打开了错误的页面，修改输入框再扫一次。在你下载的那一刻之前，什么都没有被编码，所以预览和导出总是一致的。\n\n## 下载\n\n**下载 SVG** 得到的是矢量文件，适合设计师或印刷厂。**下载 PNG** 得到的是位图，尺寸在导出面板里选择，从 512 到 4096 像素。链接二维码通常在屏幕上分享，512 或 1024 就够了。要印刷的话，看[如何印出能扫的二维码](/guides/print-a-qr-code)。\n\n## 目标变了怎么办\n\n静态二维码无法编辑。如果链接换了位置，旧二维码会一直指向旧地址，直到彻底失效。常见的做法是在你自己拥有的域名上做一层跳转，这样不用重印就能更换目标。如果这样做，用无痕窗口测试跳转，并在二维码使用期间保持同一个 URL。\n\n> 免费短链服务是第三方，握着你目标的唯一副本。用你自己的域名，或者把完整地址留在二维码里。\n\n下一步：[如何印出能扫的二维码](/guides/print-a-qr-code)，或者为同一个房间做一个 [Wi-Fi 二维码](/guides/wifi-qr-code)。"
       },
       "wifi-qr-code": {
-        "title": "Make a Wi-Fi QR code",
-        "description": "Let guests join your network without typing a password. Set the SSID, security type and hidden flag, then weigh who can read the code.",
-        "body": "A Wi-Fi code saves a guest from spelling out a password from a card. The phone reads the network name and password from the pattern and offers to join. The same data is readable by anyone with a camera, so decide where the code belongs before you print it.\n\n## Anyone who scans it can read the password\n\nThe password is stored in the code as plain text inside the Wi-Fi payload. There is no encryption and no account check. Any scanner app, including ones that show the raw contents instead of joining, will display it.\n\nTreat the printed code as a password written on the wall. Put it where guests already are: a table, a room, a counter. Keep it away from a street-facing window if the network is the one your own devices use. If the code is only for visitors, create a guest network and print a code for that instead.\n\n## Fill in the network details\n\nOpen the **Wi-Fi** tab. The fields map to the standard Wi-Fi payload:\n\n- **Network name (SSID)** must match exactly. Spaces and capitals count.\n- **Security** is WPA / WPA2 / WPA3 for almost every current router. Choose WEP only for old hardware, and Open, no password for a network with no password.\n- **Password** is the network password, not the router admin password.\n- **This network is hidden** adds the hidden flag. It does not make the network safer and it does not let a phone find a network that is out of range.\n\nThe encoder escapes the characters that would otherwise break the payload: backslash, semicolon, comma, colon and double quote. A password containing those characters still works, but test it on a phone before you print a hundred cards.\n\n## Check it on both phone types\n\nScan the preview with an iPhone and with an Android phone. Both should show the network name and offer to join without asking you to type anything. If one joins and the other does not, the security type is the usual cause. Change it and scan again.\n\nThe app on the phone does the joining. Some Android cameras open a prompt first, and some older phones ignore hidden networks until Bluetooth or location is on. That is the phone, not the code.\n\n## Changing the password\n\nA Wi-Fi code is static. Change the router password and every printed code stops working. Keep the source file or a note with the SSID and security type so you can make a replacement without guessing. The password itself is not saved by this site, so keep it somewhere you control.\n\n## Print and place it\n\nUse **Download SVG** for a printed sign or **Download PNG** at 1024 pixels or more for a screen. Keep four modules of quiet zone around the code and test the print at full size. The [print guide](/guides/print-a-qr-code) covers size and contrast.\n\n> A guest network with a rotating password is the safe version of this idea. The code leaks the password by design, so give it a password you are willing to publish.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or read about [adding a logo](/guides/qr-code-with-a-logo)."
+        "title": "制作 Wi-Fi 二维码",
+        "description": "让客人不用手打密码就能加入网络。设置 SSID、安全类型和隐藏标记，再权衡谁能读到这个二维码。",
+        "body": "Wi-Fi 二维码省去了客人对着卡片拼写密码的麻烦。手机从图案里读出网络名称和密码，然后提示加入。同样的数据，任何有相机的人都能读到，所以印之前先想好它该放在哪里。\n\n## 扫描的人都能读到密码\n\n密码以明文形式存放在二维码的 Wi-Fi 内容里。没有加密，也没有账号校验。任何扫描应用都会把它显示出来，包括那些只显示原始内容而不加入网络的应用。\n\n把印出来的二维码当成写在墙上的密码。放在客人本来就在的地方：桌子、房间、柜台。如果这个网络是你自己的设备在用的，就别让它对着临街的窗户。如果二维码只给访客用，就建一个访客网络，为它印一个二维码。\n\n## 填写网络信息\n\n打开 **Wi-Fi** 标签。各字段对应标准的 Wi-Fi 内容格式：\n\n- **网络名称（SSID）**必须完全一致。空格和大小写都算数。\n- **安全类型**对现在几乎所有路由器都是 WPA / WPA2 / WPA3。只有旧设备才选 WEP；没有密码的网络选开放、无密码。\n- **密码**是网络密码，不是路由器管理密码。\n- **此网络已隐藏**会加上隐藏标记。它不会让网络更安全，也不会让手机找到超出范围的网络。\n\n编码器会转义那些会破坏内容的字符：反斜杠、分号、逗号、冒号和双引号。包含这些字符的密码仍然可用，但在印一百张卡片之前，先用手机测一下。\n\n## 两种手机都测\n\n用 iPhone 和一台 Android 手机分别扫预览。两台都应该显示网络名称，并提示加入，不要求你输入任何东西。如果一台能加入、另一台不能，通常是安全类型的问题。改一下再扫。\n\n加入网络的是手机上的应用。有些 Android 相机先弹一个提示，有些旧手机在蓝牙或定位关闭时会忽略隐藏网络。那是手机的问题，不是二维码的问题。\n\n## 更换密码\n\nWi-Fi 二维码是静态的。改了路由器密码，每一张印出去的二维码都会失效。留好源文件，或者记下 SSID 和安全类型，这样重做时不用靠猜。本站不保存密码本身，所以请把它放在你能控制的地方。\n\n## 打印与摆放\n\n印招牌用 **下载 SVG**，屏幕用 1024 像素或更大的 **下载 PNG**。二维码周围留四个模块的静区，按实际尺寸测试打印。[印刷指南](/guides/print-a-qr-code)讲了尺寸和对比度。\n\n> 带轮换密码的访客网络，是这个思路的安全版本。二维码按设计就会泄露密码，所以给它一个你愿意公开的密码。\n\n下一步：[如何印出能扫的二维码](/guides/print-a-qr-code)，或者了解[如何添加标志](/guides/qr-code-with-a-logo)。"
       },
       "qr-code-with-a-logo": {
-        "title": "Put a logo in a QR code",
-        "description": "Add a logo without breaking the scan. How error correction, logo size and the quiet zone interact, and what to check before exporting.",
-        "body": "A logo in the middle of a QR code works because the format stores spare data for recovery. Cover too much of the pattern and a scanner has nothing left to read. The safe range is narrower than it looks.\n\n## How the recovery works\n\nError correction adds redundant data so a scanner can rebuild damaged modules. The four levels recover roughly 7%, 15%, 25% and 30% of the code. With a logo in place, the tool switches to H, the 30% level, when error correction is set to Auto.\n\nThat 30% is a budget, not free space. It also has to cover print defects, glare and a camera at an angle. A logo that uses the whole budget leaves nothing for the real world.\n\n## Add the file\n\nOpen **Style and size**, then **Choose image**. PNG, JPEG, SVG and WebP are accepted, up to 4 MB. The file is read in your browser with the FileReader API and held in memory as a data URL. It is not uploaded, and it is not saved with your style preferences: reload the page and the logo is gone.\n\nA square image with a transparent background gives the cleanest result. The size slider runs from 10% to 25% of the code width.\n\n## Keep the logo small\n\nThe check panel calculates the covered area from the logo box and its shape. Above 15% it warns that the logo is large. Above 22% it reports an error and says to keep the logo under 20%. Use the error as a hard stop and the warning as a reason to scan with more phones.\n\nThe backing shape matters. A circle covers less than a square of the same width, so the same slider value is slightly safer with **Circle backing** than with **Rounded backing**. **No backing** leaves the modules visible behind the logo, which only works for a logo with a transparent background.\n\n## Contrast and the quiet zone\n\nA logo does not excuse low contrast. Dark modules on a light background scan best. The panel tests both stops of a gradient against the background and reports an error under 3:1 and a warning under 4.5:1.\n\nKeep the quiet zone at four modules. The slider goes to zero, and a code printed without that margin can fail even when the rest of the pattern is perfect. The check panel reports an error below two modules.\n\n## Test the export, not the preview\n\nDownload the PNG or SVG and open the downloaded file, then scan that. The preview and the export use the same scene, but scanning the file catches a wrong size choice. For print, take the SVG and check that the logo is embedded rather than linked.\n\nScan with at least two phones, one held close and one at arm's length. If either hesitates, shrink the logo by a few percent and scan again.\n\n> The logo is decoration on top of a data format. If the code has to scan first time, use a smaller logo or none at all.\n\nNext: [print a QR code that scans](/guides/print-a-qr-code), or go back to [making a link code](/guides/qr-code-for-a-link)."
+        "title": "在二维码里放标志",
+        "description": "添加标志又不破坏扫描。纠错、标志尺寸和静区如何互相影响，以及导出前该检查什么。",
+        "body": "二维码中间的标志能成立，是因为格式里存了用于恢复的冗余数据。遮住太多图案，扫描器就没有东西可读了。安全范围比看上去要窄。\n\n## 恢复是怎么工作的\n\n纠错会加入冗余数据，让扫描器能重建损坏的模块。四个级别大致能恢复二维码的 7%、15%、25% 和 30%。放上标志后，如果纠错设置为自动，工具会切换到 H，也就是 30% 那一级。\n\n那 30% 是预算，不是白给的空间。它还要用来应付印刷缺陷、反光和斜着拍的相机。把预算全用掉的标志，没有给现实世界留任何余量。\n\n## 添加文件\n\n打开 **样式和尺寸**，再点 **选择图片**。接受 PNG、JPEG、SVG 和 WebP，最大 4 MB。文件用浏览器的 FileReader API 读取，以 data URL 的形式留在内存里。它不会被上传，也不会随样式偏好保存：刷新页面，标志就没了。\n\n方形、背景透明的图片效果最好。尺寸滑块从二维码宽度的 10% 到 25%。\n\n## 标志要小\n\n检查面板会根据标志框和它的形状计算覆盖面积。超过 15% 时警告标志偏大。超过 22% 时报错，并提示把标志控制在 20% 以内。把报错当作硬性停止，把警告当作多用几台手机测试的理由。\n\n底衬形状也有影响。同样宽度下，圆形比方形覆盖得少，所以同样的滑块数值，**圆形底衬**比**圆角底衬**稍微安全一些。**无底衬**会让标志后面的模块露出来，这只有背景透明的标志才行。\n\n## 对比度与静区\n\n有标志也不能降低对比度要求。浅色背景上的深色模块最好扫。面板会用渐变的两个端点分别和背景对比，低于 3:1 报错，低于 4.5:1 警告。\n\n静区保持在四个模块。滑块能调到零，而一个没有这点留白的二维码，即使图案其余部分完美，也可能扫不出来。低于两个模块时，检查面板会报错。\n\n## 测试导出文件，而不是预览\n\n下载 PNG 或 SVG，打开下载下来的文件，再扫它。预览和导出用的是同一个场景，但扫文件能发现尺寸选错的问题。要印刷就取 SVG，并确认标志是嵌入的，而不是外链的。\n\n至少用两台手机扫，一台拿近，一台伸直手臂。如果有一台犹豫，就把标志缩小几个百分点再扫。\n\n> 标志是数据格式之上的一层装饰。如果二维码必须第一次就扫出来，用更小的标志，或者干脆不用。\n\n下一步：[如何印出能扫的二维码](/guides/print-a-qr-code)，或者回到[制作链接二维码](/guides/qr-code-for-a-link)。"
       },
       "print-a-qr-code": {
-        "title": "Print a QR code that scans",
-        "description": "Choose SVG or PNG, size it for the distance people will scan from, and check contrast and quiet zone before the printer runs.",
-        "body": "A code that scans on screen can still fail on paper. Printers soften edges, shrink the layout and add a sheen that reflects a phone flash. Size, contrast and the quiet zone are what decide whether the printed version works.\n\n## Choose SVG or PNG\n\n**SVG** is the vector export. It scales to any physical size without losing the sharp module edges, so it is the better choice for a printer, a sign shop or a designer. Send the SVG as a file, not a screenshot of it.\n\n**PNG** is a bitmap at 512, 1024, 2048 or 4096 pixels. Use it when the printer or the layout tool cannot take SVG. The check panel warns when the selected size gives fewer than four pixels per module.\n\nA 4 cm code printed at 300 dpi needs about 472 pixels across. At 1024 pixels you have room to spare. Do not print a 512 pixel file at 10 cm and expect sharp edges.\n\n## Size it for the distance\n\nThe rough rule from sign work: the code should be about one tenth of the distance it will be scanned from. A code read from 30 cm needs to be around 3 cm across. A poster read from three metres needs about 30 cm.\n\nFor a phone held close, do not go below 2 cm across. That is the practical floor for a clean print, and a dense code needs more.\n\n## Keep the quiet zone\n\nThe quiet zone is the empty border around the pattern. Four modules is the safe minimum. The margin slider in **Style and size** controls it, and the check panel reports an error below two modules.\n\nWhen you place the code in a layout, do not crop the border to make it fit. Give it its own white box, and keep other text and graphics outside that box.\n\n## Use dark modules on a light background\n\nScanners expect dark modules on a light surface. A light code on a dark background looks good and fails on a fair number of phones. If the design needs a dark panel, put the code on a white patch inside it.\n\nAvoid gradients behind the code and low contrast between the two colours. A gradient inside the modules is supported, but the panel tests both ends of it for contrast.\n\n## Pick the right surface\n\nMatte paper scans better than gloss. A laminated sign under a downlight can throw glare straight into the camera. If the sign is outdoors, keep the code out of direct sun and make it larger than the indoor version.\n\nPlace it where someone can stand square to it. A code on a curved surface or at a steep angle is harder to read, and a code behind glass adds a reflection.\n\n## Test the print, not the screen\n\nPrint one copy at 100% and scan it with two phones. Check the paper version at the distance people will actually use, not with the phone pressed against the page. If the print is being scaled by the printer dialog, turn that off: a code printed at 90% has thinner modules and a smaller quiet zone than the one you checked.\n\nOnly then run the full batch. A failed print run is more expensive than one test sheet.\n\n> The checks panel measures the file. The test sheet measures the printer. Do both before a large order.\n\nNext: [add a logo](/guides/qr-code-with-a-logo) if the code needs a mark, or go back to [making a link code](/guides/qr-code-for-a-link)."
+        "title": "印出能扫的二维码",
+        "description": "选 SVG 还是 PNG，按人们扫码的距离定尺寸，在开印之前检查对比度和静区。",
+        "body": "在屏幕上能扫的二维码，印在纸上仍可能失败。打印机会让边缘变软、把版面缩小，还会加上一层反光，把手机闪光灯的光反射回去。尺寸、对比度和静区决定印出来的版本是否可用。\n\n## 选 SVG 还是 PNG\n\n**SVG** 是矢量导出。它可以缩放到任意物理尺寸而不丢失清晰的模块边缘，所以更适合印刷厂、招牌店或设计师。发 SVG 文件本身，不要发它的截图。\n\n**PNG** 是位图，尺寸为 512、1024、2048 或 4096 像素。印刷厂或排版工具不支持 SVG 时用它。所选尺寸让每个模块少于四个像素时，检查面板会警告。\n\n一个 4 厘米的二维码，按 300 dpi 印刷大约需要 472 像素宽。1024 像素就有余量了。别把 512 像素的文件印到 10 厘米，还指望边缘清晰。\n\n## 按距离定尺寸\n\n招牌行业有个粗略规则：二维码的尺寸大约是扫码距离的十分之一。从 30 厘米处扫的二维码，大约要 3 厘米宽。从三米外看的海报，大约要 30 厘米。\n\n手机拿得很近时，宽度不要低于 2 厘米。这是清晰印刷的实际下限，图案密的二维码还需要更大。\n\n## 保留静区\n\n静区是图案周围的空白边框。四个模块是安全下限。**样式和尺寸**里的留白滑块控制它，低于两个模块时检查面板会报错。\n\n把二维码放进版面时，不要为了塞进去而裁掉边框。给它单独一个白框，其他文字和图形都放在框外。\n\n## 浅底深模块\n\n扫描器期待的是浅色表面上的深色模块。深色背景上的浅色二维码很好看，但在相当一部分手机上会失败。如果设计上必须有深色区块，就把二维码放在区块里的一块白色区域上。\n\n避免二维码背后的渐变，也避免两种颜色之间对比度过低。模块内部的渐变是支持的，但面板会检查它两端的对比度。\n\n## 选对表面\n\n哑光纸比光面纸好扫。在射灯下的覆膜招牌，会把反光直接送进相机。户外招牌要让二维码避开直射阳光，并且比室内版本做得更大。\n\n放在人能够正对着站的位置。曲面或大角度上的二维码更难读，玻璃后面的二维码还会多一层反射。\n\n## 测试打印，而不是屏幕\n\n按 100% 印一张，用两台手机扫。按人们实际使用的距离检查纸质版本，而不是把手机贴在纸上。如果打印对话框在缩放，把它关掉：按 90% 印出来的二维码，模块比检查过的更细，静区也更小。\n\n之后才开整批印刷。一批印废的代价比一张测试纸高得多。\n\n> 检查面板量的是文件。测试纸量的是打印机。大批量下单之前，两样都做。\n\n下一步：如果二维码需要一个标记，看[如何添加标志](/guides/qr-code-with-a-logo)；或者回到[制作链接二维码](/guides/qr-code-for-a-link)。"
       }
     }
   },
   "tool": {
-    "tablistLabel": "What the QR code should contain",
+    "tablistLabel": "二维码里要包含什么",
     "tabs": {
-      "url": "Website",
-      "text": "Text",
+      "url": "网站",
+      "text": "文本",
       "wifi": "Wi-Fi",
-      "vcard": "Contact",
-      "email": "Email",
-      "sms": "SMS",
-      "phone": "Phone",
-      "geo": "Location",
-      "event": "Event"
+      "vcard": "联系人",
+      "email": "邮件",
+      "sms": "短信",
+      "phone": "电话",
+      "geo": "位置",
+      "event": "事件"
     },
-    "errorTooMuch": "That is too much data for one QR code. Shorten the text or use a link.",
+    "errorTooMuch": "内容太多，一个二维码放不下。缩短文本，或者改用链接。",
     "meta": {
-      "version": "Version {version}",
-      "modules": "{count} × {count} modules",
-      "ecl": "EC {ecl}",
-      "autoLowered": "(auto-lowered to fit)",
+      "version": "版本 {version}",
+      "modules": "{count} × {count} 个模块",
+      "ecl": "纠错 {ecl}",
+      "autoLowered": "（已自动降低以适配）",
       "join": " · "
     },
     "status": {
-      "imageFailed": "The browser could not create the image.",
-      "copyUnsupported": "Copying images is not supported in this browser. Use Download PNG.",
-      "copied": "Copied to clipboard.",
-      "clipboardBlocked": "The browser blocked the clipboard. Use Download PNG instead.",
-      "notImage": "That file is not an image.",
-      "logoTooBig": "Keep the logo under 4 MB.",
-      "logoAdded": "Logo added.",
-      "imageUnreadable": "That image could not be read."
+      "imageFailed": "浏览器无法生成这张图片。",
+      "copyUnsupported": "这个浏览器不支持复制图片。请使用下载 PNG。",
+      "copied": "已复制到剪贴板。",
+      "clipboardBlocked": "浏览器阻止了剪贴板访问。请改用下载 PNG。",
+      "notImage": "这个文件不是图片。",
+      "logoTooBig": "标志请控制在 4 MB 以内。",
+      "logoAdded": "已添加标志。",
+      "imageUnreadable": "无法读取这张图片。"
     },
-    "logoNone": "No logo",
+    "logoNone": "无标志",
     "filePrefix": "qr",
     "url": {
-      "label": "Website address",
+      "label": "网站地址",
       "placeholder": "https://example.com",
-      "hintBefore": "A domain works too. ",
+      "hintBefore": "只写域名也可以。",
       "hintExample": "example.com",
-      "hintMiddle": " becomes ",
+      "hintMiddle": " 会变成 ",
       "hintUrl": "https://example.com"
     },
     "text": {
-      "label": "Text",
-      "placeholder": "Any text: a coupon code, a note, a serial number",
-      "hint": "Up to about 1,200 characters. Very long text creates a dense code that needs a larger print."
+      "label": "文本",
+      "placeholder": "任意文本：优惠码、便签、序列号",
+      "hint": "最多约 1,200 个字符。文本很长时图案会很密，需要印得更大。"
     },
     "wifi": {
-      "ssid": "Network name (SSID)",
+      "ssid": "网络名称（SSID）",
       "ssidPlaceholder": "Cafe Guest",
-      "security": "Security",
+      "security": "安全类型",
       "securityWpa": "WPA / WPA2 / WPA3",
       "securityWep": "WEP",
-      "securityOpen": "Open, no password",
-      "password": "Password",
-      "passwordPlaceholder": "Password",
-      "hidden": "This network is hidden"
+      "securityOpen": "开放，无密码",
+      "password": "密码",
+      "passwordPlaceholder": "密码",
+      "hidden": "此网络已隐藏"
     },
     "vcard": {
-      "firstName": "First name",
-      "lastName": "Last name",
-      "company": "Company",
-      "jobTitle": "Job title",
-      "phone": "Phone",
-      "email": "Email",
-      "website": "Website",
+      "firstName": "名字",
+      "lastName": "姓氏",
+      "company": "公司",
+      "jobTitle": "职位",
+      "phone": "电话",
+      "email": "邮箱",
+      "website": "网站",
       "websitePlaceholder": "example.com",
-      "address": "Address",
-      "note": "Note",
-      "notePlaceholder": "Anything the contact should know"
+      "address": "地址",
+      "note": "备注",
+      "notePlaceholder": "联系人需要知道的其他信息"
     },
     "email": {
-      "to": "Send to",
+      "to": "收件人",
       "toPlaceholder": "hello@example.com",
-      "subject": "Subject",
-      "message": "Message",
-      "messagePlaceholder": "The email body"
+      "subject": "主题",
+      "message": "正文",
+      "messagePlaceholder": "邮件正文"
     },
     "sms": {
-      "number": "Phone number",
+      "number": "电话号码",
       "numberPlaceholder": "+1 555 0100",
-      "message": "Message",
-      "messagePlaceholder": "Pre-filled text message"
+      "message": "短信内容",
+      "messagePlaceholder": "预填的短信内容"
     },
     "phone": {
-      "number": "Phone number",
+      "number": "电话号码",
       "numberPlaceholder": "+1 555 0100",
-      "hint": "Scanning opens the dialler with the number filled in. It does not call on its own."
+      "hint": "扫描后会打开拨号界面并填好号码，不会自动拨出。"
     },
     "geo": {
-      "lat": "Latitude",
+      "lat": "纬度",
       "latPlaceholder": "48.8584",
-      "lng": "Longitude",
+      "lng": "经度",
       "lngPlaceholder": "2.2945",
-      "hint": "Tip: right-click a spot in Google Maps to copy its coordinates."
+      "hint": "小技巧：在 Google 地图里右键点击某处即可复制坐标。"
     },
     "event": {
-      "name": "Event name",
-      "namePlaceholder": "Launch party",
-      "start": "Starts",
-      "end": "Ends (optional)",
-      "location": "Location",
+      "name": "活动名称",
+      "namePlaceholder": "发布会",
+      "start": "开始",
+      "end": "结束（可选）",
+      "location": "地点",
       "locationPlaceholder": "The Old Print Works, London",
-      "description": "Description",
-      "descriptionPlaceholder": "What is happening"
+      "description": "描述",
+      "descriptionPlaceholder": "活动内容"
     },
     "style": {
-      "summary": "Style and size",
-      "errorCorrection": "Error correction",
-      "eclAuto": "Auto (recommended)",
-      "eclL": "L, 7% recovery",
-      "eclM": "M, 15%",
-      "eclQ": "Q, 25%",
-      "eclH": "H, 30%, best for logos",
-      "quietZone": "Quiet zone",
-      "moduleShape": "Module shape",
-      "moduleSquare": "Square",
-      "moduleRounded": "Rounded",
-      "moduleDots": "Dots",
-      "cornerShape": "Corner shape",
-      "cornerSquare": "Square",
-      "cornerRounded": "Rounded",
-      "cornerCircle": "Circle",
-      "codeColour": "Code colour",
-      "background": "Background",
-      "gradient": "Gradient code",
-      "gradientTo": "Gradient second colour",
-      "gradientAngle": "Gradient angle",
-      "logo": "Logo",
-      "chooseImage": "Choose image",
-      "remove": "Remove",
-      "logoSize": "Logo size",
-      "logoShape": "Logo background shape",
-      "logoRounded": "Rounded backing",
-      "logoCircle": "Circle backing",
-      "logoNone": "No backing",
-      "presets": "Presets",
-      "presetClassic": "Classic",
-      "presetPaper": "Paper",
-      "presetViolet": "Violet"
+      "summary": "样式和尺寸",
+      "errorCorrection": "纠错级别",
+      "eclAuto": "自动（推荐）",
+      "eclL": "L，7% 恢复",
+      "eclM": "M，15%",
+      "eclQ": "Q，25%",
+      "eclH": "H，30%，最适合标志",
+      "quietZone": "静区",
+      "moduleShape": "模块形状",
+      "moduleSquare": "方形",
+      "moduleRounded": "圆角",
+      "moduleDots": "圆点",
+      "cornerShape": "定位角形状",
+      "cornerSquare": "方形",
+      "cornerRounded": "圆角",
+      "cornerCircle": "圆形",
+      "codeColour": "二维码颜色",
+      "background": "背景",
+      "gradient": "渐变二维码",
+      "gradientTo": "渐变第二色",
+      "gradientAngle": "渐变角度",
+      "logo": "标志",
+      "chooseImage": "选择图片",
+      "remove": "移除",
+      "logoSize": "标志尺寸",
+      "logoShape": "标志底衬形状",
+      "logoRounded": "圆角底衬",
+      "logoCircle": "圆形底衬",
+      "logoNone": "无底衬",
+      "presets": "预设",
+      "presetClassic": "经典",
+      "presetPaper": "纸色",
+      "presetViolet": "紫色"
     },
     "preview": {
-      "label": "Preview and download",
-      "pngSize": "PNG size",
-      "downloadPng": "Download PNG",
-      "downloadSvg": "Download SVG",
-      "copyImage": "Copy image"
+      "label": "预览与下载",
+      "pngSize": "PNG 尺寸",
+      "downloadPng": "下载 PNG",
+      "downloadSvg": "下载 SVG",
+      "copyImage": "复制图片"
     },
     "checks": {
-      "contrastError": "Contrast is too low. Increase the difference between the code and the background.",
-      "contrastWarn": "Contrast is low. Darker modules or a lighter background scan better.",
-      "quietError": "Leave at least a 4-module quiet zone or scanners may not find the code.",
-      "quietWarn": "A 4-module quiet zone is the safe minimum for print.",
-      "logoError": "The logo covers too much of the code. Keep it under 20%.",
-      "logoWarn": "The logo is large. Use error correction H and test with several phones.",
-      "logoEcl": "A logo needs error correction H. Set it to auto or H.",
-      "roundedModules": "Dense code with rounded modules can be hard to scan. Try square modules.",
-      "smallExport": "This export is small for the number of modules. Choose a larger PNG.",
-      "sample": "This is a sample. Add your own content above.",
-      "ok": "Looks good. Test it with two different phones before printing."
+      "contrastError": "对比度太低。加大二维码与背景之间的差异。",
+      "contrastWarn": "对比度偏低。更深的模块或更浅的背景更好扫。",
+      "quietError": "至少留出 4 个模块的静区，否则扫描器可能找不到二维码。",
+      "quietWarn": "4 个模块的静区是印刷的安全下限。",
+      "logoError": "标志遮住了太多内容。请控制在 20% 以内。",
+      "logoWarn": "标志偏大。请使用 H 级纠错，并用几台手机测试。",
+      "logoEcl": "带标志需要 H 级纠错。请设为自动或 H。",
+      "roundedModules": "图案密且模块为圆角时可能难扫。试试方形模块。",
+      "smallExport": "相对于模块数量，这个导出尺寸偏小。请选择更大的 PNG。",
+      "sample": "这是示例。在上方填入你自己的内容。",
+      "ok": "看起来不错。印刷前用两台不同的手机测试。"
     },
     "describe": {
-      "url": "QR code linking to {value}",
-      "urlFallback": "a website",
-      "text": "QR code containing text",
-      "wifi": "QR code that joins the Wi-Fi network {value}",
-      "vcard": "QR code with the contact card",
-      "vcardNamed": "QR code with the contact card for {value}",
-      "email": "QR code that opens an email draft",
-      "sms": "QR code that opens a text message",
-      "phone": "QR code that dials a phone number",
-      "geo": "QR code that opens a map location",
-      "event": "QR code that adds the event {value} to a calendar",
-      "fallback": "QR code"
+      "url": "指向 {value} 的二维码",
+      "urlFallback": "一个网站",
+      "text": "包含文本的二维码",
+      "wifi": "加入 Wi-Fi 网络 {value} 的二维码",
+      "vcard": "包含联系人名片的二维码",
+      "vcardNamed": "包含 {value} 联系人名片的二维码",
+      "email": "打开邮件草稿的二维码",
+      "sms": "打开短信的二维码",
+      "phone": "拨打电话号码的二维码",
+      "geo": "打开地图位置的二维码",
+      "event": "把活动 {value} 加入日历的二维码",
+      "fallback": "二维码"
     }
   }
 }
