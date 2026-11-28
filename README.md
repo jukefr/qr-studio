@@ -19,6 +19,8 @@ Live at <https://qr.juke.fr>. Source at <https://github.com/jukefr/qr-studio>.
 - **Exports**: PNG from 512 to 4096 pixels, SVG, or a PNG copied to the clipboard. No watermark.
 - **Nothing leaves the page**: the matrix, preview, checks and files are all produced locally.
 
+There is no GitHub Actions or hosted CI. Checks run locally.
+
 ## Run it
 
 Requires [Bun](https://bun.sh) 1.2 or newer.

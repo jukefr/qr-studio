@@ -13,6 +13,11 @@ History and copy are QR Studio's own.
 
 ---
 
+## 0.1 No GitHub Actions
+
+Never add `.github/workflows`, Dependabot, or any hosted CI. The free account minutes are finite and
+all checks run locally with `bun run verify`.
+
 ## 1. Non-negotiables
 
 - **The generator runs in the browser.** Matrix, preview, checks and export are local. Never add an
