@@ -1,30 +1,23 @@
-# Grindset Web Bootstrap
+# QR Studio
 
-A starting point for small, ad-supported web apps. **Bun + Next.js + Bulma + TypeScript**, one set
-of design tokens, SEO and AdSense wiring, and a deploy script for a plain VPS.
+A QR code generator that runs entirely in the browser. Links, plain text, Wi-Fi networks, contact
+cards, email, SMS, phone numbers, map coordinates and calendar events. Style the code, add a logo,
+check that it will scan, then download PNG or SVG.
 
-No Tailwind, no component library, no CMS. The design is a small editorial system: serif headlines,
-sans body, mono labels, hairline borders and one accent colour per site.
+Built by GrindApp with **Bun + Next.js + Bulma + TypeScript**. No accounts, no uploads, no redirect
+service.
 
-![The template home page](docs/landing.png)
+## What it does
 
-The demo content is about the template itself. When you copy it, run the init script and replace the
-home page with the real product.
+- **Nine payload types** with real fields, so the escaping is handled for you.
+- **Style controls**: module and corner shape, solid or gradient colours, quiet zone, presets.
+- **Logo support**: PNG, JPEG, SVG or WebP up to 4 MB. Error correction rises to H automatically.
+- **Checks before export**: contrast (both gradient stops), quiet zone, logo coverage and pixels per
+  module, computed from the same numbers the renderer uses.
+- **Exports**: PNG from 512 to 4096 pixels, SVG, or a PNG copied to the clipboard. No watermark.
+- **Nothing leaves the page**: the matrix, preview, checks and files are all produced locally.
 
-## What is included
-
-- **Next.js 16 App Router**, TypeScript, server components by default.
-- **Bulma 1.0.4** for forms, columns and a reset, bridged to the design tokens.
-- **Two themes** (dark and warm paper) from the same token file.
-- **Fonts self-hosted** through `next/font`: Instrument Serif, IBM Plex Sans, JetBrains Mono.
-- **SEO defaults**: canonical URLs, Open Graph, generated OG images, sitemap, robots, JSON-LD.
-- **AdSense**: consent gate, two slots, `ads.txt` placeholder, off by default.
-- **Pages**: home, guides index, three guides, FAQ, about, contact, privacy, terms, style guide, 404.
-- **Deploy**: `scripts/deploy.sh` for rsync + systemd + Caddy, with health check and rollback.
-- **Tests**: Bun unit tests (19) and Playwright e2e (26, desktop + mobile), plus a 66-check smoke test.
-- **Gates**: `typecheck`, `copy-lint`, `bun test`, `build`, `smoke`, `test:e2e`, all behind `bun run verify`.
-
-## Quick start
+## Run it
 
 Requires [Bun](https://bun.sh) 1.2 or newer.
 
@@ -33,18 +26,40 @@ bun install
 bun run dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:3000>. The generator works offline after the page has loaded.
 
-To start a real site from the template:
+## Pages
 
-```bash
-git clone <this repo> ~/Projects/my-site
-cd ~/Projects/my-site
-rm -rf .git && git init
-bun install
-bun run init --name "My Site" --domain my-site.example --email hi@my-site.example
-bun run dev
 ```
+/                       generator and a short explanation
+/guides                 four guides on links, Wi-Fi, logos and print
+/guides/qr-code-for-a-link
+/guides/wifi-qr-code
+/guides/qr-code-with-a-logo
+/guides/print-a-qr-code
+/faq                    expiry, privacy, Wi-Fi passwords, print files
+/about                  what the tool stores and who makes it
+/contact                one email address
+/privacy                browser storage, logo handling, advertising
+/terms                  short terms, ownership, acceptable use
+```
+
+Guide metadata lives in `lib/guides.ts`. The index, home page list and sitemap read from that array.
+
+## How the generator is built
+
+```
+components/qr-studio.tsx   form, style panel, export buttons
+lib/qr/payloads.ts         one builder per payload type
+lib/qr/matrix.ts           QR matrix and error correction
+lib/qr/scene.ts            layout, logo, quiet zone
+lib/qr/render.ts           SVG and canvas output
+lib/qr/checks.ts           contrast, coverage, density warnings
+lib/qr/vendor/             qrcode-generator 2.0.4
+```
+
+Style preferences are stored in `localStorage` under `qrstudiostyle.v1`. Payload values and logo
+files are not stored. The privacy page describes the exact split.
 
 ## Scripts
 
@@ -54,77 +69,29 @@ bun run dev
 | `bun run build` | Production build |
 | `bun run start` | Serve the production build |
 | `bun run typecheck` | `tsc --noEmit` |
-| `bun test` | Bun unit tests for `lib/` and config invariants |
+| `bun test` | Unit tests for `lib/`, including the guide registry |
 | `bun run test:e2e` | Playwright against the production build, desktop + mobile |
 | `bun run test:e2e:ui` | Playwright UI mode (local) |
-| `bun run verify` | Typecheck, copy-lint, unit, build, smoke, e2e |
 | `bun run copy-lint` | Flags stock AI phrases and em dashes in user-facing copy |
 | `bun run smoke` | Starts the build and checks sitemap, metadata, 404, robots, OG |
-| `bun run init` | Renames site config and package for a new project |
-| `bun run deploy` | Builds and releases to the VPS (see `AGENTS.md` §8) |
+| `bun run verify` | Typecheck, copy-lint, unit, build, smoke, e2e |
 
-## Structure
-
-```
-app/                 routes, metadata, sitemap, robots, OG image
-components/          header, footer, hero, article, ad slot, JSON-LD
-lib/                 seo.ts, guides.ts, colocated *.test.ts
-e2e/                 Playwright specs (*.e2e.ts)
-styles/              tokens.css, bulma-theme.css, app.css
-site.config.ts       name, domain, nav, footer, ads, analytics
-scripts/             init, deploy, smoke, copy-lint
-deploy/              Caddyfile and systemd examples
-docs/                this README's screenshot
-```
-
-## Theming
-
-Change the accent for a new site in two places:
-
-1. `styles/tokens.css`: `--c-accent`, `--c-accent-ink`, `--c-accent-soft`, `--c-accent-line` in
-   both theme blocks.
-2. `styles/bulma-theme.css`: the `--bulma-link-*` and `--bulma-primary-*` HSL values.
-
-Then open `/styleguide` and check buttons, links, focus rings and the code chips in both themes.
-
-What stays the same across sites: type pairing, spacing, border widths, radii, header and footer
-structure, form behaviour. See `DESIGN.md`.
-
-## Content
-
-Guides are TSX pages under `app/guides/<slug>/page.tsx`. Add the metadata entry to `lib/guides.ts`
-and the sitemap, home page list and guides index update automatically. The `Article` component
-provides the back link, title block and prose width.
-
-The `copy-lint` gate runs in CI. It is deliberately blunt: it flags the phrases that make copy read
-like a model wrote it, plus em dashes and curly quotes. Add `// copy-ok` to a line only when the word
-is required by the subject.
+The e2e suite decodes an exported PNG with jsQR, checks the runtime makes no network requests while
+editing or exporting, and covers the mobile viewport.
 
 ## Tests
 
-Tests come first. The short version:
+- **Bun** for pure logic: payload escaping, matrix and check invariants, metadata builders, guide
+  slugs, sitemap contents, navigation routes.
+- **Playwright** for the user-visible contract: routes render, navigation works, retired URLs return
+  404, the tool works after hydration, exports decode, ads stay off, no console errors.
 
-- **Bun** for pure logic and invariants: metadata builders, slugs, sitemap contents, nav routes.
-- **Playwright** for the user-visible contract: routes render, navigation works, metadata is
-  complete, tools work after hydration, ads stay off, no console errors, no mobile overflow.
+Playwright runs against a production build on port 3210, twice: desktop Chrome and Pixel 7.
 
-Playwright runs against a production build on port 3210, twice: desktop Chrome and Pixel 7. The
-`*.e2e.ts` suffix keeps the specs out of `bun test`.
+## Advertising
 
-```bash
-bun test
-bun run test:e2e
-bun run verify
-```
-
-The full rules, including what not to test, are in `AGENTS.md` §9.
-
-## Ads
-
-Ads are off until `site.config.ts` has `ads.enabled: true` and the AdSense client and slot ids are
-set. The `AdSlot` component renders nothing while they are off, so there is no reserved empty space.
-
-Set in production:
+Ads are off. `site.config.ts` has `ads.enabled: false`, so no AdSense script loads and the consent
+dialog stays hidden. When they are enabled, the client and slot ids come from:
 
 ```
 NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-...
@@ -132,33 +99,28 @@ NEXT_PUBLIC_ADSENSE_SLOT_INLINE=...
 NEXT_PUBLIC_ADSENSE_SLOT_FOOTER=...
 ```
 
-Then rebuild. `NEXT_PUBLIC_*` values are compiled into the bundle. Consent is handled in
-`components/ads.tsx`; declining prevents the script from loading.
+Declining consent prevents the script from loading. Replace the placeholder in `public/ads.txt`
+after approval.
 
 ## Deploy
 
-The script assumes a VPS with Caddy, a `deploy` user and Bun installed. Full setup is in
-`AGENTS.md` §8 and `/guides/deploy-to-a-vps`.
+`scripts/deploy.sh` builds with `BUILD_STANDALONE=1`, uploads a timestamped release to a VPS, switches
+the `current` symlink, restarts the systemd unit and rolls back if the health check fails. Server
+setup is in `AGENTS.md`. Deployment is a human action; do not run it from a feature branch.
 
-```bash
-export DEPLOY_HOST=deploy@203.0.113.10
-export DEPLOY_PATH=/srv/my-site
-export SERVICE_NAME=my-site
+## Origin
 
-./scripts/deploy.sh
-```
-
-It builds with `BUILD_STANDALONE=1`, uploads a timestamped release, switches the `current` symlink,
-restarts the systemd unit and rolls back if the health check fails.
-
-For Vercel, remove the `BUILD_STANDALONE` branch from `next.config.ts` and connect the repo.
-
-## Docs
-
-- `AGENTS.md`: workflow, GitHub, SEO, AdSense, VPS deploys, testing gates.
-- `DESIGN.md`: tokens, type scale, components, page recipes, anti-generic checklist.
-- `/styleguide`: the same components rendered in the browser.
+The site began from grindset-web-bootstrap, the shared GrindApp starting point, and kept its type,
+tokens and layout conventions. The product, copy, guides and tests are QR Studio's own.
 
 ## Licence
 
-MIT. The design system and code are yours to modify. Fonts are licensed through Google Fonts.
+MIT for the site code. Bundled QR code:
+
+- qrcode-generator 2.0.4, Copyright (c) 2009 Kazuhiko Arase, MIT. See
+  `lib/qr/vendor/qrcode.LICENSE`.
+- Matrix and render adaptations from kateqr, Copyright (c) 2026 juke, MIT. See
+  `lib/qr/kateqr.LICENSE`.
+
+Fonts are Instrument Serif, IBM Plex Sans and JetBrains Mono, served from this domain through the
+framework's font pipeline.

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "grindset-web-bootstrap",
+      "name": "qr-studio",
       "dependencies": {
         "bulma": "^1.0.4",
         "next": "^16.4.6",

@@ -7,42 +7,43 @@ import { JsonLd } from '@/components/json-ld';
 
 const faqs = [
   {
-    q: 'How do I rename the site?',
-    a: 'Run bun run init with a name, domain and email. It rewrites site.config.ts and package.json. Then replace the home page copy and the about page.',
+    q: 'Do the QR codes expire?',
+    a: 'No. The destination is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists.',
   },
   {
-    q: 'Why Bun instead of npm?',
-    a: 'Bun installs faster and runs the scripts without a separate tool. Next itself does not care. If you prefer npm, delete bun.lock and run npm install.',
+    q: 'Is anything uploaded?',
+    a: 'No. The matrix, SVG and PNG are built in your browser. Text you type and logo files stay in the page memory, and neither is sent to a server.',
   },
   {
-    q: 'Why Bulma instead of Tailwind?',
-    a: 'Bulma gives forms, columns and a reset that can be themed with CSS variables. The bridge file is small, and there are no utility classes to memorise.',
+    q: 'Can anyone read the Wi-Fi password in the code?',
+    a: 'Yes. A Wi-Fi code contains the network password as plain text. Anyone who scans it, including a scanner app that shows the raw payload, can read the password. Use a guest network for codes you print in public.',
   },
   {
-    q: 'Will every site look the same?',
-    a: 'They share type, spacing, borders and form behaviour. Accent colour, illustrations and the home page change per project. Consistent is not identical.',
+    q: 'Why does a printed code stop scanning?',
+    a: 'Usually contrast, size or the quiet zone. The print may also be scaled down, glossy or placed behind glass. Keep dark modules on a light background, leave four modules of empty space, and test one printed copy before the full run.',
   },
   {
-    q: 'Does the template work without JavaScript?',
-    a: 'Pages render on the server, so the content, links and forms are there without JavaScript. The demo counter and the ad consent gate need it. Core content never does.',
+    q: 'What does error correction do?',
+    a: 'It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser, and the tool switches to it when you add a logo and leave error correction on Auto.',
   },
   {
-    q: 'Can I deploy to Vercel instead of a VPS?',
-    a: 'Yes. Remove output: standalone from next.config.ts, connect the repo, and Vercel will build it. The deploy script is only for SSH targets.',
+    q: 'Is my logo saved?',
+    a: 'No. The file is read in the browser and kept in memory for the current page. Style choices such as colours and module shape are saved in local storage, but the logo image is left out.',
   },
   {
-    q: 'What about analytics?',
-    a: 'Set site.analytics.scriptSrc to a Plausible or Umami script. Nothing loads while it is empty. Put it behind the same consent gate as ads if you use cookies.',
+    q: 'Which file should I send to a printer?',
+    a: 'Send the SVG when the printer accepts it. It scales without losing sharp edges. Use PNG when the layout tool needs a bitmap, and pick 1024 pixels or more for anything larger than a few centimetres.',
   },
   {
-    q: 'How do I add a second language?',
-    a: 'Add a [locale] segment under app/ and move the pages inside it. Keep the canonical URLs and sitemap in sync. Do not ship a language switcher until the second language has real content.',
+    q: 'Can I use the codes commercially?',
+    a: 'Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms page covers the short version.',
   },
 ];
 
 export const metadata = pageMetadata({
-  title: `FAQ · ${site.name}`,
-  description: 'Renaming, Bun, Bulma, ads, analytics and deployment questions about the starter.',
+  title: `QR code questions about expiry, Wi-Fi and print · ${site.name}`,
+  description:
+    'Do codes expire, is anything uploaded, can someone read a Wi-Fi password, and which file goes to a printer. Short answers.',
   path: '/faq',
 });
 
@@ -65,10 +66,10 @@ export default function FaqPage() {
         eyebrow="FAQ"
         title={
           <>
-            Questions before you <em>copy it</em>.
+            Before you <em>print it</em>.
           </>
         }
-        lede="If an answer does not fit the project, fork the template. It is small enough to change."
+        lede="Short answers about expiry, privacy, Wi-Fi passwords and the reasons a code fails to scan."
       />
 
       <section className="section">
@@ -83,7 +84,8 @@ export default function FaqPage() {
           </div>
 
           <p style={{ marginTop: '2rem' }}>
-            Something missing? <Link href="/contact">Send a note</Link>.
+            Still stuck? <Link href="/contact">Send a note</Link>, or read the{' '}
+            <Link href="/guides">guides</Link>.
           </p>
         </div>
       </section>

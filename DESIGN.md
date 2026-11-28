@@ -1,11 +1,11 @@
 # Design system
 
-Every site built from this template should be recognisable as part of the same family at a glance,
-without looking like the same site twice. The family traits are type, one accent, hairline borders,
-mono labels and generous space. Everything else is the project's own.
+QR Studio keeps the type, one accent, hairline borders, mono labels and generous space that the
+GrindApp sites share. The tool itself is where the page earns its keep, so the generator sits above
+the fold and the chrome stays quiet.
 
-This file is the source of truth for visual decisions. `app/styleguide` renders the same components
-so you can check them in a browser.
+This file is the source of truth for visual decisions. There is no style guide route; check changes
+on the home page and a guide page in the browser.
 
 ---
 
@@ -169,7 +169,7 @@ Keep:
 - Form behaviour and button shapes.
 - Prose width and heading rhythm.
 
-If a project genuinely needs a new component, add it to the style guide before using it on a page.
+If a project genuinely needs a new component, record it in this file before using it on a page.
 
 ---
 
@@ -201,7 +201,7 @@ The template ships dark and light. To add one:
 2. Add the matching Bulma HSL triplets in `styles/bulma-theme.css`.
 3. Set `theme` in `site.config.ts`.
 4. Check contrast for text, muted text, links and the accent button.
-5. Screenshot the style guide in the new theme before shipping.
+5. Check the home page and a guide page in the new theme before shipping.
 
 Do not add a theme switcher unless the site genuinely benefits from two themes. The extra state is
 not worth it for a tool people visit once.

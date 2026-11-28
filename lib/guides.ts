@@ -8,23 +8,34 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
-    slug: 'deploy-to-a-vps',
-    title: 'Deploy to a VPS',
-    description: 'Caddy for TLS, systemd for the process, and one rsync command per release.',
-    minutes: 7,
-    date: '2026-11-28',
-  },
-  {
-    slug: 'add-a-page',
-    title: 'Add a page',
-    description: 'Routes, metadata, navigation and the sitemap, in the order that keeps them in sync.',
+    slug: 'qr-code-for-a-link',
+    title: 'Make a QR code for a link',
+    description:
+      'Point a phone at a link you can trust. How to enter the URL, check it before you share it, and avoid codes that break after printing.',
     minutes: 5,
     date: '2026-11-28',
   },
   {
-    slug: 'turn-on-adsense',
-    title: 'Turn on AdSense',
-    description: 'What approval needs, where the slots go, and the settings that keep Core Web Vitals green.',
+    slug: 'wifi-qr-code',
+    title: 'Make a Wi-Fi QR code',
+    description:
+      'Let guests join your network without typing a password. Set the SSID, security type and hidden flag, then weigh who can read the code.',
+    minutes: 5,
+    date: '2026-11-28',
+  },
+  {
+    slug: 'qr-code-with-a-logo',
+    title: 'Put a logo in a QR code',
+    description:
+      'Add a logo without breaking the scan. How error correction, logo size and the quiet zone interact, and what to check before exporting.',
+    minutes: 6,
+    date: '2026-11-28',
+  },
+  {
+    slug: 'print-a-qr-code',
+    title: 'Print a QR code that scans',
+    description:
+      'Choose SVG or PNG, size it for the distance people will scan from, and check contrast and quiet zone before the printer runs.',
     minutes: 6,
     date: '2026-11-28',
   },

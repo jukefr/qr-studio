@@ -1,85 +1,80 @@
 # AGENTS.md
 
-Shared rules for every site built from **grindset-web-bootstrap**. Read this before touching a
-project. The visual system is in `DESIGN.md`; this file covers process, delivery and the things that
-are expensive to fix later.
+How QR Studio works and what must stay true. Read `README.md` first for the product and the command
+list. Visual decisions live in `DESIGN.md`.
 
-The stack: **Bun + Next.js (App Router) + Bulma + TypeScript**. No Tailwind, no component library,
-no CMS.
+QR Studio is a browser-only QR code generator from GrindApp: links, Wi-Fi, contact cards, events and
+five more payload types, with style controls, logo support, scannability checks and PNG or SVG
+export. The stack is **Bun + Next.js (App Router) + Bulma + TypeScript**. No Tailwind, no component
+library, no CMS, no database.
 
----
-
-## 0. Starting a new site
-
-```bash
-git clone <this repo> ~/Projects/<slug>
-cd ~/Projects/<slug>
-rm -rf .git && git init
-bun install
-bun run init --name "My Site" --domain my-site.example --email hi@my-site.example
-bun run dev
-```
-
-Then, in order:
-
-1. Replace `app/page.tsx` with the real home page.
-2. Edit `app/about`, `app/contact`, `app/privacy`, `app/terms`.
-3. Replace `lib/guides.ts` and add the first real guide.
-4. Delete `app/styleguide` and `components/demo-tool.tsx` when they stop being useful.
-5. Create the GitHub repo and the first release.
-6. Deploy to the VPS only after the local build and smoke test pass.
-
-Do not build a second site by copying an existing site's `app/` directory. Copy this template, then
-write the new content. Shared structure comes from the template, not from the last project.
+The site started from grindset-web-bootstrap and keeps that shared type, token and layout system.
+History and copy are QR Studio's own.
 
 ---
 
 ## 1. Non-negotiables
 
-- **One accent colour per site.** Change tokens, not components.
-- **No new design primitives without adding them to `app/styleguide` first.**
+- **The generator runs in the browser.** Matrix, preview, checks and export are local. Never add an
+  upload, a server render of user data, an account or a redirect service.
+- **What the privacy page says must match the code.** Inputs live in React state, logo files in
+  memory, style choices in `localStorage` under `qrstudiostyle.v1`. No payload is stored.
+- **One accent colour.** Lime, from `styles/tokens.css`. Change tokens, not components.
 - **Every page has metadata** built with `pageMetadata()`. No page ships without a title,
   description and canonical URL.
 - **No user-facing prose without the humanizer pass** (§4).
 - **Ads are off until AdSense approves the site.** `ads.enabled` stays `false`.
-- **Never commit `.env`.** Use `.env.example` for the shape and the server's `shared/.env` for
-  production.
+- **Never commit `.env`.** The shape goes in `.env.example`; production values live in the server's
+  `shared/.env`.
 - **Tests come first** (§9). `bun run verify` must pass before a commit that changes pages,
   components or `lib/`.
+- **Keep the licence files.** `lib/qr/vendor/qrcode.LICENSE` and `lib/qr/kateqr.LICENSE` ship with
+  their code. Do not strip the copyright lines.
 
 ---
 
 ## 2. Structure
 
 ```
-app/                 routes, one folder per URL
-  layout.tsx         fonts, metadata defaults, header, footer, ads, analytics
-  page.tsx           home
-  guides/            guide index and individual guides
-  og/route.tsx       generated social images
-  sitemap.ts         sitemap from routes + lib/guides.ts
-  robots.ts          crawl rules
-components/          shared UI, server-first
-lib/                 seo.ts, guides.ts, colocated *.test.ts
-styles/              tokens.css, bulma-theme.css, app.css
-e2e/                 Playwright specs, named *.e2e.ts
-site.config.ts       name, domain, nav, footer, ads, analytics
-scripts/             init, deploy, smoke, copy-lint
-deploy/              Caddyfile and systemd examples
-public/              static files served from /
-playwright.config.ts e2e runner, production build, desktop + mobile
+app/                      routes, one folder per URL
+  page.tsx                home: hero, generator, checks, guides, FAQ
+  layout.tsx              fonts, metadata defaults, header, footer, ads, analytics
+  guides/                 guide index and four guide pages
+  faq/                    visible FAQ and FAQPage JSON-LD, same array
+  about/ contact/ privacy/ terms/
+  og/route.tsx            generated social images
+  sitemap.ts              static routes + every guide in lib/guides.ts
+  robots.ts               crawl rules
+components/               shared UI, server-first except qr-studio
+  qr-studio.tsx           the client tool: form, style, export, clipboard
+lib/
+  seo.ts                  pageMetadata()
+  guides.ts               the guide registry
+  qr/payloads.ts          one builder per payload type
+  qr/matrix.ts            matrix and error correction
+  qr/scene.ts             layout, logo, quiet zone
+  qr/render.ts            SVG and canvas output
+  qr/checks.ts            contrast, coverage, density
+  qr/vendor/              qrcode-generator 2.0.4 (MIT)
+styles/                   tokens.css, bulma-theme.css, app.css
+e2e/                      Playwright specs, named *.e2e.ts
+site.config.ts            name, domain, nav, footer, ads, analytics
+scripts/                  deploy, smoke, copy-lint
+deploy/                   Caddyfile and systemd examples
 ```
 
 Rules:
 
-- Server components by default. Add `'use client'` only to the leaf that needs state or effects.
+- Server components by default. Only `components/qr-studio.tsx` needs `'use client'`.
 - Pages import `pageMetadata` from `lib/seo.ts`. Do not hand-write `<meta>` tags.
-- Guide metadata lives in `lib/guides.ts`; the list, sitemap and home page all read it.
+- Guide metadata lives in `lib/guides.ts`; the index, home page and sitemap all read it.
 - Do not import from `app/` into `components/`. The dependency points the other way.
+- There is no style guide route. If a new design primitive is needed, record it in `DESIGN.md`
+  before using it on a page.
 
 ---
 
-## 3. Visual coherence
+## 3. Visual system
 
 `DESIGN.md` is the specification. The short version:
 
@@ -88,13 +83,11 @@ Rules:
 - Sections with 3 to 5.5rem vertical padding. Content max 1120px, prose max 66ch.
 - Buttons: 44px tall, square corners, mono label. One primary action per screen.
 - Forms: Bulma structure, tokens for colour, accent focus ring.
+- The generator sits above the fold. No marketing between the input and the result.
 
-Before shipping a page, walk the anti-generic checklist in `DESIGN.md` §7. In particular: no
-gradient hero, no three identical icon cards, no emoji headings, no stock photography, no invented
+Before shipping a page, walk the anti-generic checklist in `DESIGN.md` §7. In particular: no gradient
+hero, no three identical icon cards, no emoji headings, no stock photography, no invented
 testimonials or metrics.
-
-When a project needs a variation, add it to the style guide with a reason. "It looked nice" is not a
-reason.
 
 ---
 
@@ -113,66 +106,42 @@ Workflow:
 5. Read it once out loud.
 
 `copy-lint` flags the obvious tells: em dashes, curly quotes, "seamless", "delve", "elevate",
-"unlock", "leverage", "game changer", "not just", "testament to", "robust", "crucial", "pivotal" and
-similar. It is a blunt net, not a style guide. Rewrite flagged lines; use `// copy-ok` only when the
-word is literally required (for example, quoting an example of bad copy).
+"unlock", "leverage", "robust", "crucial", "pivotal" and similar. It is a blunt net, not a style
+guide. Rewrite flagged lines; use `// copy-ok` only when the word is literally required.
 
 House voice:
 
-- State the point first. No staged run-up ("Here's the thing").
+- State the point first. No staged run-up.
 - One idea per paragraph. Vary sentence length.
-- Use a number when you have one. "Three pages" beats "several pages".
+- Use a number when you have one. "Four modules" beats "a few modules".
 - Name the failure before the fix.
 - Do not close a section by repeating it.
 - No bold labels on every list item.
 - No exclamation marks outside genuine quoted speech.
 - If a sentence could appear on any product page, delete it.
 
-Prices, dates and claims must be true. Do not invent a user count, a review or a launch date.
+Claims about QR behaviour must be true for this implementation. Payload formats, recovery
+percentages and size advice must match `lib/qr/` and the actual controls in
+`components/qr-studio.tsx`.
 
 ---
 
-## 5. GitHub
+## 5. Data and privacy contract
 
-### Naming
+This is the product promise and the privacy page. Keep them in sync.
 
-- Repo and folder: lowercase with hyphens, matching the domain where possible (`slugline`,
-  `qr-juke`).
-- Never reuse another project's name or an abandoned product's name.
-- One repo per site. The template is copied, not forked, so history starts clean.
-
-### Create and publish
-
-```bash
-gh repo create <slug> --public --source=. --remote=origin --push
-```
-
-Private is fine until launch. Add a description, a homepage URL and the `nextjs` + `bulma` topics.
-
-### Branches and commits
-
-- `main` is always deployable.
-- Work on `feat/<slug>` or `fix/<slug>`, merge back with a squash merge.
-- Commit subject: imperative, under 72 characters, no trailing period. Body explains why.
-- Do not commit build output (`.next/`, `out/`), `node_modules/`, `.env` or editor files.
-
-### Releases
-
-Tag only when the site is live and the deploy succeeded.
-
-```bash
-git tag -a v1.0.0 -m "v1.0.0"
-git push --tags
-gh release create v1.0.0 --generate-notes
-```
-
-Secrets for CI go through `gh secret set NAME`; never in the repo. Public values such as the
-AdSense client id are not secrets.
-
-### Housekeeping
-
-- Enable Dependabot alerts and branch protection on `main` once the repo has a second contributor.
-- Keep one open issue per planned section of the site. Close them as they ship.
+- Payload values are React state. They are not written to storage and not sent anywhere.
+- A logo file is read with `FileReader` into a data URL in memory. It is never uploaded, and
+  `loadStyle` forces `logo.src` to `null` on every load, so it is never persisted.
+- `localStorage` key `qrstudiostyle.v1` holds style only: error correction, quiet zone, module and
+  corner shape, colours, gradient angle, logo geometry, PNG size.
+- The editor and export path make no HTTP requests. `e2e/tool.e2e.ts` asserts this with the browser
+  offline.
+- Clipboard access happens only when the user presses Copy image.
+- A code is static. There is no redirect layer, so a code cannot be edited after export. Do not add
+  one without changing the copy, the privacy page and the terms.
+- Advertising is off. When enabled, the AdSense script loads only after consent
+  (`consent.ads.v1`). Declining loads nothing.
 
 ---
 
@@ -185,46 +154,44 @@ AdSense client id are not secrets.
 - Title: 50 to 60 characters, useful words first. Description: 120 to 160 characters, written like
   ad copy, not a summary.
 - Canonical URL exactly matches the route.
-- Internal links from at least two other pages.
+- Internal links from at least two other pages. Guide pages end with the next guide.
 
 ### Site
 
-- `app/sitemap.ts` covers static routes and guides. A new top-level route must be added there.
-- `app/robots.ts` blocks `/styleguide`, which is `noindex` anyway.
-- JSON-LD on the home page (`WebSite`), guides (`Article`) and FAQ (`FAQPage`).
+- `app/sitemap.ts` covers the static routes and every guide in `lib/guides.ts`.
+- `app/robots.ts` allows the site and points at the sitemap. There is no style guide to block.
+- JSON-LD: `WebSite` on the home page, `Article` on guides, `FAQPage` on the FAQ.
+- FAQ JSON-LD and the visible FAQ must come from the same array. Never edit one only.
 - OG images are generated at `/og?title=...` and referenced by `pageMetadata`.
-- Text content must render on the server. Do not put the main copy behind a client component.
+
+### Retired URLs
+
+These routes were shipped by mistake from the template and must stay gone:
+
+```
+/styleguide
+/guides/add-a-page
+/guides/deploy-to-a-vps
+/guides/turn-on-adsense
+```
+
+They must not appear in the registry, navigation, footer, sitemap or robots. `lib/guides.test.ts`,
+`e2e/site.e2e.ts` and `scripts/smoke.mjs` all check this. If one comes back, the test is the bug
+report.
 
 ### Content
 
-- Ten useful pages before applying for AdSense. "Useful" means a stranger would bookmark it.
 - Guides start with the reader's problem, not the product's features.
+- Ten useful pages exist before AdSense is applied for.
 - No keyword stuffing, no doorway pages, no spun content.
-- Images: real screenshots or none. Alt text describes the image, not the keyword.
-- Target long-tail queries first. A new site will not rank for the head term.
-
-### After launch
-
-1. Verify the domain in Google Search Console with a DNS TXT record.
-2. Submit `/sitemap.xml`.
-3. Request indexing for the home page and the first three guides.
-4. Watch impressions weekly. Add pages where impressions exist and clicks do not.
-5. Keep Core Web Vitals green: LCP under 2.5s, CLS under 0.1, INP under 200ms.
+- Images: real screenshots or none. Alt text describes the image.
+- Target long-tail queries first: a new site will not rank for "qr code".
 
 ---
 
-## 7. AdSense
+## 7. Ads
 
-Ads are off in `site.config.ts`. Turning them on is deliberate and happens after approval.
-
-### Before applying
-
-- 10+ pages, all linked from the header or footer.
-- Privacy policy that mentions advertising cookies, plus terms, about and contact.
-- A custom domain with HTTPS, no placeholder text and no broken links.
-- Some organic traffic. A site with zero impressions is hard to review.
-
-### Enable
+Ads are off in `site.config.ts`. Turning them on happens after approval and needs a deploy.
 
 1. Create the ad units in AdSense.
 2. Set in production `shared/.env`:
@@ -234,33 +201,27 @@ Ads are off in `site.config.ts`. Turning them on is deliberate and happens after
    NEXT_PUBLIC_ADSENSE_SLOT_FOOTER=...
    ```
 3. Set `ads.enabled: true` in `site.config.ts`.
-4. Rebuild and deploy. `NEXT_PUBLIC_*` values are compiled in, so this needs a deploy.
-5. Replace the placeholder in `public/ads.txt` with the line AdSense gives you.
+4. Rebuild and deploy. `NEXT_PUBLIC_*` values are compiled in.
+5. Replace the placeholder in `public/ads.txt` with the AdSense line.
 6. Test consent: accept, decline, reload. Declining must prevent the script from loading.
 
-### Placement
+Placement: one slot after a guide's middle sections, one at the end. Never on the generator, never
+between a form field and the download buttons.
 
-- One slot after the second or third section of a guide, one at the end. Nothing on the home hero.
-- Never above a tool, never between a form and its submit button, never as an interstitial.
-- If LCP crosses 2.5s on mobile, remove a slot before shrinking the content.
-
-### Policy
-
-- Never click your own ads, never ask anyone to, never buy traffic.
-- No paywalls on the core tool. Ads are the business model.
-- If rejected, fix content and navigation. Do not switch to a low-quality network.
+Policy: never click your own ads, never ask anyone to, never buy traffic. No paywall on the
+generator.
 
 ---
 
-## 8. VPS deploy
+## 8. Deploy
 
-The deploy script assumes one small VPS running Caddy, with releases in timestamped folders and a
-`current` symlink.
+The script assumes one small VPS running Caddy, with releases in timestamped folders and a
+`current` symlink. Deployment is a human action. Never run it from a feature branch, and never push,
+tag or publish as part of an agent run.
 
-### One-time server setup
+One-time server setup:
 
 ```bash
-# as root
 adduser deploy
 usermod -aG sudo deploy
 ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
@@ -271,94 +232,57 @@ As `deploy`:
 
 ```bash
 curl -fsSL https://bun.sh/install | bash
-sudo mkdir -p /srv/<slug>/releases /srv/<slug>/shared
-sudo chown -R deploy:deploy /srv/<slug>
+sudo mkdir -p /srv/qr-studio/releases /srv/qr-studio/shared
+sudo chown -R deploy:deploy /srv/qr-studio
 ```
 
-Copy `deploy/app.service.example` to `/etc/systemd/system/<slug>.service` and adjust paths.
-Allow the service restart without a password:
+Copy `deploy/app.service.example` to `/etc/systemd/system/qr-studio.service` and adjust paths. Copy
+`deploy/Caddyfile.example` to `/etc/caddy/Caddyfile` and set the domain. Allow the restart without a
+password:
 
 ```bash
-echo 'deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart <slug>, /usr/bin/systemctl status <slug>' \
-  | sudo tee /etc/sudoers.d/<slug>
+echo 'deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart qr-studio, /usr/bin/systemctl status qr-studio' \
+  | sudo tee /etc/sudoers.d/qr-studio
 ```
 
-Copy `deploy/Caddyfile.example` to `/etc/caddy/Caddyfile`, set the domain, then:
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now <slug>
-sudo systemctl reload caddy
-```
-
-Put production variables in `/srv/<slug>/shared/.env` (`chmod 600`).
-
-### Deploy
+Deploy:
 
 ```bash
 export DEPLOY_HOST=deploy@203.0.113.10
-export DEPLOY_PATH=/srv/<slug>
-export SERVICE_NAME=<slug>
+export DEPLOY_PATH=/srv/qr-studio
+export SERVICE_NAME=qr-studio
 export HEALTH_URL=http://127.0.0.1:3000/
 
 ./scripts/deploy.sh          # or DRY_RUN=1 first
 ```
 
-The script builds with `BUILD_STANDALONE=1`, uploads a new release, switches the symlink, restarts
-the service and checks the health URL. If the check fails it restores the previous symlink and
-prints the journal.
-
-### Rollback
+The script restores the previous symlink if the health check fails. Roll back the same way by hand:
 
 ```bash
-ssh deploy@host 'ln -sfn /srv/<slug>/releases/<previous> /srv/<slug>/current && sudo systemctl restart <slug>'
+ssh deploy@host 'ln -sfn /srv/qr-studio/releases/<previous> /srv/qr-studio/current && sudo systemctl restart qr-studio'
 ```
 
-### Operate
-
-- Logs: `ssh deploy@host 'journalctl -u <slug> -f'`
-- Caddy: `ssh deploy@host 'sudo journalctl -u caddy -n 100'`
-- Disk: `df -h`. Old releases are pruned to 10 by the script.
-- Backups: `shared/.env` and any data directory. There is no database in the template.
-- Monitoring: point an external uptime monitor at the home page. A restart loop is silent otherwise.
-- Updates: `bun update`, rebuild, deploy. Do not run `bun update` on the server.
-
-A single-process restart takes about a second. If a project needs true zero downtime, run two ports
-and let Caddy load balance, and switch the symlink between them.
-
-### Vercel alternative
-
-Remove the `BUILD_STANDALONE` branch from `next.config.ts`, connect the repo to Vercel and skip the
-deploy script. Everything else, including ads and SEO, is the same.
+Logs: `journalctl -u qr-studio -f`. Keep production variables in `/srv/qr-studio/shared/.env`,
+`chmod 600`.
 
 ---
 
 ## 9. Tests and TDD
 
-This template ships to every site you start. A regression here is copied into all of them, and a
-broken page on a small ad-supported site is a silent revenue leak. Write the test first.
+Write the test first. A bug fix is not done until a test fails on the old code and passes on the new
+one.
 
-### The loop
+### Unit tests: Bun
 
-1. **Red.** Write one failing test that describes the behaviour you are about to add. Run it. It
-   must fail for the right reason, not because of a typo.
-2. **Green.** Write the smallest change that makes it pass. No extra features.
-3. **Refactor.** Clean up with the test still green.
+`bun test` discovers `lib/**/*.test.ts`. No config.
 
-A bug fix is not done until there is a test that fails on the old code and passes on the new one.
-Name it after the bug (`rejects a guide slug with uppercase letters`), not after the fix.
+Cover:
 
-### Unit tests: Bun's built-in runner
-
-`bun test` discovers `lib/*.test.ts`. No config, no extra dependency.
-
-Put a unit test on anything that is pure or has invariants:
-
-- URL, slug, date and metadata builders in `lib/`.
-- Payload and input validation.
-- Config consistency: every nav link has a route, every guide has a page file, the sitemap contains
-  every guide and excludes the style guide.
-- Script logic that parses arguments or rewrites files.
+- Payload builders and escaping, including Wi-Fi and vCard special characters.
+- Matrix, scene and check invariants (contrast, quiet zone, logo coverage, pixels per module).
+- Metadata builders.
+- Guide registry, nav routes, sitemap contents, robots rules.
+- The retired URL list above.
 
 Do not unit test React markup. If it needs a browser to be true, it is an e2e test.
 
@@ -366,27 +290,28 @@ Do not unit test React markup. If it needs a browser to be true, it is an e2e te
 
 `e2e/*.e2e.ts`. The suffix matters: `bun test` ignores it, Playwright only runs it.
 
-`playwright.config.ts` starts a **production build** on port 3210 and runs every spec twice, once as
-desktop Chrome and once as a Pixel 7. Dev-server HMR noise is not allowed to fail the suite.
+`playwright.config.ts` starts a production build on port 3210 and runs every spec twice, desktop
+Chrome and Pixel 7. Dev-server HMR noise is not allowed to fail the suite.
 
-Cover the user-visible contract, not the implementation:
+Cover the user-visible contract:
 
 - Every main route returns 200 and renders its `h1`.
-- A real navigation path: home -> guides -> guide.
-- Title, description, canonical and OG image on a content page.
-- Forms and tools **after hydration** (wait for `data-hydrated` before typing).
+- Home to a guide and back through the guide index.
+- Title, description, canonical and OG image on a guide.
+- The generator after hydration (`data-hydrated="true"`): tabs, exports, PNG decoding with jsQR,
+  logo, checks, style persistence.
+- No network requests while editing or exporting.
 - Ads stay off while `ads.enabled` is false.
+- Retired URLs and `/styleguide` return 404.
+- The sitemap lists at least ten current URLs and none of the retired ones.
 - No console errors, no horizontal overflow.
-- Unknown routes return 404.
-- Sitemap and robots respond.
 
 Rules that keep the suite fast and stable:
 
-- Web-first assertions (`expect(locator).toHaveText`), never `waitForTimeout`.
-- One behaviour per test. Two assertions about the same interaction are fine.
-- Do not assert exact marketing copy unless the copy is the contract. Assert structure, URLs,
-  status codes and numbers.
-- If a test needs a fixture, create it in the test. No shared mutable state between specs.
+- Web-first assertions, never `waitForTimeout`.
+- One behaviour per test.
+- Do not assert exact marketing copy unless the copy is the contract.
+- No shared mutable state between specs.
 
 ### Commands
 
@@ -395,83 +320,69 @@ bun test                 # unit
 bun run test:watch       # unit, watch mode
 bun run test:e2e         # Playwright, desktop + mobile
 bun run test:e2e:ui      # Playwright UI mode, local only
-bun run verify           # everything below
-```
-
-`bun run verify` runs, in order:
-
-```bash
-bun run typecheck
-bun run copy-lint
-bun test
-bun run build
-bun run smoke
-bun run test:e2e
+bun run verify           # typecheck, copy-lint, unit, build, smoke, e2e
 ```
 
 ### Manual checks before a release
 
-Automated tests do not replace these:
-
 - 360px, 768px and 1440px. No horizontal scroll.
-- Keyboard only: skip link, nav, forms, details.
-- JavaScript disabled: home and guides still readable.
-- Both themes, if the project uses both.
+- Keyboard only: skip link, tabs, style panel, download buttons.
+- JavaScript disabled: guides, FAQ and policy pages still read. The generator needs JavaScript and
+  says so.
 - Lighthouse mobile: performance 90+, accessibility 95+, SEO 100.
+- One printed guide page and one exported code, tested with a phone.
 
-### CI
-
-`.github/workflows/ci.yml` installs Bun, runs typecheck, copy-lint and unit tests, builds, runs the
-smoke test, installs Chromium and runs the e2e suite. A red CI job blocks the merge; do not deploy
-from a laptop to get around it.
+---
 
 ## 10. Security and environment
 
 - `NEXT_PUBLIC_*` is public. Never put a secret behind that prefix.
-- Server code reads secrets from `process.env` only.
 - `.env` is gitignored, `chmod 600` on the server.
-- Validate and rate-limit anything that accepts input. Static pages have no attack surface; a form
-  endpoint does.
-- Keep dependencies current. Next and React patch security issues regularly.
+- The generator has no server endpoint, so there is no input to rate limit. If an endpoint is added,
+  validate and limit it.
+- Logo files are user input. The browser decodes them; keep the type and size checks in `loadLogo`.
+- Do not inject the rendered scene with unsanitised third-party HTML. `sceneToSvg` is the only
+  writer and it escapes text.
 - Caddy sets `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. Add HSTS once
   HTTPS is confirmed.
-- Do not add a CSP that blocks the ad script without listing Google's domains. A broken ad script
-  looks like a layout bug.
+- Keep dependencies current. Next and React patch security issues regularly.
 
 ---
 
-## 11. Definition of done
+## 11. Git and release
 
-- [ ] `site.config.ts` has the real name, domain, email and nav.
-- [ ] Home page is about the real product, not the template.
-- [ ] About, contact, privacy and terms are real text with a real date.
-- [ ] Ten or more indexable pages, all linked.
+- Work on a branch. Do not push, tag or publish from an agent run.
+- Commit subject: imperative, under 72 characters, no trailing period. Body explains why.
+- Do not commit build output (`.next/`, `out/`), `node_modules/`, `.env` or editor files.
+- A release is tagged only after the deploy succeeded, by a human.
+
+---
+
+## 12. Definition of done
+
+- [ ] The generator still works offline and makes no requests while editing or exporting.
+- [ ] Home page, FAQ, about, contact, privacy and terms carry QR Studio copy, not template copy.
+- [ ] Every guide exists in `lib/guides.ts`, has a page file and is linked from the index.
+- [ ] Retired URLs return 404 and appear nowhere in nav, sitemap or robots.
 - [ ] Every page has title, description, canonical and OG image.
-- [ ] Sitemap and robots correct.
-- [ ] No `TODO`, `Lorem ipsum` or placeholder copy in the rendered HTML.
-- [ ] Both viewports checked, keyboard checked, no console errors.
-- [ ] Unit tests exist for new pure logic, and a regression test exists for every fixed bug.
-- [ ] E2E covers the new route or flow.
+- [ ] FAQ JSON-LD matches the visible FAQ.
+- [ ] No `TODO`, `Lorem ipsum` or placeholder copy in rendered HTML.
 - [ ] `bun run verify` passes.
-- [ ] Lighthouse targets met.
-- [ ] GitHub repo created, `main` protected, first release tagged.
-- [ ] Deployed over HTTPS with the correct domain.
-- [ ] Search Console verified and sitemap submitted.
-- [ ] AdSense applied for, or ads deliberately left off and documented.
-- [ ] `README.md` describes this specific site, not the template.
+- [ ] 360px, 768px and 1440px checked; keyboard checked; no console errors.
+- [ ] Privacy copy matches the storage keys and the logo handling in code.
+- [ ] Licence files and credits are intact.
 
 ---
 
-## 12. Anti-patterns
+## 13. Anti-patterns
 
+- Uploading payloads or logo files to a server.
+- Adding a shortener, redirect layer or analytics "for later" without changing the privacy page.
+- Inventing scan statistics, user counts or testimonials.
+- Turning ads on before approval.
+- Reintroducing template routes, copy or the old brand mark.
 - Adding Tailwind, shadcn, Radix or a second CSS framework.
-- Adding a CMS or a database "for later".
-- Inventing metrics, testimonials, logos or user counts.
-- Copying another live site's copy or design.
-- Shipping a page with no internal links.
-- Using `NEXT_PUBLIC_` for a secret.
-- Turning ads on before approval, or leaving them on during review of a rejected site.
-- Deploying from a laptop without a health check.
+- Adding a CMS or a database.
 - Rewriting the design system per page because "this page is different".
 - Writing copy that sounds like a press release. State the fact.
 
