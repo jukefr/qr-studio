@@ -8,7 +8,7 @@ five more payload types, with style controls, logo support, scannability checks 
 export. The stack is **Bun + Next.js (App Router) + Bulma + TypeScript**. No Tailwind, no component
 library, no CMS, no database.
 
-The site started from the shared web bootstrap and keeps that type, token and layout system.
+The site started from `templates/website` and keeps that type, token and layout system.
 History and copy are QR Studio's own.
 
 ---

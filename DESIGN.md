@@ -1,7 +1,7 @@
 # Design system
 
 QR Studio keeps the type, one accent, hairline borders, mono labels and generous space that the
-sites built from the bootstrap share. The tool itself is where the page earns its keep, so the generator sits above
+sites built from `templates/website` share. The tool itself is where the page earns its keep, so the generator sits above
 the fold and the chrome stays quiet.
 
 This file is the source of truth for visual decisions. There is no style guide route; check changes
