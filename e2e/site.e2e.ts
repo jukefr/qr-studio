@@ -6,9 +6,9 @@ test.describe('site shell', () => {
   test('home renders the hero and navigation', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Small sites');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('QR codes');
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Read the deploy guide' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Download PNG' })).toBeVisible();
   });
 
   test('navigation reaches a guide', async ({ page }) => {

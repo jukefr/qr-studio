@@ -1,17 +1,14 @@
 /**
- * Everything a new site needs to describe itself lives here. Edit this file
- * first when you copy the template.
- *
- * Demo content: "Fieldnote" is a made-up product. Replace the name, domain,
- * description and nav items with the real thing.
+ * Everything this site needs to describe itself lives here. Edit this file
+ * first when you rename the site or move it to a new domain.
  */
 export const site = {
-  name: 'Groundwork',
-  domain: 'https://fieldnote.example',
-  tagline: 'A starter for small sites that pay their own way.',
+  name: 'QR Studio',
+  domain: 'https://qr-studio.example',
+  tagline: 'Free QR codes made in your browser.',
   description:
-    'Bun, Next.js and Bulma with one set of design tokens, SEO defaults, an AdSense switch and a VPS deploy script.',
-  author: 'Your Name',
+    'Make a QR code for a link, Wi-Fi, a contact card, email, SMS, a map or a calendar event. Style it, add a logo, download PNG or SVG. Nothing is uploaded.',
+  author: 'GrindApp',
   email: 'hello@example.com',
   locale: 'en',
 
