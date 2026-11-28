@@ -93,7 +93,7 @@ test.describe('site shell', () => {
   });
 
   test('no starter branding is rendered or indexed', async ({ page }) => {
-    const branding = /grindset-web-bootstrap|groundwork|starter template/i;
+    const branding = /grindset-web-bootstrap|website-template|groundwork|starter template/i;
 
     for (const route of ['/', '/faq', '/about', '/guides']) {
       await page.goto(route);

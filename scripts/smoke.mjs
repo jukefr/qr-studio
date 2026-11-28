@@ -134,7 +134,7 @@ try {
   assert('home page has JSON-LD', home.includes('application/ld+json'), 'no JSON-LD script');
   assert(
     'home page has no starter branding',
-    !/grindset-web-bootstrap|groundwork|starter template/i.test(stripTags(home)),
+    !/grindset-web-bootstrap|website-template|groundwork|starter template/i.test(stripTags(home)),
     'bootstrap copy is still rendered',
   );
 
