@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { site } from '@/site.config';
+import { localePath, type Locale } from '@/lib/i18n/locales';
+import type { Messages } from '@/lib/i18n/messages';
 
 const CONSENT_KEY = 'consent.ads.v1';
 
@@ -10,7 +12,7 @@ const CONSENT_KEY = 'consent.ads.v1';
  * Loads AdSense after consent, and only when ads are configured. While ads are
  * disabled this component renders nothing and ships no third-party code.
  */
-export function Ads() {
+export function Ads({ locale, t }: { locale: Locale; t: Messages['common'] }) {
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
   const enabled = site.ads.enabled && Boolean(client);
   const [ask, setAsk] = useState(false);
@@ -59,16 +61,16 @@ export function Ads() {
   };
 
   return (
-    <div className="consent" role="dialog" aria-label="Advertising cookies">
+    <div className="consent" role="dialog" aria-label={t.consent.label}>
       <p>
-        This site shows ads to stay free. Ads may set cookies. <Link href="/privacy">Privacy</Link>
+        {t.consent.body} <Link href={localePath(locale, '/privacy')}>{t.nav.privacy}</Link>
       </p>
       <div className="consent__actions">
         <button type="button" className="button is-small" onClick={() => decide('no')}>
-          No ads
+          {t.consent.decline}
         </button>
         <button type="button" className="button is-primary is-small" onClick={() => decide('yes')}>
-          Accept
+          {t.consent.accept}
         </button>
       </div>
     </div>

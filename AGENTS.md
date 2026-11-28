@@ -41,31 +41,41 @@ all checks run locally with `bun run verify`.
 ## 2. Structure
 
 ```
-app/                      routes, one folder per URL
-  page.tsx                home: hero, generator, checks, guides, FAQ
-  layout.tsx              fonts, metadata defaults, header, footer, ads, analytics
-  guides/                 guide index and four guide pages
-  faq/                    visible FAQ and FAQPage JSON-LD, same array
-  about/ contact/ privacy/ terms/
-  og/route.tsx            generated social images
-  sitemap.ts              static routes + every guide in lib/guides.ts
-  robots.ts               crawl rules
-components/               shared UI, server-first except qr-studio
-  qr-studio.tsx           the client tool: form, style, export, clipboard
+app/                        routes
+  (en)/                     the English tree, unprefixed URLs, root layout
+  [locale]/                 every translated tree, root layout per direction
+  global-not-found.tsx      themed 404 for unmatched URLs
+  og/route.tsx              generated social images
+  sitemap.ts                every page × every locale, with alternates
+  robots.ts                 crawl rules
+components/
+  site-shell.tsx            <html lang dir>, fonts, header, main, footer, ads
+  site-header.tsx           nav, locale-aware
+  site-footer.tsx           footer plus the language switcher
+  language-switcher.tsx     one link per available locale
+  qr-studio.tsx             the client tool: form, style, export, clipboard
+  pages/                    one body component per page, takes { locale, t }
 lib/
-  seo.ts                  pageMetadata()
-  guides.ts               the guide registry
-  qr/payloads.ts          one builder per payload type
-  qr/matrix.ts            matrix and error correction
-  qr/scene.ts             layout, logo, quiet zone
-  qr/render.ts            SVG and canvas output
-  qr/checks.ts            contrast, coverage, density
-  qr/vendor/              qrcode-generator 2.0.4 (MIT)
-styles/                   tokens.css, bulma-theme.css, app.css
-e2e/                      Playwright specs, named *.e2e.ts
-site.config.ts            name, domain, nav, footer, ads, analytics
-scripts/                  deploy, smoke, copy-lint
-deploy/                   Caddyfile and systemd examples
+  seo.ts                    pageMetadata(), guideJsonLd()
+  guides.ts                 the guide registry: slug, minutes, date
+  layout-meta.ts            root metadata and viewport
+  fonts.ts                  the two next/font declarations
+  i18n/locales.ts           LOCALES, LOCALE_INFO, localePath, languageAlternates
+  i18n/messages.ts          Messages type, TRANSLATIONS, getMessages, availableLocales
+  i18n/format.ts            Intl date and number formatting
+  i18n/markdown.tsx         markdown subset to React elements
+  qr/payloads.ts            one builder per payload type, localisable labels
+  qr/matrix.ts              matrix and error correction
+  qr/scene.ts               layout, logo, quiet zone
+  qr/render.ts              SVG and canvas output
+  qr/checks.ts              contrast, coverage, density, localisable messages
+  qr/vendor/                qrcode-generator 2.0.4 (MIT)
+messages/                   en.json is the source of truth; one file per locale
+styles/                     tokens.css, bulma-theme.css, app.css
+e2e/                        Playwright specs, named *.e2e.ts
+site.config.ts              name, domain, nav, footer, ads, analytics
+scripts/                    deploy, smoke, copy-lint, i18n-check
+deploy/                     Caddyfile and systemd examples
 ```
 
 Rules:
@@ -76,6 +86,38 @@ Rules:
 - Do not import from `app/` into `components/`. The dependency points the other way.
 - There is no style guide route. If a new design primitive is needed, record it in `DESIGN.md`
   before using it on a page.
+- Two root layouts, because `<html lang>` and `<html dir>` differ per locale. A page is a thin route
+  file over a body component in `components/pages/`; the body takes `{ locale, t }` and never reads
+  a message file itself.
+
+---
+
+## 2.1 Languages
+
+Twelve locales, `en` first: en, zh, hi, es, ar, fr, bn, pt, id, ur, ru, de. English lives at the
+unprefixed URL, every other locale under `/<code>`.
+
+- `messages/en.json` is the only place a user-visible string lives. Chrome, every page, the guide
+  prose, the FAQ, the consent dialog, and the whole tool interface, under the `tool` namespace.
+  Prose is markdown; `<Markdown text locale />` renders a subset to React elements and localises
+  internal links. Never inject HTML.
+- `lib/guides.ts` keeps slug, read time and date. Titles, descriptions and bodies are in messages,
+  under `guides.items.<slug>`.
+- The tool takes `t: Messages['tool']` as a prop. It stays a client component; the page passes the
+  namespace down. Interface strings only: payload formats (`WIFI:T:…`, vCard, `mailto:`) and every
+  byte-packing rule are not translatable and must not move.
+- `lib/i18n/messages.ts`'s `TRANSLATIONS` is the list of locales this build can serve. A locale
+  listed there needs `messages/<code>.json` with the same shape; `bun run i18n:check` enforces that
+  and fails on a file that is still a byte-for-byte copy of English.
+- `lib/i18n/locales.ts` is shared with `templates/website` and must stay identical to it. A fix in
+  one is portable to the other; do not fork it here.
+- Adding a language: add the code to `LOCALES` and `LOCALE_INFO`, add the file, add the line to
+  `TRANSLATIONS`, translate it. The routes, hreflang, sitemap and switcher follow automatically.
+- `localePath(locale, path)` builds every internal href. Never hand-concatenate a locale prefix.
+- Arabic and Urdu are RTL. Use logical properties (`margin-inline-start`, `padding-inline`,
+  `text-align: start`, `border-inline-start`) in new CSS. The QR canvas itself is never mirrored.
+- IBM Plex Sans covers Latin only. `--font-sans` falls through to the system faces for Arabic,
+  Devanagari, Bengali and Chinese; do not add a webfont for them.
 
 ---
 
@@ -155,7 +197,9 @@ This is the product promise and the privacy page. Keep them in sync.
 
 ### Every page
 
-- `pageMetadata({ title, description, path })` from `lib/seo.ts`.
+- `pageMetadata({ title, description, path, locale })` from `lib/seo.ts`. It emits the canonical,
+  the full `alternates.languages` map, `openGraph.locale` and the JSON-LD `inLanguage`, so the
+  locale argument is required for anything under `/[locale]`.
 - One `<h1>`. Sentence case headings.
 - Title: 50 to 60 characters, useful words first. Description: 120 to 160 characters, written like
   ad copy, not a summary.
@@ -164,7 +208,8 @@ This is the product promise and the privacy page. Keep them in sync.
 
 ### Site
 
-- `app/sitemap.ts` covers the static routes and every guide in `lib/guides.ts`.
+- `app/sitemap.ts` covers every static route and every guide, times every available locale, and
+  each entry carries the whole language map.
 - `app/robots.ts` allows the site and points at the sitemap. There is no style guide to block.
 - JSON-LD: `WebSite` on the home page, `Article` on guides, `FAQPage` on the FAQ.
 - FAQ JSON-LD and the visible FAQ must come from the same array. Never edit one only.
@@ -327,7 +372,11 @@ bun run test:watch       # unit, watch mode
 bun run test:e2e         # Playwright, desktop + mobile
 bun run test:e2e:ui      # Playwright UI mode, local only
 bun run verify           # typecheck, copy-lint, unit, build, smoke, e2e
+bun run i18n:check       # every locale file matches en.json and is not a copy
 ```
+
+`i18n:check` is not part of `verify` yet: the eleven non-English files are still English copies, so
+it fails by design. It has to pass before a deploy that adds translations.
 
 ### Manual checks before a release
 
@@ -368,7 +417,8 @@ bun run verify           # typecheck, copy-lint, unit, build, smoke, e2e
 
 - [ ] The generator still works offline and makes no requests while editing or exporting.
 - [ ] Home page, FAQ, about, contact, privacy and terms carry QR Studio copy, not template copy.
-- [ ] Every guide exists in `lib/guides.ts`, has a page file and is linked from the index.
+- [ ] Every guide exists in `lib/guides.ts`, has a body in `messages/en.json` and a route in both
+      route trees.
 - [ ] Retired URLs return 404 and appear nowhere in nav, sitemap or robots.
 - [ ] Every page has title, description, canonical and OG image.
 - [ ] FAQ JSON-LD matches the visible FAQ.
@@ -376,6 +426,9 @@ bun run verify           # typecheck, copy-lint, unit, build, smoke, e2e
 - [ ] `bun run verify` passes.
 - [ ] 360px, 768px and 1440px checked; keyboard checked; no console errors.
 - [ ] Privacy copy matches the storage keys and the logo handling in code.
+- [ ] Every translated page renders with the right `lang`, `dir` and canonical, and the tool is
+      translated too, not only the page around it.
+- [ ] `bun run i18n:check` passes for every locale that claims to be translated.
 - [ ] Licence files and credits are intact.
 
 ---
@@ -391,6 +444,9 @@ bun run verify           # typecheck, copy-lint, unit, build, smoke, e2e
 - Adding a CMS or a database.
 - Rewriting the design system per page because "this page is different".
 - Writing copy that sounds like a press release. State the fact.
+- Hardcoding a user-visible string in a component. It goes in `messages/en.json`.
+- Translating a payload format. `WIFI:T:WPA;S:…` is a protocol, not prose.
+- Mirroring the QR preview in RTL, or flipping a colour. Direction changes layout, not data.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

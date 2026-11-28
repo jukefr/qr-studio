@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   ...(standalone ? { output: 'standalone' as const } : {}),
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    // Two root layouts: English and every prefixed locale. Without this flag an
+    // unmatched URL has no single layout to compose a 404 from and Next returns
+    // its bare error shell with no `lang` on <html>.
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

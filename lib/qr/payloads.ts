@@ -142,30 +142,72 @@ export function buildPayload(type: QrType | string, values: PayloadValues = {}):
   }
 }
 
+/**
+ * The preview's aria-label, in the reader's language. Templates use `{value}`
+ * and are filled with the payload the user typed, never with translated data.
+ */
+export type DescribeMessages = {
+  url: string;
+  urlFallback: string;
+  text: string;
+  wifi: string;
+  vcard: string;
+  vcardNamed: string;
+  email: string;
+  sms: string;
+  phone: string;
+  geo: string;
+  event: string;
+  fallback: string;
+};
+
+export const DESCRIBE_MESSAGES: DescribeMessages = {
+  url: 'QR code linking to {value}',
+  urlFallback: 'a website',
+  text: 'QR code containing text',
+  wifi: 'QR code that joins the Wi-Fi network {value}',
+  vcard: 'QR code with the contact card',
+  vcardNamed: 'QR code with the contact card for {value}',
+  email: 'QR code that opens an email draft',
+  sms: 'QR code that opens a text message',
+  phone: 'QR code that dials a phone number',
+  geo: 'QR code that opens a map location',
+  event: 'QR code that adds the event {value} to a calendar',
+  fallback: 'QR code',
+};
+
+function fill(template: string, value: string) {
+  return template.replace('{value}', value);
+}
+
 /** Human-readable label used for the preview's aria-label. */
-export function describePayload(type: QrType | string, values: PayloadValues = {}): string {
+export function describePayload(
+  type: QrType | string,
+  values: PayloadValues = {},
+  messages: DescribeMessages = DESCRIBE_MESSAGES,
+): string {
   switch (type) {
     case 'url':
-      return `QR code linking to ${normaliseUrl(values.url) || 'a website'}`;
+      return fill(messages.url, normaliseUrl(values.url) || messages.urlFallback);
     case 'text':
-      return 'QR code containing text';
+      return messages.text;
     case 'wifi':
-      return `QR code that joins the Wi-Fi network ${clean(values.ssid) || '...'}`;
+      return fill(messages.wifi, clean(values.ssid) || '...');
     case 'vcard': {
       const name = `${clean(values.firstName)} ${clean(values.lastName)}`.trim();
-      return `QR code with the contact card${name ? ` for ${name}` : ''}`;
+      return name ? fill(messages.vcardNamed, name) : messages.vcard;
     }
     case 'email':
-      return 'QR code that opens an email draft';
+      return messages.email;
     case 'sms':
-      return 'QR code that opens a text message';
+      return messages.sms;
     case 'phone':
-      return 'QR code that dials a phone number';
+      return messages.phone;
     case 'geo':
-      return 'QR code that opens a map location';
+      return messages.geo;
     case 'event':
-      return `QR code that adds the event ${clean(values.eventTitle) || '...'} to a calendar`;
+      return fill(messages.event, clean(values.eventTitle) || '...');
     default:
-      return 'QR code';
+      return messages.fallback;
   }
 }

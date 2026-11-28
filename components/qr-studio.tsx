@@ -10,6 +10,7 @@ import {
   type TextareaHTMLAttributes,
 } from 'react';
 
+import { fill } from '@/components/pages/text';
 import { computeChecks, type Check } from '@/lib/qr/checks';
 import { createMatrix, type Ecl } from '@/lib/qr/matrix';
 import { buildPayload, describePayload, type QrType } from '@/lib/qr/payloads';
@@ -22,6 +23,7 @@ import {
   type LogoStyle,
   type ModuleShape,
 } from '@/lib/qr/scene';
+import type { Messages } from '@/lib/i18n/messages';
 
 const STORAGE_KEY = 'qrstudiostyle.v1';
 const SAMPLE = 'https://example.com';
@@ -50,17 +52,7 @@ const DEFAULT_STYLE: StudioStyle = {
   pngSize: 1024,
 };
 
-const TABS: Array<{ type: QrType; label: string }> = [
-  { type: 'url', label: 'Website' },
-  { type: 'text', label: 'Text' },
-  { type: 'wifi', label: 'Wi-Fi' },
-  { type: 'vcard', label: 'Contact' },
-  { type: 'email', label: 'Email' },
-  { type: 'sms', label: 'SMS' },
-  { type: 'phone', label: 'Phone' },
-  { type: 'geo', label: 'Location' },
-  { type: 'event', label: 'Event' },
-];
+const TABS: QrType[] = ['url', 'text', 'wifi', 'vcard', 'email', 'sms', 'phone', 'geo', 'event'];
 
 function loadStyle(): StudioStyle {
   try {
@@ -165,12 +157,12 @@ function TextAreaField({
   );
 }
 
-export function QrStudio() {
+export function QrStudio({ t }: { t: Messages['tool'] }) {
   const [type, setType] = useState<QrType>('url');
   const [values, setValues] = useState<Record<string, string | boolean>>({ url: SAMPLE });
   const [style, setStyle] = useState<StudioStyle>(DEFAULT_STYLE);
   const [hydrated, setHydrated] = useState(false);
-  const [logoName, setLogoName] = useState('No logo');
+  const [logoName, setLogoName] = useState(t.logoNone);
   const [status, setStatus] = useState('');
 
   const logoImage = useRef<HTMLImageElement | null>(null);
@@ -223,7 +215,7 @@ export function QrStudio() {
   const payload = buildPayload(type, values);
   const isSample = !payload;
   const payloadText = payload || SAMPLE;
-  const description = describePayload(type, values);
+  const description = describePayload(type, values, t.describe);
 
   const rendered = useMemo(() => {
     try {
@@ -240,15 +232,18 @@ export function QrStudio() {
         matrix: null,
         scene: null,
         svg: '',
-        error: 'That is too much data for one QR code. Shorten the text or use a link.',
+        error: t.errorTooMuch,
       };
     }
-  }, [payloadText, preferredEcl, style, description]);
+  }, [payloadText, preferredEcl, style, description, t.errorTooMuch]);
 
   const meta = rendered.matrix
-    ? `Version ${rendered.matrix.version} · ${rendered.matrix.count} × ${rendered.matrix.count} modules · EC ${rendered.matrix.ecl}${
-        rendered.matrix.ecl !== rendered.matrix.requested ? ' (auto-lowered to fit)' : ''
-      }`
+    ? [
+        fill(t.meta.version, { version: rendered.matrix.version }),
+        fill(t.meta.modules, { count: rendered.matrix.count }),
+        fill(t.meta.ecl, { ecl: rendered.matrix.ecl }),
+      ].join(t.meta.join) +
+      (rendered.matrix.ecl !== rendered.matrix.requested ? ` ${t.meta.autoLowered}` : '')
     : '';
 
   const checks = useMemo<Check[]>(() => {
@@ -258,8 +253,9 @@ export function QrStudio() {
       matrix: rendered.matrix,
       pngSize: style.pngSize,
       isSample,
+      messages: t.checks,
     });
-  }, [rendered.scene, rendered.matrix, style.pngSize, isSample]);
+  }, [rendered.scene, rendered.matrix, style.pngSize, isSample, t.checks]);
 
   function showStatus(message: string) {
     setStatus(message);
@@ -281,8 +277,8 @@ export function QrStudio() {
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = TABS.length - 1;
 
-    selectType(TABS[next].type);
-    document.getElementById(`tab-${TABS[next].type}`)?.focus();
+    selectType(TABS[next]);
+    document.getElementById(`tab-${TABS[next]}`)?.focus();
   }
 
   function applyPreset(preset: 'classic' | 'paper' | 'violet') {
@@ -345,7 +341,7 @@ export function QrStudio() {
             : type === 'event'
               ? values.eventTitle
               : type;
-    return `qr-${slugify(raw, type)}`;
+    return `${t.filePrefix}-${slugify(raw, type)}`;
   }
 
   function saveBlob(blob: Blob, filename: string) {
@@ -370,7 +366,7 @@ export function QrStudio() {
 
     canvas.toBlob((blob) => {
       if (blob) saveBlob(blob, `${fileStem()}-${style.pngSize}.png`);
-      else showStatus('The browser could not create the image.');
+      else showStatus(t.status.imageFailed);
     }, 'image/png');
   }
 
@@ -383,7 +379,7 @@ export function QrStudio() {
   async function copyPng() {
     if (!rendered.scene) return;
     if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-      showStatus('Copying images is not supported in this browser. Use Download PNG.');
+      showStatus(t.status.copyUnsupported);
       return;
     }
 
@@ -394,26 +390,26 @@ export function QrStudio() {
       canvas.toBlob(resolve, 'image/png'),
     );
     if (!blob) {
-      showStatus('The browser could not create the image.');
+      showStatus(t.status.imageFailed);
       return;
     }
 
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      showStatus('Copied to clipboard.');
+      showStatus(t.status.copied);
     } catch {
-      showStatus('The browser blocked the clipboard. Use Download PNG instead.');
+      showStatus(t.status.clipboardBlocked);
     }
   }
 
   function loadLogo(file: File | undefined) {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      showStatus('That file is not an image.');
+      showStatus(t.status.notImage);
       return;
     }
     if (file.size > 4 * 1024 * 1024) {
-      showStatus('Keep the logo under 4 MB.');
+      showStatus(t.status.logoTooBig);
       return;
     }
 
@@ -425,9 +421,9 @@ export function QrStudio() {
         logoImage.current = image;
         updateLogo({ src });
         setLogoName(file.name);
-        showStatus('Logo added.');
+        showStatus(t.status.logoAdded);
       };
-      image.onerror = () => showStatus('That image could not be read.');
+      image.onerror = () => showStatus(t.status.imageUnreadable);
       image.src = src;
     };
     reader.readAsDataURL(file);
@@ -436,7 +432,7 @@ export function QrStudio() {
   function removeLogo() {
     updateLogo({ src: null });
     logoImage.current = null;
-    setLogoName('No logo');
+    setLogoName(t.logoNone);
     if (fileInput.current) fileInput.current.value = '';
   }
 
@@ -446,21 +442,21 @@ export function QrStudio() {
   return (
     <div className="qr-studio" data-testid="qr-studio" data-hydrated={hydrated ? 'true' : 'false'}>
       <div className="qr-panel">
-        <div className="qr-tabs" role="tablist" aria-label="What the QR code should contain">
+        <div className="qr-tabs" role="tablist" aria-label={t.tablistLabel}>
           {TABS.map((tab, index) => (
             <button
-              key={tab.type}
+              key={tab}
               type="button"
               role="tab"
-              id={`tab-${tab.type}`}
+              id={`tab-${tab}`}
               className="qr-tab"
-              aria-selected={type === tab.type}
-              aria-controls={`panel-${tab.type}`}
-              tabIndex={type === tab.type ? 0 : -1}
-              onClick={() => selectType(tab.type)}
+              aria-selected={type === tab}
+              aria-controls={`panel-${tab}`}
+              tabIndex={type === tab ? 0 : -1}
+              onClick={() => selectType(tab)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
-              {tab.label}
+              {t.tabs[tab]}
             </button>
           ))}
         </div>
@@ -474,17 +470,20 @@ export function QrStudio() {
           >
             <TextField
               id="url"
-              label="Website address"
+              label={t.url.label}
               type="url"
               inputMode="url"
               autoComplete="url"
-              placeholder="https://example.com"
+              placeholder={t.url.placeholder}
               spellCheck={false}
               value={value('url')}
               onChange={(next) => setValue('url', next)}
               hint={
                 <>
-                  A domain works too. <code>example.com</code> becomes <code>https://example.com</code>.
+                  {t.url.hintBefore}
+                  <code>{t.url.hintExample}</code>
+                  {t.url.hintMiddle}
+                  <code>{t.url.hintUrl}</code>.
                 </>
               }
             />
@@ -498,14 +497,14 @@ export function QrStudio() {
           >
             <TextAreaField
               id="text"
-              label="Text"
+              label={t.text.label}
               name="text"
               rows={5}
               maxLength={1200}
-              placeholder="Any text: a coupon code, a note, a serial number"
+              placeholder={t.text.placeholder}
               value={value('text')}
               onChange={(next) => setValue('text', next)}
-              hint="Up to about 1,200 characters. Very long text creates a dense code that needs a larger print."
+              hint={t.text.hint}
             />
           </div>
 
@@ -517,16 +516,16 @@ export function QrStudio() {
           >
             <TextField
               id="ssid"
-              label="Network name (SSID)"
+              label={t.wifi.ssid}
               autoComplete="off"
-              placeholder="Cafe Guest"
+              placeholder={t.wifi.ssidPlaceholder}
               value={value('ssid')}
               onChange={(next) => setValue('ssid', next)}
             />
             <div className="qr-row qr-row--2">
               <div className="field">
                 <label className="label" htmlFor="encryption">
-                  Security
+                  {t.wifi.security}
                 </label>
                 <div className="select is-fullwidth">
                   <select
@@ -535,17 +534,17 @@ export function QrStudio() {
                     value={value('encryption') || 'WPA'}
                     onChange={(event) => setValue('encryption', event.target.value)}
                   >
-                    <option value="WPA">WPA / WPA2 / WPA3</option>
-                    <option value="WEP">WEP</option>
-                    <option value="nopass">Open, no password</option>
+                    <option value="WPA">{t.wifi.securityWpa}</option>
+                    <option value="WEP">{t.wifi.securityWep}</option>
+                    <option value="nopass">{t.wifi.securityOpen}</option>
                   </select>
                 </div>
               </div>
               <TextField
                 id="password"
-                label="Password"
+                label={t.wifi.password}
                 autoComplete="off"
-                placeholder="Password"
+                placeholder={t.wifi.passwordPlaceholder}
                 spellCheck={false}
                 value={value('password')}
                 onChange={(next) => setValue('password', next)}
@@ -558,7 +557,7 @@ export function QrStudio() {
                 checked={checked('hidden')}
                 onChange={(event) => setValue('hidden', event.target.checked)}
               />{' '}
-              This network is hidden
+              {t.wifi.hidden}
             </label>
           </div>
 
@@ -571,14 +570,14 @@ export function QrStudio() {
             <div className="qr-row qr-row--2">
               <TextField
                 id="firstName"
-                label="First name"
+                label={t.vcard.firstName}
                 autoComplete="given-name"
                 value={value('firstName')}
                 onChange={(next) => setValue('firstName', next)}
               />
               <TextField
                 id="lastName"
-                label="Last name"
+                label={t.vcard.lastName}
                 autoComplete="family-name"
                 value={value('lastName')}
                 onChange={(next) => setValue('lastName', next)}
@@ -587,14 +586,14 @@ export function QrStudio() {
             <div className="qr-row qr-row--2">
               <TextField
                 id="org"
-                label="Company"
+                label={t.vcard.company}
                 autoComplete="organization"
                 value={value('org')}
                 onChange={(next) => setValue('org', next)}
               />
               <TextField
                 id="title"
-                label="Job title"
+                label={t.vcard.jobTitle}
                 autoComplete="organization-title"
                 value={value('title')}
                 onChange={(next) => setValue('title', next)}
@@ -603,7 +602,7 @@ export function QrStudio() {
             <div className="qr-row qr-row--2">
               <TextField
                 id="phone"
-                label="Phone"
+                label={t.vcard.phone}
                 type="tel"
                 autoComplete="tel"
                 value={value('phone')}
@@ -611,7 +610,7 @@ export function QrStudio() {
               />
               <TextField
                 id="email"
-                label="Email"
+                label={t.vcard.email}
                 type="email"
                 autoComplete="email"
                 value={value('email')}
@@ -620,26 +619,26 @@ export function QrStudio() {
             </div>
             <TextField
               id="website"
-              label="Website"
+              label={t.vcard.website}
               inputMode="url"
-              placeholder="example.com"
+              placeholder={t.vcard.websitePlaceholder}
               value={value('website')}
               onChange={(next) => setValue('website', next)}
             />
             <TextField
               id="address"
-              label="Address"
+              label={t.vcard.address}
               autoComplete="street-address"
               value={value('address')}
               onChange={(next) => setValue('address', next)}
             />
             <TextAreaField
               id="note"
-              label="Note"
+              label={t.vcard.note}
               name="note"
               rows={3}
               maxLength={400}
-              placeholder="Anything the contact should know"
+              placeholder={t.vcard.notePlaceholder}
               value={value('note')}
               onChange={(next) => setValue('note', next)}
             />
@@ -653,25 +652,25 @@ export function QrStudio() {
           >
             <TextField
               id="to"
-              label="Send to"
+              label={t.email.to}
               type="email"
               autoComplete="email"
-              placeholder="hello@example.com"
+              placeholder={t.email.toPlaceholder}
               value={value('to')}
               onChange={(next) => setValue('to', next)}
             />
             <TextField
               id="subject"
-              label="Subject"
+              label={t.email.subject}
               value={value('subject')}
               onChange={(next) => setValue('subject', next)}
             />
             <TextAreaField
               id="body"
-              label="Message"
+              label={t.email.message}
               name="body"
               rows={4}
-              placeholder="The email body"
+              placeholder={t.email.messagePlaceholder}
               value={value('body')}
               onChange={(next) => setValue('body', next)}
             />
@@ -685,19 +684,19 @@ export function QrStudio() {
           >
             <TextField
               id="smsNumber"
-              label="Phone number"
+              label={t.sms.number}
               type="tel"
               autoComplete="tel"
-              placeholder="+1 555 0100"
+              placeholder={t.sms.numberPlaceholder}
               value={value('smsNumber')}
               onChange={(next) => setValue('smsNumber', next)}
             />
             <TextAreaField
               id="smsMessage"
-              label="Message"
+              label={t.sms.message}
               name="smsMessage"
               rows={4}
-              placeholder="Pre-filled text message"
+              placeholder={t.sms.messagePlaceholder}
               value={value('smsMessage')}
               onChange={(next) => setValue('smsMessage', next)}
             />
@@ -711,13 +710,13 @@ export function QrStudio() {
           >
             <TextField
               id="phoneNumber"
-              label="Phone number"
+              label={t.phone.number}
               type="tel"
               autoComplete="tel"
-              placeholder="+1 555 0100"
+              placeholder={t.phone.numberPlaceholder}
               value={value('phoneNumber')}
               onChange={(next) => setValue('phoneNumber', next)}
-              hint="Scanning opens the dialler with the number filled in. It does not call on its own."
+              hint={t.phone.hint}
             />
           </div>
 
@@ -725,22 +724,22 @@ export function QrStudio() {
             <div className="qr-row qr-row--2">
               <TextField
                 id="lat"
-                label="Latitude"
+                label={t.geo.lat}
                 inputMode="decimal"
-                placeholder="48.8584"
+                placeholder={t.geo.latPlaceholder}
                 value={value('lat')}
                 onChange={(next) => setValue('lat', next)}
               />
               <TextField
                 id="lng"
-                label="Longitude"
+                label={t.geo.lng}
                 inputMode="decimal"
-                placeholder="2.2945"
+                placeholder={t.geo.lngPlaceholder}
                 value={value('lng')}
                 onChange={(next) => setValue('lng', next)}
               />
             </div>
-            <p className="help">Tip: right-click a spot in Google Maps to copy its coordinates.</p>
+            <p className="help">{t.geo.hint}</p>
           </div>
 
           <div
@@ -752,22 +751,22 @@ export function QrStudio() {
             <TextField
               id="eventTitle"
               name="eventTitle"
-              label="Event name"
-              placeholder="Launch party"
+              label={t.event.name}
+              placeholder={t.event.namePlaceholder}
               value={value('eventTitle')}
               onChange={(next) => setValue('eventTitle', next)}
             />
             <div className="qr-row qr-row--2">
               <TextField
                 id="start"
-                label="Starts"
+                label={t.event.start}
                 type="datetime-local"
                 value={value('start')}
                 onChange={(next) => setValue('start', next)}
               />
               <TextField
                 id="end"
-                label="Ends (optional)"
+                label={t.event.end}
                 type="datetime-local"
                 value={value('end')}
                 onChange={(next) => setValue('end', next)}
@@ -775,28 +774,28 @@ export function QrStudio() {
             </div>
             <TextField
               id="location"
-              label="Location"
-              placeholder="The Old Print Works, London"
+              label={t.event.location}
+              placeholder={t.event.locationPlaceholder}
               value={value('location')}
               onChange={(next) => setValue('location', next)}
             />
             <TextAreaField
               id="description"
-              label="Description"
+              label={t.event.description}
               name="description"
               rows={3}
-              placeholder="What is happening"
+              placeholder={t.event.descriptionPlaceholder}
               value={value('description')}
               onChange={(next) => setValue('description', next)}
             />
           </div>
 
           <details className="qr-style">
-            <summary>Style and size</summary>
+            <summary>{t.style.summary}</summary>
             <div className="qr-style-grid">
               <div className="field">
                 <label className="label" htmlFor="ecl">
-                  Error correction
+                  {t.style.errorCorrection}
                 </label>
                 <div className="select is-fullwidth">
                   <select
@@ -804,18 +803,18 @@ export function QrStudio() {
                     value={style.ecl}
                     onChange={(event) => updateStyle({ ecl: event.target.value as EclChoice })}
                   >
-                    <option value="auto">Auto (recommended)</option>
-                    <option value="L">L, 7% recovery</option>
-                    <option value="M">M, 15%</option>
-                    <option value="Q">Q, 25%</option>
-                    <option value="H">H, 30%, best for logos</option>
+                    <option value="auto">{t.style.eclAuto}</option>
+                    <option value="L">{t.style.eclL}</option>
+                    <option value="M">{t.style.eclM}</option>
+                    <option value="Q">{t.style.eclQ}</option>
+                    <option value="H">{t.style.eclH}</option>
                   </select>
                 </div>
               </div>
 
               <div className="field">
                 <label className="label" htmlFor="margin">
-                  Quiet zone <output htmlFor="margin">{style.margin}</output>
+                  {t.style.quietZone} <output htmlFor="margin">{style.margin}</output>
                 </label>
                 <input
                   id="margin"
@@ -830,7 +829,7 @@ export function QrStudio() {
 
               <div className="field">
                 <label className="label" htmlFor="module-shape">
-                  Module shape
+                  {t.style.moduleShape}
                 </label>
                 <div className="select is-fullwidth">
                   <select
@@ -840,16 +839,16 @@ export function QrStudio() {
                       updateStyle({ moduleShape: event.target.value as ModuleShape })
                     }
                   >
-                    <option value="square">Square</option>
-                    <option value="rounded">Rounded</option>
-                    <option value="dots">Dots</option>
+                    <option value="square">{t.style.moduleSquare}</option>
+                    <option value="rounded">{t.style.moduleRounded}</option>
+                    <option value="dots">{t.style.moduleDots}</option>
                   </select>
                 </div>
               </div>
 
               <div className="field">
                 <label className="label" htmlFor="eye-shape">
-                  Corner shape
+                  {t.style.cornerShape}
                 </label>
                 <div className="select is-fullwidth">
                   <select
@@ -857,16 +856,16 @@ export function QrStudio() {
                     value={style.eyeShape}
                     onChange={(event) => updateStyle({ eyeShape: event.target.value as EyeShape })}
                   >
-                    <option value="square">Square</option>
-                    <option value="rounded">Rounded</option>
-                    <option value="circle">Circle</option>
+                    <option value="square">{t.style.cornerSquare}</option>
+                    <option value="rounded">{t.style.cornerRounded}</option>
+                    <option value="circle">{t.style.cornerCircle}</option>
                   </select>
                 </div>
               </div>
 
               <div className="field">
                 <label className="label" htmlFor="fg-color">
-                  Code colour
+                  {t.style.codeColour}
                 </label>
                 <input
                   id="fg-color"
@@ -880,7 +879,7 @@ export function QrStudio() {
 
               <div className="field">
                 <label className="label" htmlFor="bg-color">
-                  Background
+                  {t.style.background}
                 </label>
                 <input
                   id="bg-color"
@@ -900,14 +899,14 @@ export function QrStudio() {
                       updateForeground({ type: event.target.checked ? 'gradient' : 'solid' })
                     }
                   />{' '}
-                  Gradient code
+                  {t.style.gradient}
                 </label>
                 {gradient ? (
                   <div className="qr-gradient-extra">
                     <input
                       id="gradient-to"
                       type="color"
-                      aria-label="Gradient second colour"
+                      aria-label={t.style.gradientTo}
                       value={style.fg.to}
                       onChange={(event) => updateForeground({ to: event.target.value })}
                     />
@@ -918,7 +917,7 @@ export function QrStudio() {
                         min={0}
                         max={360}
                         step={15}
-                        aria-label="Gradient angle"
+                        aria-label={t.style.gradientAngle}
                         value={style.fg.angle}
                         onChange={(event) =>
                           updateForeground({ angle: Number(event.target.value) })
@@ -931,14 +930,14 @@ export function QrStudio() {
               </div>
 
               <div className="field">
-                <span className="label">Logo</span>
+                <span className="label">{t.style.logo}</span>
                 <div className="qr-logo-row">
                   <button
                     className="button is-small"
                     type="button"
                     onClick={() => fileInput.current?.click()}
                   >
-                    Choose image
+                    {t.style.chooseImage}
                   </button>
                   <input
                     ref={fileInput}
@@ -952,7 +951,7 @@ export function QrStudio() {
                     {logoName}
                   </span>
                   <button className="button is-small" type="button" onClick={removeLogo}>
-                    Remove
+                    {t.style.remove}
                   </button>
                 </div>
                 <div className="qr-range-row">
@@ -962,7 +961,7 @@ export function QrStudio() {
                     min={10}
                     max={25}
                     step={1}
-                    aria-label="Logo size"
+                    aria-label={t.style.logoSize}
                     value={logoPercent}
                     onChange={(event) => updateLogo({ size: Number(event.target.value) / 100 })}
                   />
@@ -971,40 +970,40 @@ export function QrStudio() {
                 <div className="select is-fullwidth">
                   <select
                     id="logo-shape"
-                    aria-label="Logo background shape"
+                    aria-label={t.style.logoShape}
                     value={style.logo.shape}
                     onChange={(event) => updateLogo({ shape: event.target.value as LogoShape })}
                   >
-                    <option value="rounded">Rounded backing</option>
-                    <option value="circle">Circle backing</option>
-                    <option value="none">No backing</option>
+                    <option value="rounded">{t.style.logoRounded}</option>
+                    <option value="circle">{t.style.logoCircle}</option>
+                    <option value="none">{t.style.logoNone}</option>
                   </select>
                 </div>
               </div>
 
               <div className="field">
-                <span className="label">Presets</span>
+                <span className="label">{t.style.presets}</span>
                 <div className="qr-presets">
                   <button
                     className="button is-small"
                     type="button"
                     onClick={() => applyPreset('classic')}
                   >
-                    Classic
+                    {t.style.presetClassic}
                   </button>
                   <button
                     className="button is-small"
                     type="button"
                     onClick={() => applyPreset('paper')}
                   >
-                    Paper
+                    {t.style.presetPaper}
                   </button>
                   <button
                     className="button is-small"
                     type="button"
                     onClick={() => applyPreset('violet')}
                   >
-                    Violet
+                    {t.style.presetViolet}
                   </button>
                 </div>
               </div>
@@ -1013,7 +1012,7 @@ export function QrStudio() {
         </form>
       </div>
 
-      <aside className="qr-preview-col" aria-label="Preview and download">
+      <aside className="qr-preview-col" aria-label={t.preview.label}>
         {rendered.svg ? (
           <div
             className="qr-canvas"
@@ -1032,7 +1031,7 @@ export function QrStudio() {
 
         <div className="qr-export">
           <label className="label" htmlFor="png-size">
-            PNG size
+            {t.preview.pngSize}
           </label>
           <div className="select">
             <select
@@ -1050,13 +1049,13 @@ export function QrStudio() {
 
         <div className="qr-actions">
           <button className="button is-primary" type="button" onClick={downloadPng}>
-            Download PNG
+            {t.preview.downloadPng}
           </button>
           <button className="button" type="button" onClick={downloadSvg}>
-            Download SVG
+            {t.preview.downloadSvg}
           </button>
           <button className="button qr-action-wide" type="button" onClick={copyPng}>
-            Copy image
+            {t.preview.copyImage}
           </button>
         </div>
 

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { site } from '../site.config';
+import { LOCALES } from '../lib/i18n/locales';
 
 const RETIRED = ['add-a-page', 'deploy-to-a-vps', 'turn-on-adsense'];
 
@@ -184,5 +185,115 @@ test.describe('site shell', () => {
 
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe('internationalisation', () => {
+  test('the English home page declares its language and canonical URL', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(canonical && new URL(canonical).toString()).toBe(new URL('/', site.domain).toString());
+  });
+
+  test('every locale is advertised with an hreflang link', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(LOCALES.length + 1);
+    for (const locale of LOCALES) {
+      await expect(
+        page.locator(`link[rel="alternate"][hreflang="${locale}"]`),
+        `missing hreflang for ${locale}`,
+      ).toHaveCount(1);
+    }
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
+  });
+
+  test('the switcher goes from English to German and the tool still runs', async ({ page }) => {
+    await page.goto('/');
+
+    const switcher = page.getByRole('navigation', { name: 'Language' });
+    await expect(switcher).toBeVisible();
+    await switcher.getByRole('link', { name: 'Deutsch' }).click();
+
+    await expect(page).toHaveURL(/\/de$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.getByTestId('qr-studio')).toHaveAttribute('data-hydrated', 'true');
+    await expect(page.getByRole('button', { name: 'Download PNG' })).toBeVisible();
+    await expect(switcher.getByRole('link', { name: 'Deutsch' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  test('the switcher keeps the reader on the same page', async ({ page }) => {
+    await page.goto('/guides/wifi-qr-code');
+
+    await page
+      .getByRole('navigation', { name: 'Language' })
+      .getByRole('link', { name: 'Français' })
+      .click();
+
+    await expect(page).toHaveURL(/\/fr\/guides\/wifi-qr-code$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  });
+
+  test('Arabic renders right to left without overflow', async ({ page }) => {
+    await page.goto('/ar');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByTestId('qr-studio')).toHaveAttribute('data-hydrated', 'true');
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('translated pages keep the accessibility basics', async ({ page }) => {
+    for (const route of ['/de', '/ar']) {
+      await page.goto(route);
+
+      // One h1, a labelled main landmark and a labelled language switcher. The
+      // tool's form controls keep their labels and their focus order.
+      await expect(page.locator('h1'), `${route} h1 count`).toHaveCount(1);
+      await expect(page.getByRole('main')).toHaveCount(1);
+      await expect(page.getByRole('navigation', { name: 'Language' })).toBeVisible();
+
+      const unnamed = await page.locator('a[href]').evaluateAll((nodes) =>
+        nodes
+          .filter((node) => {
+            const el = node as HTMLElement;
+            if (el.getAttribute('aria-hidden') === 'true') return false;
+            return (el.innerText.trim() || el.getAttribute('aria-label') || '').length === 0;
+          })
+          .map((node) => (node as HTMLElement).outerHTML.slice(0, 80)),
+      );
+      expect(unnamed, `${route} links without an accessible name`).toEqual([]);
+
+      const unlabelled = await page
+        // A `hidden` input (the logo picker behind its button) is not exposed
+        // to assistive tech at all, so it is not a labelling failure.
+        .locator('input:not([type="hidden"]):not([hidden]), textarea, select')
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((node) => {
+              const el = node as HTMLElement;
+              const id = el.getAttribute('id');
+              const hasLabel =
+                (id && document.querySelector(`label[for="${id}"]`)) ||
+                el.closest('label') ||
+                el.getAttribute('aria-label') ||
+                el.getAttribute('aria-labelledby');
+              return !hasLabel;
+            })
+            .map((node) => (node as HTMLElement).outerHTML.slice(0, 80)),
+        );
+      expect(unlabelled, `${route} form fields without a label`).toEqual([]);
+    }
   });
 });

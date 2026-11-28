@@ -7,7 +7,12 @@
 :root {
   /* Type families come from next/font (app/layout.tsx). */
   --font-display: var(--font-sans);
-  --font-sans: var(--font-plex-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* IBM Plex Sans covers Latin. The named faces after it are the real system
+     fonts for Arabic, Devanagari, Bengali and the Chinese scripts, so a
+     translated page renders without downloading another webfont. */
+  --font-sans: var(--font-plex-sans), system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC',
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Bengali',
+    'Noto Sans Arabic', 'Geeza Pro', sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Type scale */

@@ -3,14 +3,17 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 import { site } from '../site.config';
-import { guides, guideBySlug, formatDate } from './guides';
+import { guides, guideBySlug, type Guide } from './guides';
+import en from '../messages/en.json';
+import { DEFAULT_LOCALE, LOCALES, localePath } from './i18n/locales';
+import { availableLocales } from './i18n/messages';
 import sitemap from '../app/sitemap';
 import robots from '../app/robots';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 /** Guides that ship with QR Studio. The bootstrap guides must not return. */
-const CURRENT_SLUGS = [
+const CURRENT_SLUGS: Guide['slug'][] = [
   'qr-code-for-a-link',
   'wifi-qr-code',
   'qr-code-with-a-logo',
@@ -19,10 +22,16 @@ const CURRENT_SLUGS = [
 
 const RETIRED_SLUGS = ['add-a-page', 'deploy-to-a-vps', 'turn-on-adsense'];
 
-/** Map a public href to the file that should render it. */
+/** Map a public href to the English route file that renders it. */
 function routeFile(href: string) {
-  if (href === '/') return path.join(ROOT, 'app/page.tsx');
-  return path.join(ROOT, 'app', href.replace(/^\//, ''), 'page.tsx');
+  if (href === '/') return path.join(ROOT, 'app/(en)/page.tsx');
+  return path.join(ROOT, 'app/(en)', href.replace(/^\//, ''), 'page.tsx');
+}
+
+function guideCopy(slug: string) {
+  return (en.guides.items as Record<string, { title: string; description: string; body: string }>)[
+    slug
+  ];
 }
 
 describe('guides registry', () => {
@@ -41,10 +50,11 @@ describe('guides registry', () => {
     }
   });
 
-  test('every guide has a page file', () => {
-    for (const guide of guides) {
-      expect(existsSync(routeFile(`/guides/${guide.slug}`)), `missing page for ${guide.slug}`).toBe(true);
-    }
+  test('the guide route exists in both route trees', () => {
+    expect(existsSync(path.join(ROOT, 'app/(en)/guides/[slug]/page.tsx'))).toBe(true);
+    expect(existsSync(path.join(ROOT, 'app/[locale]/guides/[slug]/page.tsx'))).toBe(true);
+    expect(routeFile('/guides')).toBe(path.join(ROOT, 'app/(en)/guides/page.tsx'));
+    expect(existsSync(routeFile('/guides'))).toBe(true);
   });
 
   test('retired guide routes and registry entries are gone', () => {
@@ -56,16 +66,18 @@ describe('guides registry', () => {
     }
   });
 
-  test('every guide has a usable title and description', () => {
+  test('every guide has a title and a description in messages', () => {
     for (const guide of guides) {
-      expect(guide.title.length).toBeGreaterThan(10);
-      expect(guide.description.length).toBeGreaterThanOrEqual(80);
-      expect(guide.description.length).toBeLessThanOrEqual(180);
+      const copy = guideCopy(guide.slug);
+      expect(copy.title.length).toBeGreaterThan(10);
+      expect(copy.description.length).toBeGreaterThanOrEqual(80);
+      expect(copy.description.length).toBeLessThanOrEqual(180);
     }
   });
 
-  test('every guide has a sane read time and date', () => {
+  test('every guide has a body and a sane read time and date', () => {
     for (const guide of guides) {
+      expect(guideCopy(guide.slug).body.length).toBeGreaterThan(200);
       expect(guide.minutes).toBeGreaterThan(0);
       expect(guide.minutes).toBeLessThan(60);
       expect(Number.isNaN(new Date(`${guide.date}T00:00:00Z`).getTime())).toBe(false);
@@ -73,12 +85,18 @@ describe('guides registry', () => {
   });
 
   test('guideBySlug finds an entry and returns undefined otherwise', () => {
-    expect(guideBySlug(guides[0].slug)?.title).toBe(guides[0].title);
+    expect(guideBySlug(guides[0].slug)?.slug).toBe(guides[0].slug);
     expect(guideBySlug('does-not-exist')).toBeUndefined();
   });
+});
 
-  test('formatDate is stable and readable', () => {
-    expect(formatDate('2026-11-28')).toBe('28 November 2026');
+describe('translations', () => {
+  test('every locale has a message entry', () => {
+    expect(availableLocales()).toEqual([...LOCALES]);
+  });
+
+  test('the default locale is first and unprefixed', () => {
+    expect(availableLocales()[0]).toBe(DEFAULT_LOCALE);
   });
 });
 
@@ -89,9 +107,11 @@ describe('navigation', () => {
     ...site.footer.legal.map((item) => item.href),
   ];
 
-  test('every nav and footer link has a route file', () => {
+  test('every nav and footer link has a route file in both trees', () => {
     for (const href of new Set(hrefs)) {
-      expect(existsSync(routeFile(href)), `missing route for ${href}`).toBe(true);
+      expect(existsSync(routeFile(href)), `missing English route for ${href}`).toBe(true);
+      const localized = path.join(ROOT, 'app/[locale]', href.replace(/^\//, ''), 'page.tsx');
+      expect(existsSync(localized), `missing localized route for ${href}`).toBe(true);
     }
   });
 
@@ -108,20 +128,36 @@ describe('navigation', () => {
 describe('sitemap', () => {
   const entries = sitemap();
   const urls = entries.map((entry) => entry.url);
+  const staticPaths = ['/', '/guides', '/faq', '/about', '/contact', '/privacy', '/terms'];
 
-  test('contains every static page', () => {
-    for (const href of ['/', '/guides', '/faq', '/about', '/contact', '/privacy', '/terms']) {
-      expect(urls).toContain(new URL(href, site.domain).toString());
+  test('contains every static page in every locale', () => {
+    for (const locale of availableLocales()) {
+      for (const href of staticPaths) {
+        expect(urls).toContain(new URL(localePath(locale, href), site.domain).toString());
+      }
     }
   });
 
-  test('contains every current guide', () => {
-    for (const guide of guides) {
-      expect(urls).toContain(new URL(`/guides/${guide.slug}`, site.domain).toString());
+  test('contains every current guide in every locale', () => {
+    for (const locale of availableLocales()) {
+      for (const guide of guides) {
+        const href = localePath(locale, `/guides/${guide.slug}`);
+        expect(urls).toContain(new URL(href, site.domain).toString());
+      }
     }
   });
 
-  test('lists at least ten current pages', () => {
+  test('every entry carries the full language map', () => {
+    for (const entry of entries) {
+      const languages = entry.alternates?.languages;
+      expect(languages).toBeDefined();
+      expect(Object.keys(languages ?? {}).sort()).toEqual(
+        [...availableLocales(), 'x-default'].sort(),
+      );
+    }
+  });
+
+  test('lists more than ten current pages', () => {
     expect(urls.length).toBeGreaterThanOrEqual(10);
   });
 

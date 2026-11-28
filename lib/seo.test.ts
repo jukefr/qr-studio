@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { pageMetadata } from './seo';
 import { site } from '../site.config';
+import { availableLocales } from './i18n/messages';
 
 describe('pageMetadata', () => {
   test('builds an absolute canonical URL', () => {
@@ -38,5 +39,18 @@ describe('pageMetadata', () => {
     expect(meta.title).toBe('T');
     expect(meta.description).toBe('D');
     expect((meta.twitter as { card?: string } | undefined)?.card).toBe('summary_large_image');
+  });
+
+  test('localizes the canonical and lists every language', () => {
+    const meta = pageMetadata({ title: 'T', description: 'D', path: '/faq', locale: 'de' });
+    expect(meta.alternates?.canonical).toBe(`${site.domain}/de/faq`);
+    const languages = meta.alternates?.languages ?? {};
+    expect(Object.keys(languages).sort()).toEqual([...availableLocales(), 'x-default'].sort());
+    expect(languages.en).toBe(`${site.domain}/faq`);
+  });
+
+  test('sets the open graph locale for a translation', () => {
+    const meta = pageMetadata({ title: 'T', description: 'D', path: '/', locale: 'ar' });
+    expect((meta.openGraph as { locale?: string }).locale).toBe('ar_AR');
   });
 });
