@@ -103,8 +103,8 @@ describe('vCard payloads', () => {
   });
 
   test('falls back to the company name for FN', () => {
-    const payload = buildPayload('vcard', { org: 'GrindApp' });
-    expect(payload).toContain('FN:GrindApp');
+    const payload = buildPayload('vcard', { org: 'Example Org' });
+    expect(payload).toContain('FN:Example Org');
     expect(payload).toContain('N:;;;;');
   });
 

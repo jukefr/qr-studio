@@ -4,7 +4,7 @@ A QR code generator that runs entirely in the browser. Links, plain text, Wi-Fi 
 cards, email, SMS, phone numbers, map coordinates and calendar events. Style the code, add a logo,
 check that it will scan, then download PNG or SVG.
 
-Built by GrindApp with **Bun + Next.js + Bulma + TypeScript**. No accounts, no uploads, no redirect
+Built with **Bun + Next.js + Bulma + TypeScript**. No accounts, no uploads, no redirect
 service.
 
 Live at <https://qr.juke.fr>. Source at <https://github.com/jukefr/qr-studio>.
@@ -112,7 +112,7 @@ setup is in `AGENTS.md`. Deployment is a human action; do not run it from a feat
 
 ## Origin
 
-The site began from grindset-web-bootstrap, the shared GrindApp starting point, and kept its type,
+The site began from a shared web starting point and kept its type,
 tokens and layout conventions. The product, copy, guides and tests are QR Studio's own.
 
 ## Licence

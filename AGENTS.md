@@ -3,12 +3,12 @@
 How QR Studio works and what must stay true. Read `README.md` first for the product and the command
 list. Visual decisions live in `DESIGN.md`.
 
-QR Studio is a browser-only QR code generator from GrindApp: links, Wi-Fi, contact cards, events and
+QR Studio is a browser-only QR code generator: links, Wi-Fi, contact cards, events and
 five more payload types, with style controls, logo support, scannability checks and PNG or SVG
 export. The stack is **Bun + Next.js (App Router) + Bulma + TypeScript**. No Tailwind, no component
 library, no CMS, no database.
 
-The site started from grindset-web-bootstrap and keeps that shared type, token and layout system.
+The site started from the shared web bootstrap and keeps that type, token and layout system.
 History and copy are QR Studio's own.
 
 ---

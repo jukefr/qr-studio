@@ -64,8 +64,8 @@ export default function AboutPage() {
 
           <h2>Who makes it</h2>
           <p>
-            QR Studio is a GrindApp project. It is a small tool built by one team, without a
-            sales call or an enterprise plan. Bug reports and licensing questions go to{' '}
+            QR Studio is a small tool built by one team, without a sales call or an enterprise
+            plan. Bug reports and licensing questions go to{' '}
             <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
 

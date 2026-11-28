@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Free QR codes made in your browser.',
   description:
     'Make a QR code for a link, Wi-Fi, a contact card, email, SMS, a map or a calendar event. Style it, add a logo, download PNG or SVG. Nothing is uploaded.',
-  author: 'GrindApp',
+  author: 'QR Studio',
   email: 'code@juke.fr',
   locale: 'en',
 
