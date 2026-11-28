@@ -3,7 +3,7 @@
 #   sudo cp Caddyfile.example /etc/caddy/Caddyfile
 #   sudo systemctl reload caddy
 
-example.com {
+qr-studio.example {
 	encode zstd gzip
 
 	header {

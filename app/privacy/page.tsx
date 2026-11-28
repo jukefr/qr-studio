@@ -3,8 +3,9 @@ import { site } from '@/site.config';
 import { Hero } from '@/components/hero';
 
 export const metadata = pageMetadata({
-  title: `Privacy · ${site.name}`,
-  description: 'What this site stores, what advertising does when it is enabled, and how to remove local preferences.',
+  title: `Privacy: what QR Studio keeps in your browser`,
+  description:
+    'What the QR generator keeps in your browser, what a logo file does, what local storage holds, and when advertising could load.',
   path: '/privacy',
 });
 
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
         eyebrow="Privacy"
         title={
           <>
-            Short, because the site <em>stores almost nothing</em>.
+            Your codes stay in <em>this browser</em>.
           </>
         }
         lede="Last updated 28 November 2026."
@@ -23,28 +24,54 @@ export default function PrivacyPage() {
 
       <section className="section">
         <div className="wrap--prose prose">
-          <h2>What this site collects</h2>
+          <h2>What you type into the generator</h2>
           <p>
-            Nothing you type into a tool is sent to a server. Interactive tools run in your browser,
-            and the values stay on the page until you reload it.
+            The fields for a link, Wi-Fi network, contact card or event are held in page memory by
+            the running JavaScript. They are not sent to this server and not written to disk. When
+            you reload or close the page, they are gone.
+          </p>
+          <p>
+            The page makes no network request while you edit or export a code. Once the code has
+            loaded, the generator keeps working if the connection drops.
           </p>
 
-          <h2>What is stored on your device</h2>
+          <h2>Logo files</h2>
           <p>
-            The site may save interface preferences in <code>localStorage</code>, for example the
-            last theme or the state of a form control. Advertising consent is stored under{' '}
-            <code>consent.ads.v1</code> so the banner does not reappear on every page.
+            A logo is read with the browser's FileReader API and converted to a data URL in memory.
+            The page uses that copy to draw the preview and the exported file. The image is never
+            uploaded, and it is not included when style preferences are saved.
+          </p>
+
+          <h2>What stays on your device</h2>
+          <p>
+            Style choices are saved in <code>localStorage</code> under{' '}
+            <code>qrstudiostyle.v1</code>. The record holds the error correction level, quiet zone,
+            module and corner shapes, colours, gradient angle, logo size and shape, and the selected
+            PNG size. It does not hold the payload you typed or the logo image.
           </p>
           <p>
-            You can clear both through your browser's site-data settings. Nothing is synced to an
-            account, because there are no accounts.
+            You can remove it through your browser's site-data settings. The page will fall back to
+            the default style on the next visit.
+          </p>
+
+          <h2>Downloads and the clipboard</h2>
+          <p>
+            PNG and SVG files are generated in the browser from a blob URL. The download goes from
+            the page to your device; no copy passes through the server. The copy button writes a PNG
+            to the system clipboard only when you press it, and only if the browser allows it.
           </p>
 
           <h2>Advertising</h2>
           <p>
-            If ads are enabled, Google AdSense is loaded only after you accept the consent banner.
-            Google and its partners may set cookies or use device identifiers to measure and
-            personalise advertising. Declining means the script is not loaded.
+            Advertising is off in this build. No AdSense script loads, no cookies are set for ads,
+            and the consent dialog does not appear. The slot markup renders nothing while the
+            setting is false, so there is no reserved empty space either.
+          </p>
+          <p>
+            If advertising is enabled later, Google AdSense will load only after you accept the
+            consent dialog. The answer is stored under <code>consent.ads.v1</code>. Google and its
+            partners may then set cookies or use device identifiers to measure and personalise ads.
+            Declining prevents the script from loading.
           </p>
           <p>
             Google describes its handling of partner data in the{' '}
@@ -60,28 +87,28 @@ export default function PrivacyPage() {
 
           <h2>Analytics</h2>
           <p>
-            If an analytics script is configured, it is listed in <code>site.config.ts</code>. The
-            template defaults to none. Any analytics added later should sit behind the same consent
-            gate as advertising.
+            No analytics script is configured. If one is added, it will need the same consent gate as
+            advertising, and this page will name the provider before it ships.
           </p>
 
           <h2>Server logs</h2>
           <p>
             The hosting provider records standard request data: IP address, user agent, requested URL
-            and time. The logs are used for security and uptime, not for profiles.
+            and time. Those logs are used for security and uptime, not for profiles. They do not
+            contain anything you typed into the generator.
           </p>
 
-          <h2>Third parties</h2>
+          <h2>Fonts and third parties</h2>
           <p>
-            Fonts are served from this domain through Next.js font optimisation. Depending on the
-            configuration, the only third parties are Google AdSense and the analytics provider you
-            choose.
+            Fonts are served from this domain through the framework's font pipeline, so visiting a
+            page does not contact Google Fonts. While advertising is off, there are no third-party
+            scripts on the site.
           </p>
 
           <h2>Your rights</h2>
           <p>
-            Because the server stores nothing about you, there is usually nothing to export or
-            delete. For questions, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+            Because the server keeps no codes, there is usually nothing to export or delete. For a
+            question about this policy, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
 
           <h2>Children</h2>

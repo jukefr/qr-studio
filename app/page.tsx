@@ -5,6 +5,7 @@ import { site } from '@/site.config';
 import { Hero } from '@/components/hero';
 import { SectionHead } from '@/components/section-head';
 import { QrStudio } from '@/components/qr-studio';
+import { GuideList } from '@/components/guide-list';
 import { AdSlot } from '@/components/ad-slot';
 import { JsonLd } from '@/components/json-ld';
 
@@ -110,8 +111,8 @@ export default function HomePage() {
               <span className="cell__label">Logo</span>
               <h3>Error correction and coverage</h3>
               <p>
-                Adding a logo switches the code to error correction H. The panel also checks how
-                much of the code the logo box covers.
+                Adding a logo switches the code to error correction H when the setting is on Auto.
+                The panel also checks how much of the code the logo box covers.
               </p>
             </div>
             <div className="cell">
@@ -127,6 +128,21 @@ export default function HomePage() {
       </section>
 
       <AdSlot slot="inline" />
+
+      <section className="section">
+        <div className="wrap">
+          <SectionHead
+            title="Before you print"
+            description="Four guides on the choices that decide whether a code scans."
+            action={
+              <Link href="/guides" className="text-link">
+                All guides
+              </Link>
+            }
+          />
+          <GuideList limit={4} />
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap">

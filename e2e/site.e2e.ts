@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 import { site } from '../site.config';
 
+const RETIRED = ['add-a-page', 'deploy-to-a-vps', 'turn-on-adsense'];
+
 test.describe('site shell', () => {
   test('home renders the hero and navigation', async ({ page }) => {
     await page.goto('/');
@@ -11,28 +13,37 @@ test.describe('site shell', () => {
     await expect(page.getByRole('button', { name: 'Download PNG' })).toBeVisible();
   });
 
-  test('navigation reaches a guide', async ({ page }) => {
+  test('navigation goes from the tool to a QR guide and back', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Guides' }).click();
-    await expect(page).toHaveURL(/\/guides$/);
+    await page.locator('a[href="/guides/qr-code-for-a-link"]').first().click();
+    await expect(page).toHaveURL(/\/guides\/qr-code-for-a-link$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/QR code for a link/i);
 
-    await page.getByRole('link', { name: /Deploy to a VPS/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Deploy to a VPS');
+    await page.getByRole('link', { name: 'All guides' }).click();
+    await expect(page).toHaveURL(/\/guides$/);
+  });
+
+  test('the guide index links every current guide', async ({ page }) => {
+    await page.goto('/guides');
+
+    for (const slug of ['qr-code-for-a-link', 'wifi-qr-code', 'qr-code-with-a-logo', 'print-a-qr-code']) {
+      await expect(page.locator(`a[href="/guides/${slug}"]`)).toBeVisible();
+    }
   });
 
   test('page metadata is complete', async ({ page }) => {
-    await page.goto('/guides/deploy-to-a-vps');
+    await page.goto('/guides/wifi-qr-code');
 
     const title = await page.title();
     expect(title.length).toBeGreaterThan(15);
-    expect(title).toContain('Deploy to a VPS');
+    expect(title).toContain('Wi-Fi');
 
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description?.length ?? 0).toBeGreaterThan(60);
 
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(canonical).toBe(new URL('/guides/deploy-to-a-vps', site.domain).toString());
+    expect(canonical).toBe(new URL('/guides/wifi-qr-code', site.domain).toString());
 
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(ogImage).toContain('/og?title=');
@@ -41,7 +52,8 @@ test.describe('site shell', () => {
     expect(ogType).toBe('article');
   });
 
-  test('sitemap and robots respond', async ({ request }) => {
+  test('sitemap and robots respond', async ({ page, request }) => {
+    void page;
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBeTruthy();
     expect(await sitemap.text()).toContain('<urlset');
@@ -49,6 +61,47 @@ test.describe('site shell', () => {
     const robots = await request.get('/robots.txt');
     expect(robots.ok()).toBeTruthy();
     expect(await robots.text()).toContain('Sitemap:');
+  });
+
+  test('retired pages and the style guide return 404', async ({ page }) => {
+    for (const route of ['/styleguide', ...RETIRED.map((slug) => `/guides/${slug}`)]) {
+      const response = await page.goto(route);
+      expect(response?.status(), `${route} should be gone`).toBe(404);
+    }
+  });
+
+  test('retired urls are absent from navigation, sitemap and robots', async ({ page, request }) => {
+    await page.goto('/');
+    const hrefs = await page.locator('a[href]').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('href') ?? ''),
+    );
+
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const robots = await (await request.get('/robots.txt')).text();
+
+    for (const route of ['/styleguide', ...RETIRED.map((slug) => `/guides/${slug}`)]) {
+      expect(hrefs).not.toContain(route);
+      expect(sitemap).not.toContain(route);
+      expect(robots).not.toContain(route);
+    }
+  });
+
+  test('the sitemap lists at least ten current pages', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    expect(urls.length).toBeGreaterThanOrEqual(10);
+  });
+
+  test('no starter branding is rendered or indexed', async ({ page }) => {
+    const branding = /grindset-web-bootstrap|groundwork|starter template/i;
+
+    for (const route of ['/', '/faq', '/about', '/guides']) {
+      await page.goto(route);
+      expect(await page.title()).not.toMatch(branding);
+      expect(await page.locator('body').innerText()).not.toMatch(branding);
+      const description = await page.locator('meta[name="description"]').getAttribute('content');
+      expect(description ?? '').not.toMatch(branding);
+    }
   });
 
   test('unknown routes return 404', async ({ page }) => {
@@ -70,13 +123,12 @@ test.describe('site shell', () => {
     await expect(page.locator('.skip-link')).toBeFocused();
   });
 
-  test('the faq opens and closes', async ({ page }) => {
+  test('the faq answers a QR question', async ({ page }) => {
     await page.goto('/faq');
 
-    const question = page.getByText('Why Bun instead of npm?');
-    await question.click();
-
-    await expect(page.getByText(/Bun installs faster/).first()).toBeVisible();
+    const question = page.locator('details').filter({ hasText: 'Wi-Fi password' }).first();
+    await question.locator('summary').click();
+    await expect(question.locator('p')).toContainText(/read the password/i);
   });
 
   test('no horizontal overflow', async ({ page }) => {

@@ -8,7 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/styleguide'],
       },
     ],
     sitemap: new URL('/sitemap.xml', site.domain).toString(),

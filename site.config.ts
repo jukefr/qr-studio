@@ -30,7 +30,6 @@ export const site = {
       { href: '/', label: 'Home' },
       { href: '/guides', label: 'Guides' },
       { href: '/faq', label: 'FAQ' },
-      { href: '/styleguide', label: 'Style guide' },
     ],
     legal: [
       { href: '/privacy', label: 'Privacy' },

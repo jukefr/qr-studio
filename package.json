@@ -1,5 +1,5 @@
 {
-  "name": "grindset-web-bootstrap",
+  "name": "qr-studio",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,6 @@
     "copy-lint": "node scripts/copy-lint.mjs",
     "smoke": "node scripts/smoke.mjs",
     "verify": "bun run typecheck && bun run copy-lint && bun test && bun run build && bun run smoke && bun run test:e2e",
-    "init": "node scripts/init.mjs",
     "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {

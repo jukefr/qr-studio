@@ -100,21 +100,43 @@ try {
     (match) => new URL(match[1]).pathname,
   );
 
-  assert('sitemap lists at least 8 urls', routes.length >= 8, `found ${routes.length}`);
+  assert('sitemap lists at least 10 urls', routes.length >= 10, `found ${routes.length}`);
 
   for (const route of routes) {
     await checkPage(route);
   }
 
-  const styleguide = await (await fetch(`${BASE}/styleguide`)).text();
-  assert(
-    'styleguide is noindex',
-    /<meta name="robots" content="[^"]*noindex/.test(styleguide),
-    'styleguide missing noindex',
-  );
+  const retired = [
+    '/styleguide',
+    '/guides/add-a-page',
+    '/guides/deploy-to-a-vps',
+    '/guides/turn-on-adsense',
+  ];
+
+  for (const route of retired) {
+    const response = await fetch(`${BASE}${route}`);
+    assert(`${route} returns 404`, response.status === 404, `status ${response.status}`);
+    assert(
+      `sitemap excludes ${route}`,
+      !routes.includes(route),
+      `${route} is still in the sitemap`,
+    );
+  }
 
   const robots = await (await fetch(`${BASE}/robots.txt`)).text();
   assert('robots points at the sitemap', robots.includes('Sitemap:'), 'no Sitemap line');
+  assert('robots does not block the style guide', !robots.includes('/styleguide'), 'stale crawl rule');
+
+  const home = await (await fetch(`${BASE}/`)).text();
+  for (const route of retired) {
+    assert(`home page does not link to ${route}`, !home.includes(`href="${route}"`), 'stale nav link');
+  }
+  assert('home page has JSON-LD', home.includes('application/ld+json'), 'no JSON-LD script');
+  assert(
+    'home page has no starter branding',
+    !/grindset-web-bootstrap|groundwork|starter template/i.test(stripTags(home)),
+    'bootstrap copy is still rendered',
+  );
 
   const og = await fetch(`${BASE}/og?title=Smoke%20test`);
   assert('og image renders', og.ok && og.headers.get('content-type')?.includes('image/png'),
@@ -122,9 +144,6 @@ try {
 
   const missing = await fetch(`${BASE}/this-route-does-not-exist`);
   assert('unknown route returns 404', missing.status === 404, `status ${missing.status}`);
-
-  const home = await (await fetch(`${BASE}/`)).text();
-  assert('home page has JSON-LD', home.includes('application/ld+json'), 'no JSON-LD script');
 } catch (error) {
   fail('smoke run', error.message);
 } finally {

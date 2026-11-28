@@ -9,6 +9,16 @@ import robots from '../app/robots';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
+/** Guides that ship with QR Studio. The bootstrap guides must not return. */
+const CURRENT_SLUGS = [
+  'qr-code-for-a-link',
+  'wifi-qr-code',
+  'qr-code-with-a-logo',
+  'print-a-qr-code',
+];
+
+const RETIRED_SLUGS = ['add-a-page', 'deploy-to-a-vps', 'turn-on-adsense'];
+
 /** Map a public href to the file that should render it. */
 function routeFile(href: string) {
   if (href === '/') return path.join(ROOT, 'app/page.tsx');
@@ -16,6 +26,10 @@ function routeFile(href: string) {
 }
 
 describe('guides registry', () => {
+  test('lists exactly the QR Studio guides', () => {
+    expect(guides.map((guide) => guide.slug)).toEqual(CURRENT_SLUGS);
+  });
+
   test('slugs are unique', () => {
     const slugs = guides.map((guide) => guide.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -30,6 +44,23 @@ describe('guides registry', () => {
   test('every guide has a page file', () => {
     for (const guide of guides) {
       expect(existsSync(routeFile(`/guides/${guide.slug}`)), `missing page for ${guide.slug}`).toBe(true);
+    }
+  });
+
+  test('retired guide routes and registry entries are gone', () => {
+    for (const slug of RETIRED_SLUGS) {
+      expect(guideBySlug(slug)).toBeUndefined();
+      expect(existsSync(routeFile(`/guides/${slug}`)), `retired page ${slug} still exists`).toBe(
+        false,
+      );
+    }
+  });
+
+  test('every guide has a usable title and description', () => {
+    for (const guide of guides) {
+      expect(guide.title.length).toBeGreaterThan(10);
+      expect(guide.description.length).toBeGreaterThanOrEqual(80);
+      expect(guide.description.length).toBeLessThanOrEqual(180);
     }
   });
 
@@ -52,13 +83,13 @@ describe('guides registry', () => {
 });
 
 describe('navigation', () => {
-  test('every nav and footer link has a route file', () => {
-    const hrefs = [
-      ...site.nav.map((item) => item.href),
-      ...site.footer.product.map((item) => item.href),
-      ...site.footer.legal.map((item) => item.href),
-    ];
+  const hrefs = [
+    ...site.nav.map((item) => item.href),
+    ...site.footer.product.map((item) => item.href),
+    ...site.footer.legal.map((item) => item.href),
+  ];
 
+  test('every nav and footer link has a route file', () => {
     for (const href of new Set(hrefs)) {
       expect(existsSync(routeFile(href)), `missing route for ${href}`).toBe(true);
     }
@@ -66,6 +97,11 @@ describe('navigation', () => {
 
   test('nav hrefs are root relative', () => {
     for (const item of site.nav) expect(item.href.startsWith('/')).toBe(true);
+  });
+
+  test('navigation does not link to the retired guides or the style guide', () => {
+    expect(hrefs).not.toContain('/styleguide');
+    for (const slug of RETIRED_SLUGS) expect(hrefs).not.toContain(`/guides/${slug}`);
   });
 });
 
@@ -79,14 +115,21 @@ describe('sitemap', () => {
     }
   });
 
-  test('contains every guide', () => {
+  test('contains every current guide', () => {
     for (const guide of guides) {
       expect(urls).toContain(new URL(`/guides/${guide.slug}`, site.domain).toString());
     }
   });
 
-  test('excludes the style guide', () => {
+  test('lists at least ten current pages', () => {
+    expect(urls.length).toBeGreaterThanOrEqual(10);
+  });
+
+  test('contains no retired guide or style guide urls', () => {
     expect(urls.some((url) => url.includes('/styleguide'))).toBe(false);
+    for (const slug of RETIRED_SLUGS) {
+      expect(urls.some((url) => url.endsWith(`/guides/${slug}`))).toBe(false);
+    }
   });
 
   test('has no duplicate urls', () => {
@@ -95,10 +138,12 @@ describe('sitemap', () => {
 });
 
 describe('robots', () => {
-  test('points at the sitemap and blocks the style guide', () => {
+  test('points at the sitemap and does not mention retired routes', () => {
     const config = robots();
     expect(config.sitemap).toBe(new URL('/sitemap.xml', site.domain).toString());
-    const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
-    expect(JSON.stringify(rules)).toContain('/styleguide');
+
+    const rules = JSON.stringify(Array.isArray(config.rules) ? config.rules : [config.rules]);
+    expect(rules).not.toContain('/styleguide');
+    for (const slug of RETIRED_SLUGS) expect(rules).not.toContain(slug);
   });
 });

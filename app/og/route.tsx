@@ -30,16 +30,23 @@ export function GET(request: Request) {
               width: 44,
               height: 44,
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              flexWrap: 'wrap',
+              gap: 3,
+              padding: 7,
               background: '#c8f56a',
-              color: '#161a0b',
-              fontSize: 24,
-              fontWeight: 700,
               borderRadius: 6,
             }}
           >
-            G
+            {[1, 0, 1, 0, 1, 0, 1, 0, 1].map((on, index) => (
+              <div
+                key={index}
+                style={{
+                  width: 8,
+                  height: 8,
+                  background: on ? '#161a0b' : 'transparent',
+                }}
+              />
+            ))}
           </div>
           <div style={{ fontSize: 26, letterSpacing: -0.5 }}>{site.name}</div>
         </div>

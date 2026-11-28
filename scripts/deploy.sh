@@ -3,8 +3,8 @@
 #
 # Required env:
 #   DEPLOY_HOST   deploy@203.0.113.10
-#   DEPLOY_PATH   /srv/my-site
-#   SERVICE_NAME  my-site
+#   DEPLOY_PATH   /srv/qr-studio
+#   SERVICE_NAME  qr-studio
 #
 # Optional:
 #   HEALTH_URL    http://127.0.0.1:3000/   (checked on the server after restart)
@@ -22,8 +22,8 @@
 set -euo pipefail
 
 : "${DEPLOY_HOST:?set DEPLOY_HOST, e.g. deploy@203.0.113.10}"
-: "${DEPLOY_PATH:?set DEPLOY_PATH, e.g. /srv/my-site}"
-: "${SERVICE_NAME:?set SERVICE_NAME, e.g. my-site}"
+: "${DEPLOY_PATH:?set DEPLOY_PATH, e.g. /srv/qr-studio}"
+: "${SERVICE_NAME:?set SERVICE_NAME, e.g. qr-studio}"
 
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3000/}"
 KEEP_RELEASES="${KEEP_RELEASES:-10}"
