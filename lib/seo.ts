@@ -43,3 +43,31 @@ export function pageMetadata({ title, description, path, noindex, type = 'websit
     },
   };
 }
+
+/** Article structured data for a guide. One shape for every guide page. */
+export function guideJsonLd(input: {
+  title: string;
+  description: string;
+  path: string;
+  date: string;
+}): Record<string, unknown> {
+  const url = new URL(input.path, site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.title,
+    description: input.description,
+    datePublished: input.date,
+    dateModified: input.date,
+    inLanguage: site.locale,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: `${site.domain}/og?title=${encodeURIComponent(input.title)}`,
+    author: { '@type': 'Organization', name: site.author, url: site.domain },
+    publisher: {
+      '@type': 'Organization',
+      name: site.author,
+      url: site.domain,
+      logo: { '@type': 'ImageObject', url: `${site.domain}/icon.svg` },
+    },
+  };
+}

@@ -3,6 +3,9 @@ import type { MetadataRoute } from 'next';
 import { site } from '@/site.config';
 import { guides } from '@/lib/guides';
 
+// Static pages change with a release, not on every request.
+const SITE_UPDATED = new Date('2026-11-28T00:00:00Z');
+
 const staticRoutes: Array<{
   path: string;
   priority: number;
@@ -20,7 +23,7 @@ const staticRoutes: Array<{
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = staticRoutes.map((route) => ({
     url: new URL(route.path, site.domain).toString(),
-    lastModified: new Date(),
+    lastModified: SITE_UPDATED,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

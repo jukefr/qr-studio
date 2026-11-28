@@ -9,6 +9,30 @@ import { GuideList } from '@/components/guide-list';
 import { AdSlot } from '@/components/ad-slot';
 import { JsonLd } from '@/components/json-ld';
 
+
+const homeFaqs = [
+  {
+    q: 'Do the QR codes expire?',
+    a: 'No. The data is stored in the pattern itself. There is no redirect service and no account, so the code works as long as the page, number or network behind it exists.',
+  },
+  {
+    q: 'Is anything uploaded?',
+    a: 'No. JavaScript generates the SVG and PNG on your device. The page keeps only your colour and shape preferences in local storage. Form fields are not saved.',
+  },
+  {
+    q: 'Why does a code stop scanning?',
+    a: 'Usually contrast, size or the quiet zone. Use dark modules on a light background, leave four modules of space around the code, and print it large enough for the distance. The checks list warns before you download.',
+  },
+  {
+    q: 'What does error correction do?',
+    a: 'It stores extra data so a scanner can recover from damage, glare or a logo. L recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser.',
+  },
+  {
+    q: 'Can I use the codes commercially?',
+    a: 'Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The terms cover the short version.',
+  },
+];
+
 export const metadata = pageMetadata({
   title: `${site.name} · ${site.tagline}`,
   description: site.description,
@@ -21,11 +45,35 @@ export default function HomePage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: site.name,
-          url: site.domain,
-          description: site.description,
-          inLanguage: site.locale,
+          '@graph': [
+            {
+              '@type': 'WebSite',
+              name: site.name,
+              url: site.domain,
+              description: site.description,
+              inLanguage: site.locale,
+            },
+            {
+              '@type': 'WebApplication',
+              name: site.name,
+              url: site.domain,
+              description: site.description,
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: 'Any modern browser',
+              browserRequirements: 'Requires JavaScript',
+              isAccessibleForFree: true,
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              creator: { '@type': 'Organization', name: site.author, url: site.domain },
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: homeFaqs.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: { '@type': 'Answer', text: item.a },
+              })),
+            },
+          ],
         }}
       />
 
@@ -152,42 +200,12 @@ export default function HomePage() {
           />
 
           <div className="faq">
-            <details>
-              <summary>Do the QR codes expire?</summary>
-              <p>
-                No. The data is stored in the pattern itself. There is no redirect service and no
-                account, so the code works as long as the page, number or network behind it exists.
-              </p>
-            </details>
-            <details>
-              <summary>Is anything uploaded?</summary>
-              <p>
-                No. JavaScript generates the SVG and PNG on your device. The page keeps only your
-                colour and shape preferences in local storage. Form fields are not saved.
-              </p>
-            </details>
-            <details>
-              <summary>Why does a code stop scanning?</summary>
-              <p>
-                Usually contrast, size or the quiet zone. Use dark modules on a light background,
-                leave four modules of space around the code, and print it large enough for the
-                distance. The checks list warns before you download.
-              </p>
-            </details>
-            <details>
-              <summary>What does error correction do?</summary>
-              <p>
-                It stores extra data so a scanner can recover from damage, glare or a logo. L
-                recovers about 7% of the code, M 15%, Q 25% and H 30%. H makes the pattern denser.
-              </p>
-            </details>
-            <details>
-              <summary>Can I use the codes commercially?</summary>
-              <p>
-                Yes. Codes you make here are yours to print on menus, packaging, cards or signs. The{' '}
-                <Link href="/terms">terms</Link> cover the short version.
-              </p>
-            </details>
+            {homeFaqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

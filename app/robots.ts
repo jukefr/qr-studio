@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: new URL('/sitemap.xml', site.domain).toString(),
-    host: site.domain,
+    host: new URL(site.domain).host,
   };
 }

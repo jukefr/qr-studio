@@ -251,7 +251,7 @@ Deploy:
 export DEPLOY_HOST=deploy@203.0.113.10
 export DEPLOY_PATH=/srv/qr-studio
 export SERVICE_NAME=qr-studio
-export HEALTH_URL=http://127.0.0.1:3000/
+export HEALTH_URL=http://127.0.0.1:3100/
 
 ./scripts/deploy.sh          # or DRY_RUN=1 first
 ```

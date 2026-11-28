@@ -4,12 +4,12 @@
  */
 export const site = {
   name: 'QR Studio',
-  domain: 'https://qr-studio.example',
+  domain: 'https://qr.juke.fr',
   tagline: 'Free QR codes made in your browser.',
   description:
     'Make a QR code for a link, Wi-Fi, a contact card, email, SMS, a map or a calendar event. Style it, add a logo, download PNG or SVG. Nothing is uploaded.',
   author: 'GrindApp',
-  email: 'hello@example.com',
+  email: 'code@juke.fr',
   locale: 'en',
 
   /**
@@ -58,7 +58,7 @@ export const site = {
   },
 
   social: {
-    github: '',
+    github: 'https://github.com/jukefr/qr-studio',
   },
 };
 

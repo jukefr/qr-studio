@@ -37,6 +37,13 @@ export function SiteFooter() {
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
+              {site.social.github ? (
+                <li>
+                  <a href={site.social.github} rel="noreferrer">
+                    GitHub
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

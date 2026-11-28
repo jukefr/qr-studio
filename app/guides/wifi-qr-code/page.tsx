@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { pageMetadata } from '@/lib/seo';
+import { guideJsonLd, pageMetadata } from '@/lib/seo';
 import { site } from '@/site.config';
 import { guideBySlug, formatDate } from '@/lib/guides';
 import { Article } from '@/components/article';
@@ -19,15 +19,12 @@ export default function WifiGuide() {
   return (
     <>
       <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: guide.title,
+        data={guideJsonLd({
+          title: guide.title,
           description: guide.description,
-          datePublished: guide.date,
-          dateModified: guide.date,
-          author: { '@type': 'Organization', name: site.author },
-        }}
+          path: `/guides/${guide.slug}`,
+          date: guide.date,
+        })}
       />
 
       <Article
