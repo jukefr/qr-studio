@@ -124,5 +124,5 @@ MIT for the site code. Bundled QR code:
 - Matrix and render adaptations from kateqr, Copyright (c) 2026 juke, MIT. See
   `lib/qr/kateqr.LICENSE`.
 
-Fonts are Instrument Serif, IBM Plex Sans and JetBrains Mono, served from this domain through the
-framework's font pipeline.
+Fonts are IBM Plex Sans and JetBrains Mono, served from this domain through the framework's font
+pipeline.

@@ -139,6 +139,42 @@ test.describe('site shell', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  test('QR Studio typography is IBM Plex Sans and JetBrains Mono', async ({ page }) => {
+    const normalize = (value: string) =>
+      value.replace(/["'\\]/g, '').replace(/[\s_-]+/g, '').toLowerCase();
+
+    const familyOf = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => getComputedStyle(element).fontFamily);
+
+    await page.goto('/');
+    await expect(page.getByTestId('qr-studio')).toHaveAttribute('data-hydrated', 'true');
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+
+    const loadedFamilies = await page.evaluate(() =>
+      Array.from(document.fonts, (face) => face.family),
+    );
+    const fontSet = normalize(loadedFamilies.join(' '));
+
+    expect(fontSet).toContain('ibmplexsans');
+    expect(fontSet).toContain('jetbrainsmono');
+    expect(fontSet).not.toContain('instrumentserif');
+
+    for (const route of ['/', '/guides/wifi-qr-code', '/privacy']) {
+      await page.goto(route);
+      expect(normalize(await familyOf('h1')), `${route} h1`).toContain('ibmplexsans');
+      expect(normalize(await familyOf('body')), `${route} body`).toContain('ibmplexsans');
+    }
+
+    await page.goto('/');
+    expect(normalize(await familyOf('.qr-panel .label'))).toContain('jetbrainsmono');
+
+    await page.goto('/guides/qr-code-for-a-link');
+    expect(normalize(await familyOf('.prose code'))).toContain('jetbrainsmono');
+  });
+
   test('the page logs no errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
