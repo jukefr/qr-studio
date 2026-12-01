@@ -19,6 +19,7 @@ test.describe('site shell', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('QR codes');
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Download PNG' })).toBeVisible();
+    await expect(page.locator(`footer a[href="${site.social.kofi}"]`)).toBeVisible();
   });
 
   test('navigation goes from the tool to a QR guide and back', async ({ page }) => {

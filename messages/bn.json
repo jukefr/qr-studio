@@ -16,6 +16,7 @@
       "site": "সাইট",
       "tagline": "বিনামূল্যে কিউআর কোড, আপনার ব্রাউজারেই তৈরি।",
       "github": "GitHub",
+      "kofi": "Ko-fi-এ সমর্থন করুন",
       "builtWith": "Bun, Next.js আর Bulma দিয়ে তৈরি"
     },
     "languageLabel": "ভাষা",

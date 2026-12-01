@@ -69,8 +69,15 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages['common'
               ))}
               {site.social.github ? (
                 <li>
-                  <a href={site.social.github} rel="noreferrer">
+                  <a href={site.social.github} rel="noopener noreferrer">
                     {t.footer.github}
+                  </a>
+                </li>
+              ) : null}
+              {site.social.kofi ? (
+                <li>
+                  <a href={site.social.kofi} rel="noopener noreferrer">
+                    {t.footer.kofi}
                   </a>
                 </li>
               ) : null}

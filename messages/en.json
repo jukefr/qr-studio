@@ -16,6 +16,7 @@
       "site": "Site",
       "tagline": "Free QR codes made in your browser.",
       "github": "GitHub",
+      "kofi": "Support on Ko-fi",
       "builtWith": "Built with Bun, Next.js and Bulma"
     },
     "languageLabel": "Language",

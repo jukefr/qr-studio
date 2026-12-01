@@ -58,6 +58,7 @@ export const site = {
 
   social: {
     github: 'https://github.com/jukefr/qr-studio',
+    kofi: 'https://ko-fi.com/cmoswipe',
   },
 };
 

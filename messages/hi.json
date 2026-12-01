@@ -16,6 +16,7 @@
       "site": "साइट",
       "tagline": "मुफ़्त क्यूआर कोड, आपके ब्राउज़र में बने।",
       "github": "GitHub",
+      "kofi": "Ko-fi पर समर्थन करें",
       "builtWith": "Bun, Next.js और Bulma से बना"
     },
     "languageLabel": "भाषा",

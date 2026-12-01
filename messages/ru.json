@@ -16,6 +16,7 @@
       "site": "Сайт",
       "tagline": "Бесплатные QR-коды прямо в браузере.",
       "github": "GitHub",
+      "kofi": "Поддержать на Ko-fi",
       "builtWith": "Сделано на Bun, Next.js и Bulma"
     },
     "languageLabel": "Язык",

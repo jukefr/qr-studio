@@ -16,6 +16,7 @@
       "site": "الموقع",
       "tagline": "رموز QR مجانية تُنشأ في متصفحك.",
       "github": "GitHub",
+      "kofi": "ادعمنا على Ko-fi",
       "builtWith": "بُني باستخدام Bun وNext.js وBulma"
     },
     "languageLabel": "اللغة",

@@ -16,6 +16,7 @@
       "site": "Sitio",
       "tagline": "Códigos QR gratis, creados en tu navegador.",
       "github": "GitHub",
+      "kofi": "Apoyar en Ko-fi",
       "builtWith": "Hecho con Bun, Next.js y Bulma"
     },
     "languageLabel": "Idioma",

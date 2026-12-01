@@ -16,6 +16,7 @@
       "site": "سائٹ",
       "tagline": "آپ کے براؤزر میں بنائے گئے مفت QR کوڈز۔",
       "github": "GitHub",
+      "kofi": "Ko-fi پر سپورٹ کریں",
       "builtWith": "Bun، Next.js اور Bulma سے بنایا گیا"
     },
     "languageLabel": "زبان",

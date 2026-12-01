@@ -16,6 +16,7 @@
       "site": "Website",
       "tagline": "Kostenlose QR-Codes, direkt im Browser erzeugt.",
       "github": "GitHub",
+      "kofi": "Auf Ko-fi unterstützen",
       "builtWith": "Gebaut mit Bun, Next.js und Bulma"
     },
     "languageLabel": "Sprache",

@@ -16,6 +16,7 @@
       "site": "站点",
       "tagline": "在浏览器里生成的免费二维码。",
       "github": "GitHub",
+      "kofi": "在 Ko-fi 支持",
       "builtWith": "使用 Bun、Next.js 和 Bulma 构建"
     },
     "languageLabel": "语言",

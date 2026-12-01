@@ -7,7 +7,8 @@ check that it will scan, then download PNG or SVG.
 Built with **Bun + Next.js + Bulma + TypeScript**. No accounts, no uploads, no redirect
 service.
 
-Live at <https://qr.juke.fr>. Source at <https://github.com/jukefr/qr-studio>.
+Live at <https://qr.juke.fr>. Source at <https://github.com/jukefr/qr-studio>. Support on
+[Ko-fi](https://ko-fi.com/cmoswipe).
 
 ## What it does
 

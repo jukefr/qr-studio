@@ -16,6 +16,7 @@
       "site": "Situs",
       "tagline": "Kode QR gratis, dibuat di peramban Anda.",
       "github": "GitHub",
+      "kofi": "Dukung di Ko-fi",
       "builtWith": "Dibuat dengan Bun, Next.js, dan Bulma"
     },
     "languageLabel": "Bahasa",
