@@ -18,16 +18,14 @@ export function Article({
   children: React.ReactNode;
 }) {
   return (
-    <div className="wrap--prose" style={{ paddingBlock: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
-      <Link href={localePath(locale, '/guides')} className="mono muted">
-        ← {backLabel}
+    <article className="wrap--prose article-page">
+      <Link href={localePath(locale, '/guides')} className="article-back">
+        {backLabel}
       </Link>
-      <h1 style={{ marginTop: '0.75rem' }}>{title}</h1>
+      <h1>{title}</h1>
       <p className="lede">{description}</p>
-      <p className="mono muted" style={{ fontSize: 'var(--text-xs)', marginBottom: '2rem' }}>
-        {meta}
-      </p>
+      <p className="article-meta">{meta}</p>
       <div className="prose">{children}</div>
-    </div>
+    </article>
   );
 }

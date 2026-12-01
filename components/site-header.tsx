@@ -27,14 +27,24 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages['common'
     <header className="site-head">
       <div className="wrap site-head__inner">
         <Link href={localePath(locale, '/')} className="brand">
-          <span className="brand__mark" aria-hidden="true">
-            QR
-          </span>
-          {site.name}
+          <svg
+            className="brand__mark"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            aria-hidden="true"
+          >
+            <rect width="24" height="24" rx="4" fill="currentColor" />
+            <path
+              d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h2.5v2.5H14zM16.5 16.5H19V19h-2.5z"
+              fill="var(--color-accent-ink)"
+            />
+          </svg>
+          <span>{site.name}</span>
         </Link>
 
         <nav className="site-nav" aria-label={t.mainNavLabel}>
-          {site.nav.map((item, index) => {
+          {site.nav.map((item) => {
             const href = localePath(locale, item.href);
             const key = LABELS[item.href];
             return (
@@ -43,7 +53,6 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages['common'
                 href={href}
                 className="site-nav__link"
                 aria-current={isActive(pathname, href) ? 'page' : undefined}
-                data-optional={index > 2 ? '' : undefined}
               >
                 {key ? t.nav[key] : item.label}
               </Link>

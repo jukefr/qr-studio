@@ -6,10 +6,11 @@ import Link from 'next/link';
 // two root layouts.
 import 'bulma/css/versions/bulma-no-helpers.min.css';
 import '@/styles/tokens.css';
+import '@/styles/base.css';
 import '@/styles/bulma-theme.css';
 import '@/styles/app.css';
 
-import { sans, mono } from '@/lib/fonts';
+import { fontVariables } from '@/lib/fonts';
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales';
 import { getMessages } from '@/lib/i18n/messages';
 import { site } from '@/site.config';
@@ -28,20 +29,10 @@ export default async function GlobalNotFound() {
   const t = await getMessages(DEFAULT_LOCALE);
 
   return (
-    <html
-      lang={DEFAULT_LOCALE}
-      dir="ltr"
-      data-theme={site.theme}
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang={DEFAULT_LOCALE} dir="ltr" data-theme={site.theme} className={fontVariables}>
       <body>
-        <main
-          id="main"
-          className="wrap--prose"
-          style={{ paddingBlock: 'clamp(4rem, 10vw, 8rem)' }}
-        >
-          <p className="eyebrow">{t.notFound.eyebrow}</p>
-          <h1 style={{ marginBottom: '0.5rem' }}>{t.notFound.title}</h1>
+        <main id="main" className="wrap--prose not-found-page">
+          <h1>{t.notFound.title}</h1>
           <p className="lede">{t.notFound.lede}</p>
 
           <div className="actions">

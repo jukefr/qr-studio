@@ -9,7 +9,6 @@ export function AboutPage({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <>
       <Hero
-        eyebrow={t.about.hero.eyebrow}
         title={<Emphasis text={t.about.hero.title} emphasis={t.about.hero.emphasis} />}
         lede={t.about.hero.lede}
       />

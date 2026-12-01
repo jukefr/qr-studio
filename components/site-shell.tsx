@@ -4,11 +4,12 @@ import type { ReactNode } from 'react';
 // its helper classes, and the full build ships 200KB of them.
 import 'bulma/css/versions/bulma-no-helpers.min.css';
 import '@/styles/tokens.css';
+import '@/styles/base.css';
 import '@/styles/bulma-theme.css';
 import '@/styles/app.css';
 
 import { site } from '@/site.config';
-import { mono, sans } from '@/lib/fonts';
+import { fontVariables } from '@/lib/fonts';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { Ads } from '@/components/ads';
@@ -33,12 +34,7 @@ export function SiteShell({
   children: ReactNode;
 }) {
   return (
-    <html
-      lang={locale}
-      dir={dir}
-      data-theme={site.theme}
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang={locale} dir={dir} data-theme={site.theme} className={fontVariables}>
       <body>
         <a className="skip-link" href="#main">
           {t.common.skipToContent}
@@ -48,6 +44,7 @@ export function SiteShell({
         <SiteFooter locale={locale} t={t.common} />
         <Ads locale={locale} t={t.common} />
         <Analytics />
+        <script src="/js/furrow-surface.js" defer />
       </body>
     </html>
   );

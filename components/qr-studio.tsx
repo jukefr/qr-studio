@@ -157,7 +157,7 @@ function TextAreaField({
   );
 }
 
-export function QrStudio({ t }: { t: Messages['tool'] }) {
+export function QrStudio({ t, header }: { t: Messages['tool']; header?: ReactNode }) {
   const [type, setType] = useState<QrType>('url');
   const [values, setValues] = useState<Record<string, string | boolean>>({ url: SAMPLE });
   const [style, setStyle] = useState<StudioStyle>(DEFAULT_STYLE);
@@ -237,14 +237,14 @@ export function QrStudio({ t }: { t: Messages['tool'] }) {
     }
   }, [payloadText, preferredEcl, style, description, t.errorTooMuch]);
 
-  const meta = rendered.matrix
+  const metaParts = rendered.matrix
     ? [
         fill(t.meta.version, { version: rendered.matrix.version }),
         fill(t.meta.modules, { count: rendered.matrix.count }),
-        fill(t.meta.ecl, { ecl: rendered.matrix.ecl }),
-      ].join(t.meta.join) +
-      (rendered.matrix.ecl !== rendered.matrix.requested ? ` ${t.meta.autoLowered}` : '')
-    : '';
+        fill(t.meta.ecl, { ecl: rendered.matrix.ecl }) +
+          (rendered.matrix.ecl !== rendered.matrix.requested ? ` ${t.meta.autoLowered}` : ''),
+      ]
+    : [];
 
   const checks = useMemo<Check[]>(() => {
     if (!rendered.scene || !rendered.matrix) return [];
@@ -441,7 +441,9 @@ export function QrStudio({ t }: { t: Messages['tool'] }) {
 
   return (
     <div className="qr-studio" data-testid="qr-studio" data-hydrated={hydrated ? 'true' : 'false'}>
-      <div className="qr-panel">
+      <div className="qr-bench-main">
+        {header ? <div className="qr-bench-head">{header}</div> : null}
+        <div className="qr-panel">
         <div className="qr-tabs" role="tablist" aria-label={t.tablistLabel}>
           {TABS.map((tab, index) => (
             <button
@@ -1011,66 +1013,81 @@ export function QrStudio({ t }: { t: Messages['tool'] }) {
           </details>
         </form>
       </div>
+      </div>
 
       <aside className="qr-preview-col" aria-label={t.preview.label}>
-        {rendered.svg ? (
-          <div
-            className="qr-canvas"
-            data-testid="qr-preview"
-            dangerouslySetInnerHTML={{ __html: rendered.svg }}
-          />
-        ) : (
-          <div className="qr-canvas" data-testid="qr-preview">
-            <p className="qr-placeholder">{rendered.error}</p>
-          </div>
-        )}
-
-        <p className="qr-meta" data-testid="qr-meta">
-          {meta}
-        </p>
-
-        <div className="qr-export">
-          <label className="label" htmlFor="png-size">
-            {t.preview.pngSize}
-          </label>
-          <div className="select">
-            <select
-              id="png-size"
-              value={style.pngSize}
-              onChange={(event) => updateStyle({ pngSize: Number(event.target.value) })}
-            >
-              <option value={512}>512 px</option>
-              <option value={1024}>1024 px</option>
-              <option value={2048}>2048 px</option>
-              <option value={4096}>4096 px</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="qr-actions">
-          <button className="button is-primary" type="button" onClick={downloadPng}>
-            {t.preview.downloadPng}
-          </button>
-          <button className="button" type="button" onClick={downloadSvg}>
-            {t.preview.downloadSvg}
-          </button>
-          <button className="button qr-action-wide" type="button" onClick={copyPng}>
-            {t.preview.copyImage}
-          </button>
-        </div>
-
-        <ul className="qr-checks" data-testid="qr-checks" aria-live="polite">
-          {checks.map((check, index) => (
-            <li key={index} className={`qr-check qr-check--${check.level}`} data-level={check.level}>
-              <span aria-hidden="true">{checkMark(check.level)}</span>
-              <span>{check.message}</span>
-            </li>
+        <div className="qr-proof-head" data-testid="qr-meta">
+          {metaParts.map((part, index) => (
+            <span key={index} className="qr-proof-head__item">
+              {part}
+            </span>
           ))}
-        </ul>
+        </div>
 
-        <p className="qr-status" data-testid="qr-status" role="status">
-          {status}
-        </p>
+        <div className="qr-proof-bed">
+          {rendered.svg ? (
+            <div
+              className="qr-canvas"
+              data-testid="qr-preview"
+              dangerouslySetInnerHTML={{ __html: rendered.svg }}
+            />
+          ) : (
+            <div className="qr-canvas" data-testid="qr-preview">
+              <p className="qr-placeholder">{rendered.error}</p>
+            </div>
+          )}
+        </div>
+
+        <div className="qr-proof-foot">
+          <div className="qr-export">
+            <label className="label" htmlFor="png-size">
+              {t.preview.pngSize}
+            </label>
+            <div className="select">
+              <select
+                id="png-size"
+                value={style.pngSize}
+                onChange={(event) => updateStyle({ pngSize: Number(event.target.value) })}
+              >
+                <option value={512}>512 px</option>
+                <option value={1024}>1024 px</option>
+                <option value={2048}>2048 px</option>
+                <option value={4096}>4096 px</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="qr-actions">
+            <button className="button is-primary" type="button" onClick={downloadPng}>
+              {t.preview.downloadPng}
+            </button>
+            <button className="button" type="button" onClick={downloadSvg}>
+              {t.preview.downloadSvg}
+            </button>
+            <button className="button qr-action-wide" type="button" onClick={copyPng}>
+              {t.preview.copyImage}
+            </button>
+          </div>
+
+          <ul className="qr-checks" data-testid="qr-checks" aria-live="polite">
+            {checks.map((check, index) => (
+              <li
+                key={index}
+                className={`qr-check qr-check--${check.level}`}
+                data-level={check.level}
+              >
+                <span className="qr-check__mark" aria-hidden="true">
+                  {checkMark(check.level)}
+                </span>
+                <span>{check.message}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="qr-status" data-testid="qr-status" role="status">
+            {status}
+          </p>
+        </div>
       </aside>
     </div>
   );

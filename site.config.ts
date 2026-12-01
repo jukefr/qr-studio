@@ -13,10 +13,9 @@ export const site = {
   locale: 'en',
 
   /**
-   * "dark" or "light". Every component reads the tokens in styles/tokens.css,
-   * so both themes stay coherent. Pick one per site and keep it.
+   * "light" or "dark". Furrow defaults to warm archival manila paper ("light").
    */
-  theme: 'dark' as 'dark' | 'light',
+  theme: 'light' as 'dark' | 'light',
 
   nav: [
     { href: '/', label: 'Home' },

@@ -11,7 +11,6 @@ export function GuidesPage({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     <>
       <Hero
-        eyebrow={t.guides.hero.eyebrow}
         title={<Emphasis text={t.guides.hero.title} emphasis={t.guides.hero.emphasis} />}
         lede={t.guides.hero.lede}
         actions={
@@ -21,7 +20,7 @@ export function GuidesPage({ locale, t }: { locale: Locale; t: Messages }) {
         }
       />
 
-      <section className="section">
+      <section className="section section--paper-2">
         <div className="wrap">
           <GuideList locale={locale} t={t} />
         </div>

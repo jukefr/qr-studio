@@ -19,7 +19,6 @@ export function PolicyPage({
   return (
     <>
       <Hero
-        eyebrow={copy.hero.eyebrow}
         title={<Emphasis text={copy.hero.title} emphasis={copy.hero.emphasis} />}
         lede={copy.hero.lede}
       />

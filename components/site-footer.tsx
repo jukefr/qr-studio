@@ -22,21 +22,28 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages['common'
   return (
     <footer className="site-foot">
       <div className="wrap">
-        <div className="site-foot__grid">
-          <div>
-            <Link
-              href={localePath(locale, '/')}
-              className="brand"
-              style={{ marginBottom: '0.5rem' }}
-            >
-              <span className="brand__mark" aria-hidden="true">
-                QR
-              </span>
-              {site.name}
-            </Link>
-            <p className="footer-note">{t.footer.tagline}</p>
-          </div>
+        <div className="site-foot__statement">
+          <p className="site-foot__headline">{t.footer.tagline}</p>
 
+          <Link href={localePath(locale, '/')} className="brand site-foot__brand">
+            <svg
+              className="brand__mark"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              aria-hidden="true"
+            >
+              <rect width="24" height="24" rx="4" fill="currentColor" />
+              <path
+                d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h2.5v2.5H14zM16.5 16.5H19V19h-2.5z"
+                fill="var(--color-accent-ink)"
+              />
+            </svg>
+            <span>{site.name}</span>
+          </Link>
+        </div>
+
+        <div className="site-foot__links">
           <div>
             <h2>{t.footer.product}</h2>
             <ul>
@@ -69,13 +76,13 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages['common'
               ) : null}
             </ul>
           </div>
-        </div>
 
-        <LanguageSwitcher
-          locale={locale}
-          locales={availableLocales()}
-          label={t.languageLabel}
-        />
+          <LanguageSwitcher
+            locale={locale}
+            locales={availableLocales()}
+            label={t.languageLabel}
+          />
+        </div>
 
         <div className="site-foot__bottom">
           <span>
@@ -83,6 +90,14 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages['common'
           </span>
           <span>{t.footer.builtWith}</span>
         </div>
+
+        <p className="site-foot__credits" data-credits="">
+          Photographs:{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Wood_Type_close-up.jpg" rel="noreferrer">
+            Adam Lusch
+          </a>{' '}
+          (CC BY-SA 2.0, Wikimedia Commons).
+        </p>
       </div>
     </footer>
   );

@@ -13,9 +13,8 @@ export function fill(template: string, values: Record<string, string | number>):
 }
 
 /**
- * A hero title with one emphasised phrase. The message is written as
- * "QR codes that {emphasis}." so a translation can move the emphasis instead of
- * being locked to English word order.
+ * Renders a translated hero title with `{emphasis}` interpolated cleanly in the
+ * heading's roman display voice (no italic or colour split inside a heading).
  */
 export function Emphasis({ text, emphasis }: { text: string; emphasis: string }): ReactNode {
   const parts = text.split('{emphasis}');
@@ -23,7 +22,7 @@ export function Emphasis({ text, emphasis }: { text: string; emphasis: string })
   return (
     <>
       {parts[0]}
-      <em>{emphasis}</em>
+      {emphasis}
       {parts.slice(1).join('')}
     </>
   );

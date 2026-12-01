@@ -1,128 +1,179 @@
 /* ==========================================================================
-   Design tokens
-   The only place raw colour, type and spacing values live. Components read
-   these variables, so changing a token changes every site built from here.
+   Design tokens — Furrow (warm archival manila paper, near-black ink, tangerine signal)
+   Every colour, font, spacing, radius, shadow and motion value lives here.
    ========================================================================== */
 
 :root {
-  /* Type families come from next/font (app/layout.tsx). */
-  --font-display: var(--font-sans);
-  /* IBM Plex Sans covers Latin. The named faces after it are the real system
-     fonts for Arabic, Devanagari, Bengali and the Chinese scripts, so a
-     translated page renders without downloading another webfont. */
-  --font-sans: var(--font-plex-sans), system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC',
-    'PingFang SC', 'Microsoft YaHei', 'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Bengali',
-    'Noto Sans Arabic', 'Geeza Pro', sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+
+  /* Type families: Red Hat Display 600 + Red Hat Text 400/500, with IBM Plex Sans
+     retained in the fallback stack and JetBrains Mono for matrix readouts and code. */
+  --font-display: var(--font-red-hat-display), var(--font-plex-sans), ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Geeza Pro',
+    sans-serif;
+  --font-body: var(--font-red-hat-text), var(--font-plex-sans), ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Geeza Pro',
+    sans-serif;
+  --font-outlier: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Field labels render in Red Hat Text for Latin while keeping JetBrains Mono in the stack */
+  --font-field-label: var(--font-body), var(--font-outlier);
+
+  /* Compatibility aliases */
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
 
   /* Type scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.85rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
   --text-base: 1rem;
-  --text-md: 1.125rem;
-  --text-lg: 1.375rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.25rem;
-  --text-3xl: clamp(2.6rem, 5vw, 4rem);
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.15rem, 3.4vw + 0.5rem, 3.25rem);
+  --text-display: clamp(2.5rem, 4.4vw + 0.75rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.35rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.5625rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.3125rem);
+  --tracking-display: -0.035em;
+  --display-weight: 600;
   --leading-tight: 1.04;
-  --leading-normal: 1.6;
+  --leading-normal: 1.55;
 
-  /* Spacing */
-  --sp-1: 0.25rem;
-  --sp-2: 0.5rem;
-  --sp-3: 0.75rem;
-  --sp-4: 1rem;
-  --sp-5: 1.5rem;
-  --sp-6: 2rem;
-  --sp-7: 3rem;
-  --sp-8: 4rem;
-  --sp-9: 6rem;
+  /* Spacing scale (4px base) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
 
-  /* Shape */
-  --radius-sm: 3px;
-  --radius: 6px;
-  --radius-lg: 10px;
-  --border: 1px solid var(--c-line);
-  --border-strong: 1px solid var(--c-line-strong);
+  /* Legacy spacing aliases */
+  --sp-1: var(--space-2xs);
+  --sp-2: var(--space-xs);
+  --sp-3: var(--space-sm);
+  --sp-4: var(--space-md);
+  --sp-5: var(--space-lg);
+  --sp-6: var(--space-xl);
+  --sp-7: var(--space-2xl);
+  --sp-8: var(--space-3xl);
+  --sp-9: var(--space-4xl);
 
   /* Layout */
-  --page: 1120px;
-  --page-narrow: 760px;
-  --prose: 66ch;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --page: 1440px;
+  --page-narrow: 780px;
+  --prose: 65ch;
+  --nav-height: 68px;
+
+  /* Radii & rules */
+  --radius-card: 10px;
+  --radius-entry: 14px;
+  --radius-pill: 6px;
+  --radius-input: 6px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --rule-hair: 1px;
+
+  /* Z-index ladder */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
 
   /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
-  --fast: 120ms;
-  --medium: 220ms;
-}
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease: var(--ease-out);
+  --fast: var(--dur-micro);
+  --medium: var(--dur-short);
 
-/* --------------------------------------------------------------------------
-   Dark theme (default)
-   -------------------------------------------------------------------------- */
+  /* Furrow light paper palette (OKLCH) */
+  --color-paper: oklch(96% 0.011 85);
+  --color-paper-2: oklch(99.2% 0.006 85);
+  --color-paper-3: oklch(92% 0.016 85);
+  --color-sheet: oklch(99% 0.005 85);
+  --color-ink: oklch(18% 0.006 60);
+  --color-ink-2: oklch(28% 0.008 60);
+  --color-muted: oklch(44% 0.012 60);
+  --color-rule: oklch(84% 0.014 82);
+  --color-rule-soft: oklch(89% 0.012 84);
+  --color-field-edge: oklch(52% 0.014 70);
 
-[data-theme='dark'] {
-  --c-bg: #17181c;
-  --c-bg-deep: #121317;
-  --c-surface: #1d1f25;
-  --c-surface-alt: #24262e;
-  --c-line: #33363f;
-  --c-line-soft: #282b33;
-  --c-line-strong: #454a56;
+  /* Signal & status tokens */
+  --color-accent: oklch(70% 0.19 40);
+  --color-accent-ink: oklch(18% 0.006 60);
+  --color-accent-soft: oklch(91% 0.05 50);
+  --color-accent-edge: oklch(56% 0.17 38);
+  --color-focus: oklch(54% 0.19 38);
 
-  --c-text: #e9e8e1;
-  --c-text-strong: #fbfaf4;
-  --c-muted: #9a9cab;
-  --c-faint: #868a9c;
+  --color-green: oklch(44% 0.11 150);
+  --color-green-soft: oklch(92% 0.04 150);
+  --color-success: var(--color-green);
+  --color-warn: oklch(46% 0.13 72);
+  --color-warn-soft: oklch(93% 0.05 84);
+  --color-error: oklch(48% 0.19 27);
+  --color-error-soft: oklch(94% 0.03 26);
 
-  --c-accent: #b98cf5;
-  --c-accent-ink: #16121f;
-  --c-accent-soft: rgba(185, 140, 245, 0.14);
-  --c-accent-line: rgba(185, 140, 245, 0.42);
+  /* Drafting / map & notebook grid tokens */
+  --color-contour: oklch(62% 0.07 58);
+  --color-water: oklch(60% 0.05 232);
+  --color-hedge: oklch(50% 0.1 150);
+  --color-grid: oklch(90% 0.014 85);
+  --color-grid-strong: oklch(84% 0.018 85);
 
-  --c-pink: #f0a3c8;
-  --c-warn: #f2c14e;
-  --c-danger: #ef7a6f;
-  --c-ok: #7ee0a8;
+  /* Shadows */
+  --shadow-card: 0 1px 2px oklch(18% 0.006 60 / 0.08),
+    0 14px 28px -16px oklch(18% 0.006 60 / 0.24);
+  --shadow-lift: 0 1px 1px oklch(18% 0.006 60 / 0.1),
+    0 2px 4px -1px oklch(18% 0.006 60 / 0.1),
+    0 24px 44px -20px oklch(18% 0.006 60 / 0.36);
+  --shadow-key: inset 0 1px 0 var(--color-sheet), 0 1px 1px var(--color-rule);
+  --shadow-key-accent: inset 0 1px 0 color-mix(in oklab, var(--color-sheet) 34%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --selection: color-mix(in oklab, var(--color-accent) 26%, transparent);
 
-  --shadow-pop: 0 24px 48px -28px rgba(0, 0, 0, 0.75);
-  --selection: rgba(185, 140, 245, 0.3);
-  --grid-line: rgba(255, 255, 255, 0.045);
-
-  color-scheme: dark;
-}
-
-/* --------------------------------------------------------------------------
-   Light theme: warm paper, same accent family, darker accent for contrast
-   -------------------------------------------------------------------------- */
-
-[data-theme='light'] {
-  --c-bg: #f6f2e9;
-  --c-bg-deep: #efeade;
-  --c-surface: #fffdf8;
-  --c-surface-alt: #f1ece1;
-  --c-line: #dcd5c5;
-  --c-line-soft: #e8e2d5;
-  --c-line-strong: #bdb5a3;
-
-  --c-text: #1c1b17;
-  --c-text-strong: #0f0f0c;
-  --c-muted: #5f5d55;
-  --c-faint: #6a675f;
-
-  --c-accent: #6d28d9;
-  --c-accent-ink: #fbf5ff;
-  --c-accent-soft: rgba(109, 40, 217, 0.1);
-  --c-accent-line: rgba(109, 40, 217, 0.34);
-
-  --c-pink: #a83270;
-  --c-warn: #8a5a00;
-  --c-danger: #a32a20;
-  --c-ok: #1f6b3d;
-
-  --shadow-pop: 0 24px 48px -30px rgba(40, 34, 20, 0.35);
-  --selection: rgba(109, 40, 217, 0.18);
-  --grid-line: rgba(30, 26, 18, 0.05);
-
-  color-scheme: light;
+  /* Legacy compatibility aliases */
+  --c-bg: var(--color-paper);
+  --c-bg-deep: var(--color-paper-3);
+  --c-surface: var(--color-paper-2);
+  --c-surface-alt: var(--color-paper-3);
+  --c-line: var(--color-rule);
+  --c-line-soft: var(--color-rule-soft);
+  --c-line-strong: var(--color-field-edge);
+  --c-text: var(--color-ink-2);
+  --c-text-strong: var(--color-ink);
+  --c-muted: var(--color-muted);
+  --c-faint: var(--color-muted);
+  --c-accent: var(--color-accent);
+  --c-accent-ink: var(--color-accent-ink);
+  --c-accent-soft: var(--color-accent-soft);
+  --c-accent-line: var(--color-accent-edge);
+  --c-warn: var(--color-warn);
+  --c-danger: var(--color-error);
+  --c-ok: var(--color-green);
+  --border: var(--rule-hair) solid var(--color-rule);
+  --border-strong: var(--rule-hair) solid var(--color-field-edge);
+  --shadow-pop: var(--shadow-lift);
 }

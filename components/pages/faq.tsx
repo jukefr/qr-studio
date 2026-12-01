@@ -24,7 +24,6 @@ export function FaqPage({ locale, t }: { locale: Locale; t: Messages }) {
       />
 
       <Hero
-        eyebrow={t.faq.hero.eyebrow}
         title={<Emphasis text={t.faq.hero.title} emphasis={t.faq.hero.emphasis} />}
         lede={t.faq.hero.lede}
       />
@@ -40,7 +39,7 @@ export function FaqPage({ locale, t }: { locale: Locale; t: Messages }) {
             ))}
           </div>
 
-          <div className="prose" style={{ marginTop: '2rem' }}>
+          <div className="prose faq-prose-tail">
             <Markdown text={t.faq.footer} locale={locale} />
           </div>
         </div>

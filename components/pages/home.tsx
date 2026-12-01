@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 import { AdSlot } from '@/components/ad-slot';
 import { GuideList } from '@/components/guide-list';
-import { Hero } from '@/components/hero';
 import { JsonLd } from '@/components/json-ld';
+import { QrSpecimens } from '@/components/qr-specimens';
 import { QrStudio } from '@/components/qr-studio';
 import { SectionHead } from '@/components/section-head';
 import { Emphasis } from '@/components/pages/text';
@@ -51,90 +51,137 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
         }}
       />
 
-      <div className="qr-home-hero">
-        <Hero
-          eyebrow={t.home.hero.eyebrow}
-          title={
-            <Emphasis text={t.home.hero.title} emphasis={t.home.hero.emphasis} />
-          }
-          lede={t.home.hero.lede}
-        />
-      </div>
-
-      <section className="qr-tool-section" aria-label={t.home.toolSectionLabel}>
-        <div className="wrap">
-          <QrStudio t={t.tool} />
+      <section className="hero hero--bench" aria-label={t.home.toolSectionLabel}>
+        <canvas className="hero__canvas" aria-hidden="true" />
+        <div className="wrap hero__frame">
+          <QrStudio
+            t={t.tool}
+            header={
+              <>
+                <h1>
+                  <Emphasis text={t.home.hero.title} emphasis={t.home.hero.emphasis} />
+                </h1>
+                <p className="lede">{t.home.hero.lede}</p>
+              </>
+            }
+          />
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--paper-3">
         <div className="wrap">
           <SectionHead title={t.home.device.title} description={t.home.device.description} />
 
-          <div className="grid grid--3">
+          <QrSpecimens t={t.tool} />
+
+          <ol className="ruled-list">
             {t.home.device.cells.map((cell) => (
-              <div className="cell" key={cell.label}>
-                <span className="cell__label">{cell.label}</span>
+              <li className="ruled-list__item" key={cell.label}>
                 <h3>{cell.title}</h3>
                 <p>{cell.body}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--wide-gap">
         <div className="wrap">
           <SectionHead title={t.home.checks.title} description={t.home.checks.description} />
 
-          <div className="grid grid--2">
-            {t.home.checks.cells.map((cell) => (
-              <div className="cell" key={cell.label}>
-                <span className="cell__label">{cell.label}</span>
-                <h3>{cell.title}</h3>
-                <p>{cell.body}</p>
+          <div className="checks-bento">
+            <figure
+              className="checks-capture"
+              data-slot="checks-capture"
+              data-kind="product"
+              data-alt="Live QR Studio proof card warning about low contrast and a one-module quiet zone"
+            >
+              <img
+                src="/images/qr-style-checks.png"
+                width={960}
+                height={1306}
+                alt="QR Studio proof card displaying live low-contrast and quiet-zone scannability warnings beneath a rounded-module QR code"
+              />
+            </figure>
+
+            <div className="inspection-sheet">
+              <div className="inspection-sheet__list">
+                {t.home.checks.cells.map((cell) => (
+                  <article className="inspection-sheet__row" key={cell.label}>
+                    <div className="inspection-sheet__term">
+                      <h3 className="inspection-sheet__title">{cell.title}</h3>
+                      <span className="inspection-sheet__tag">{cell.label}</span>
+                    </div>
+                    <p className="inspection-sheet__desc">{cell.body}</p>
+                  </article>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       <AdSlot slot="inline" label={t.common.advertisement} />
 
-      <section className="section">
-        <div className="wrap">
-          <SectionHead
-            title={t.home.guides.title}
-            description={t.home.guides.description}
-            action={
-              <Link href={localePath(locale, '/guides')} className="text-link">
-                {t.common.allGuides}
-              </Link>
-            }
-          />
-          <GuideList limit={4} locale={locale} t={t} />
-        </div>
-      </section>
+      <section className="section section--paper-3">
+        <div className="wrap guides-layout">
+          <div className="guides-layout__lead">
+            <SectionHead
+              layout="stack"
+              title={t.home.guides.title}
+              description={t.home.guides.description}
+              action={
+                <Link href={localePath(locale, '/guides')} className="text-link">
+                  {t.common.allGuides}
+                </Link>
+              }
+            />
 
-      <section className="section">
-        <div className="wrap">
-          <SectionHead title={t.home.faq.title} description={t.home.faq.description} />
+            <figure
+              className="craft-plate"
+              data-slot="print-craft"
+              data-alt="Wooden letterpress type set in reverse on pale archival paper stock"
+            >
+              <img
+                src="/images/photos/wood-type-close-up-1920.jpg"
+                width={1920}
+                height={1280}
+                alt="Wooden letterpress type blocks resting on warm archival paper"
+              />
+            </figure>
+          </div>
 
-          <div className="faq">
-            {faqs.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
+          <div className="guides-layout__index">
+            <GuideList limit={4} locale={locale} t={t} />
           </div>
         </div>
       </section>
 
-      <p className="wrap mono muted" style={{ fontSize: 'var(--text-xs)', paddingBottom: '2.5rem' }}>
-        {t.home.styleNote}{' '}
-        <Link href={localePath(locale, '/privacy')}>{t.common.nav.privacy}</Link>.
-      </p>
+      <section className="section">
+        <div className="wrap faq-layout">
+          <SectionHead
+            layout="stack"
+            title={t.home.faq.title}
+            description={t.home.faq.description}
+          />
+
+          <div className="faq-col">
+            <div className="faq">
+              {faqs.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+
+            <p className="site-foot__privacy faq-privacy-note">
+              {t.home.styleNote}{' '}
+              <Link href={localePath(locale, '/privacy')}>{t.common.nav.privacy}</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
