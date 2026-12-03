@@ -1,5 +1,11 @@
 # QR Studio
 
+[![Live](https://img.shields.io/badge/Live-qr.juke.fr-2EA44F?style=flat-square)](https://qr.juke.fr)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/jukefr/qr-studio/blob/main/LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
+
 A QR code generator that runs entirely in the browser. Links, plain text, Wi-Fi networks, contact
 cards, email, SMS, phone numbers, map coordinates and calendar events. Style the code, add a logo,
 check that it will scan, then download PNG or SVG.
