@@ -13,6 +13,7 @@
     -apple-system, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
     'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Geeza Pro',
     sans-serif;
+  --font-brand: var(--font-anybody), var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-archivo), var(--font-plex-sans), ui-sans-serif, system-ui,
     -apple-system, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
     'Noto Sans Devanagari', 'Nirmala UI', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Geeza Pro',
@@ -140,11 +141,11 @@
   --blend: multiply;
   --texture-opacity: 0.06;
 
-  /* Functional status tokens mapped to Overprint's two passes + error ink */
+  /* Functional status tokens mapped strictly to Overprint's two passes + ink (never a third ink) */
   --color-success: var(--color-accent);
   --color-warn: var(--color-accent-2);
-  --color-error: oklch(44% 0.18 27);
-  --color-error-ink: var(--color-paper);
+  --color-error: var(--color-accent-2);
+  --color-error-ink: var(--color-accent-2-ink);
 
   /* Flat depth: no shadows */
   --shadow-card: none;
@@ -171,4 +172,35 @@
   --border: var(--rule-hair) solid var(--color-rule);
   --border-strong: var(--rule-edge) solid var(--color-ink);
   --shadow-pop: none;
+}
+
+/* Script-aware display and leading tokens so non-Latin locales stay unified and legible */
+:root:lang(ru) {
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --display-weight: 700;
+  --display-stretch: 100%;
+  --leading-tight: 1.08;
+}
+
+:root:lang(zh) {
+  --display-stretch: 100%;
+  --leading-tight: 1.18;
+}
+
+:root:lang(hi),
+:root:lang(bn) {
+  --display-stretch: 100%;
+  --leading-tight: 1.24;
+}
+
+:root:lang(ar) {
+  --display-stretch: 100%;
+  --leading-tight: 1.28;
+}
+
+:root:lang(ur) {
+  --display-stretch: 100%;
+  --leading-tight: 1.48;
+  --leading-normal: 1.75;
 }

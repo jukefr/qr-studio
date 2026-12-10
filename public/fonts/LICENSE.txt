@@ -1,0 +1,6 @@
+Bundled Open Graph font instances for QR Studio (app/og/route.tsx):
+
+- anybody-900-expanded.ttf: Anybody (Etcetera Type Company), SIL Open Font License 1.1
+- archivo-600.ttf: Archivo (Omnibus-Type), SIL Open Font License 1.1
+
+Full OFL 1.1 terms: https://openfontlicense.org/

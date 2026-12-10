@@ -1,9 +1,9 @@
 /* Hallmark · shape: Workbench · genre: playful · theme: Overprint (by request) · redesign: full · draw: f7e966
- * hero: Counter · nav: slab · footer: mast · imagery: screenshot 1 (live capture) · live SVG specimens 3 · photograph, library 1, mono · signature: two-pass multiply registration proof sheet beside nine flat square press tabs on grey newsprint · overprint: newsprint
+ * hero: Counter (/), Banner (/guides, /faq, /about, /contact, /privacy, /terms) · nav: slab · footer: mast · imagery: screenshot 1 (live capture) · live SVG specimens 3 · photograph, library 1, mono · signature: two-pass multiply registration proof sheet beside nine flat square press tabs on grey newsprint · overprint: newsprint
  * axes: light/grotesk-heavy/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut Furrow's contour canvas, rounded shadow cards, warm manila stock, and 8px notebook grid so Overprint's grey newsprint, heavy wide Anybody capitals, 4px ink bars, and teal-orange multiply register seams carry the press bench and every section */
 /* Hallmark · hero-review: fix · 3 findings · 3 resolved (in-thread) */
-/* Hallmark · finish-review: fix · 5 findings · 5 resolved · gap: none (in-thread) */
+/* Hallmark · finish-review: fix · 8 findings · 8 resolved · gap: none (in-thread) */
 /* Hallmark · dropped https://commons.wikimedia.org/wiki/File:Wood_Type_close-up.jpg, wood-type-close-up-1920.jpg · replaced the Furrow letterpress plate with the Overprint silkscreen squeegee photograph from Hallmark's library */
 
 /* ==========================================================================
@@ -19,9 +19,18 @@
 
 .wrap--prose {
   width: 100%;
-  max-width: calc(var(--page-narrow) + var(--gutter) * 2);
+  max-width: var(--container);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+.wrap--prose.prose {
+  max-width: var(--container);
+  margin-top: 0;
+}
+
+.wrap--prose.prose > * {
+  max-width: var(--prose);
 }
 
 /* Grain plate utility (texture.md § 1): bands, pass fields and photos only */
@@ -77,13 +86,6 @@
   padding-block: var(--section-gap-s);
 }
 
-.section--paper-3 {
-  background: var(--color-paper-2);
-  border-top: var(--rule-bar) solid var(--color-ink);
-  border-bottom: var(--rule-edge) solid var(--color-ink);
-  padding-block: var(--section-gap-s);
-}
-
 .section--wide-gap {
   padding-block: var(--section-gap) var(--section-gap-s);
   border-top: 0;
@@ -115,12 +117,15 @@
 .skip-link {
   position: fixed;
   inset-inline-start: var(--space-md);
-  top: calc(-1 * var(--space-3xl));
+  top: var(--space-md);
   z-index: var(--z-toast);
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-md);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   border-radius: 0;
   background: var(--color-accent);
   color: var(--color-accent-ink);
@@ -129,11 +134,17 @@
   font-size: var(--text-sm);
   text-decoration: none;
   white-space: nowrap;
+  transition: none;
 }
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  top: var(--space-md);
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  overflow: visible;
+  clip-path: none;
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -166,15 +177,16 @@
   align-items: center;
   gap: var(--space-sm);
   color: var(--color-paper);
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-stretch: 136%;
   font-size: var(--text-md);
   text-transform: uppercase;
   letter-spacing: var(--tracking-display);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  transition: none;
 }
 
 .brand:hover {
@@ -244,18 +256,19 @@
 
 @media (max-width: 40rem) {
   .site-head__inner {
-    gap: var(--space-xs);
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: var(--space-sm);
+    padding-block: var(--space-xs);
+    min-height: 56px;
   }
 
   .site-nav {
-    gap: var(--space-xs);
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: var(--space-sm);
+    overflow-x: visible;
     min-width: 0;
-  }
-
-  .site-nav::-webkit-scrollbar {
-    display: none;
   }
 
   .site-nav__link {
@@ -268,6 +281,7 @@
     font-stretch: 105%;
     gap: var(--space-xs);
     flex-shrink: 0;
+    min-height: 44px;
   }
 
   .brand__mark {
@@ -298,7 +312,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: var(--space-xl);
+    padding-block: var(--space-lg);
   }
 }
 
@@ -330,6 +344,11 @@
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
+}
+
+:lang(ar) .hero--bench h1,
+:lang(ur) .hero--bench h1 {
+  max-width: none;
 }
 
 .hero--banner h1 {
@@ -376,13 +395,21 @@
   h1,
   h2,
   h3,
-  .hero h1,
-  .section-head h2 {
+  .hero h1 {
     font-stretch: 108%;
   }
 
   .hero h1 {
-    font-size: clamp(1.65rem, 6.8vw, 2.25rem);
+    font-size: clamp(1.5rem, 6.4vw, 2.2rem);
+  }
+}
+
+@media (max-width: 26rem) {
+  h1,
+  h2,
+  h3,
+  .hero h1 {
+    font-stretch: 100%;
   }
 }
 
@@ -410,6 +437,7 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: none;
 }
 
 .button:hover,
@@ -505,6 +533,7 @@
   box-shadow: none;
   outline: 2px solid transparent;
   outline-offset: -4px;
+  transition: none;
 }
 
 .select {
@@ -674,6 +703,7 @@
   letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
+  transition: none;
 }
 
 .qr-tab:last-child {
@@ -882,7 +912,7 @@
 /* Two-pass multiply registration header: Pass 1 teal crosses Pass 2 orange to print moss */
 .qr-proof-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 22px auto;
+  grid-template-columns: minmax(0, 1fr) 20px fit-content(46%);
   align-items: stretch;
   background: var(--color-paper);
   border-bottom: var(--rule-edge) solid var(--color-ink);
@@ -894,13 +924,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-2xs) var(--space-sm);
+  min-width: 0;
   min-height: 44px;
   padding-block: var(--space-xs);
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  overflow-wrap: break-word;
   mix-blend-mode: var(--blend);
 }
 
@@ -909,20 +942,21 @@
   background: var(--color-accent);
   color: var(--color-accent-ink);
   padding-inline-start: var(--space-md);
-  padding-inline-end: calc(var(--space-md) + 22px);
+  padding-inline-end: calc(var(--space-sm) + 20px);
 }
 
 .qr-proof-head__pass--2 {
   grid-column: 2 / 4;
   justify-content: flex-end;
+  text-align: end;
   background: var(--color-accent-2);
   color: var(--color-accent-2-ink);
-  padding-inline-start: calc(var(--space-md) + 22px);
+  padding-inline-start: calc(var(--space-sm) + 20px);
   padding-inline-end: var(--space-md);
 }
 
 .qr-proof-head__item {
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .qr-proof-bed {
@@ -962,7 +996,7 @@
 
 @media (min-width: 86rem) {
   .qr-canvas {
-    max-width: 416px;
+    max-width: 372px;
   }
 }
 
@@ -1031,9 +1065,15 @@
   gap: var(--space-xs);
 }
 
+@media (max-width: 23rem) {
+  .qr-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .qr-actions .button {
   width: 100%;
-  padding-inline: var(--space-sm);
+  padding-inline: var(--space-xs);
 }
 
 .qr-action-wide {
@@ -1158,6 +1198,19 @@
   text-wrap: balance;
 }
 
+@media (max-width: 40rem) {
+  .section-head h2 {
+    font-stretch: 108%;
+  }
+}
+
+@media (max-width: 26rem) {
+  .section-head h2 {
+    font-size: clamp(1.25rem, 5.4vw, 1.65rem);
+    font-stretch: 100%;
+  }
+}
+
 .section-head p {
   margin: 0;
   max-width: 48ch;
@@ -1253,15 +1306,6 @@
     grid-row: 1;
     border-inline-start: var(--rule-edge) solid var(--color-ink);
   }
-}
-
-.bill-step__num {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-stretch: var(--figure-stretch);
-  font-size: var(--text-display-s);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .bill-step h3 {
@@ -1634,6 +1678,7 @@
 }
 
 .faq {
+  max-width: 52rem;
   border-top: var(--rule-bar) solid var(--color-ink);
 }
 
@@ -1703,22 +1748,32 @@
   min-height: 44px;
   margin-bottom: var(--space-lg);
   padding: 0 var(--space-md);
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-edge) var(--color-ink);
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
+  transition: none;
 }
 
 .article-back:hover {
-  background: var(--color-accent-2);
-  color: var(--color-accent-2-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .article-page h1 {
-  max-width: 26ch;
-  font-size: clamp(1.9rem, 3vw + 0.45rem, 3.05rem);
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 2.8vw + 0.45rem, 2.95rem);
+}
+
+@media (max-width: 40rem) {
+  .article-page h1 {
+    font-size: clamp(1.45rem, 5.8vw, 2rem);
+    font-stretch: 100%;
+  }
 }
 
 .article-page .lede {
@@ -1726,6 +1781,7 @@
 }
 
 .article-meta {
+  max-width: var(--prose);
   margin-top: var(--space-md);
   padding-top: var(--space-md);
   border-top: var(--rule-bar) solid var(--color-ink);
@@ -1766,6 +1822,14 @@
   padding-inline-start: var(--space-lg);
 }
 
+.prose ul {
+  list-style: square;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
 .prose li + li {
   margin-top: var(--space-xs);
 }
@@ -1788,12 +1852,14 @@
 
 .prose code {
   padding: var(--space-3xs) var(--space-2xs);
-  border: var(--rule-hair) solid var(--color-ink);
+  border: 0;
   border-radius: 0;
   background: var(--color-paper-2);
   color: var(--color-ink);
   font-family: var(--font-code);
   font-size: var(--text-sm);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .prose pre {
@@ -1871,9 +1937,9 @@
 }
 
 .site-foot a.site-foot__brand {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-stretch: 136%;
   font-size: clamp(1.85rem, 3vw, 2.75rem);
   text-transform: uppercase;
   letter-spacing: var(--tracking-display);
@@ -1970,6 +2036,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-md);
+}
+
+@media (min-width: 60rem) {
+  .lang-switch ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, max-content));
+    gap: var(--space-2xs) var(--space-lg);
+  }
 }
 
 .lang-switch a {

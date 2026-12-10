@@ -31,6 +31,28 @@ export default async function GlobalNotFound() {
   return (
     <html lang={DEFAULT_LOCALE} dir="ltr" data-theme={site.theme} className={fontVariables}>
       <body>
+        <header className="site-head">
+          <div className="wrap site-head__inner">
+            <Link href="/" className="brand">
+              <svg
+                className="brand__mark"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                aria-hidden="true"
+              >
+                <rect width="24" height="24" className="brand__stock" />
+                <rect x="0" y="0" width="15" height="24" className="brand__pass-1" />
+                <rect x="10" y="0" width="14" height="24" className="brand__pass-2" />
+                <path
+                  d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h-3zM18 18h3v3h-3z"
+                  className="brand__ink"
+                />
+              </svg>
+              <span>{site.name}</span>
+            </Link>
+          </div>
+        </header>
         <main id="main" className="wrap--prose not-found-page">
           <h1>{t.notFound.title}</h1>
           <p className="lede">{t.notFound.lede}</p>

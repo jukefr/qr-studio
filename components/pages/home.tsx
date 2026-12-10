@@ -69,7 +69,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
         </div>
       </section>
 
-      <section className="section section--paper-2 grain">
+      <section className="section section--paper-2">
         <div className="wrap">
           <SectionHead title={t.home.device.title} description={t.home.device.description} />
 

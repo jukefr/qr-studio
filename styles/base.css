@@ -41,6 +41,7 @@ a {
   color: inherit;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
+  transition: none;
 }
 
 h1,
@@ -52,7 +53,7 @@ h4 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  font-synthesis: none;
+  font-synthesis: weight;
   text-transform: uppercase;
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-tight);

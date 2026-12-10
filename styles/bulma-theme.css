@@ -29,9 +29,9 @@
   --bulma-primary-s: 74%;
   --bulma-primary-l: 48%;
 
-  --bulma-danger-h: 8;
-  --bulma-danger-s: 74%;
-  --bulma-danger-l: 40%;
+  --bulma-danger-h: 28;
+  --bulma-danger-s: 88%;
+  --bulma-danger-l: 53%;
 
   --bulma-focus-h: 198;
   --bulma-focus-s: 68%;
@@ -47,6 +47,7 @@
   --bulma-body-color: var(--color-ink);
   --bulma-body-size: 1rem;
   --bulma-body-line-height: 1.5;
+  --bulma-duration: 0ms;
 
   --bulma-radius: 0px;
   --bulma-radius-small: 0px;

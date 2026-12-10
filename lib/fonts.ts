@@ -13,35 +13,35 @@ import {
  * JetBrains Mono stays for inline code snippets.
  */
 export const display = Anybody({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   axes: ['wdth'],
   variable: '--font-anybody',
   display: 'swap',
 });
 
 export const body = Archivo({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   weight: ['400', '600'],
   variable: '--font-archivo',
   display: 'swap',
 });
 
 export const narrow = Archivo_Narrow({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   weight: ['600'],
   variable: '--font-archivo-narrow',
   display: 'swap',
 });
 
 export const sans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '600'],
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  weight: ['400', '600', '700'],
   variable: '--font-plex-sans',
   display: 'swap',
 });
 
 export const mono = JetBrains_Mono({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
   weight: ['400', '500'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
