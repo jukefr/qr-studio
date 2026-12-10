@@ -76,19 +76,26 @@ const SPECIMENS: SpecimenSpec[] = [
  * Three real, scannable QR specimens rendered server-side by QR Studio's own
  * matrix, scene and SVG pipeline using its three built-in presets.
  */
+const SPECIMEN_PASS_CLASSES = [
+  'specimen-card--pass-1',
+  'specimen-card--pass-2',
+  'specimen-card--ink',
+] as const;
+
 export function QrSpecimens({ t }: { t: Messages['tool'] }) {
   return (
     <ul className="specimen-rail" tabIndex={0} aria-label={t.style.presets}>
-      {SPECIMENS.map((spec) => {
+      {SPECIMENS.map((spec, index) => {
         const matrix = createMatrix(spec.payload, spec.ecl);
         const scene = buildScene({ matrix, style: spec.style });
         const title = `${t.tabs[spec.tabKey]} (${t.style[spec.presetKey]})`;
         const svg = sceneToSvg(scene, { title });
         const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        const passClass = SPECIMEN_PASS_CLASSES[index % SPECIMEN_PASS_CLASSES.length];
 
         return (
           <li className="specimen-rail__item" key={spec.id}>
-            <article className="specimen-card">
+            <article className={`specimen-card ${passClass}`}>
               <div className="specimen-card__head">
                 <span>{fill(t.meta.version, { version: matrix.version })}</span>
                 <span>{fill(t.meta.modules, { count: matrix.count })}</span>

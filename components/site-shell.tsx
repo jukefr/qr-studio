@@ -44,7 +44,7 @@ export function SiteShell({
         <SiteFooter locale={locale} t={t.common} />
         <Ads locale={locale} t={t.common} />
         <Analytics />
-        <script src="/js/furrow-surface.js" defer />
+        <script src="/js/overprint-slots.js" defer />
       </body>
     </html>
   );

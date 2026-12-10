@@ -1017,11 +1017,18 @@ export function QrStudio({ t, header }: { t: Messages['tool']; header?: ReactNod
 
       <aside className="qr-preview-col" aria-label={t.preview.label}>
         <div className="qr-proof-head" data-testid="qr-meta">
-          {metaParts.map((part, index) => (
-            <span key={index} className="qr-proof-head__item">
-              {part}
-            </span>
-          ))}
+          <div className="qr-proof-head__pass qr-proof-head__pass--1">
+            {metaParts.slice(0, 2).map((part, index) => (
+              <span key={index} className="qr-proof-head__item">
+                {part}
+              </span>
+            ))}
+          </div>
+          {metaParts[2] ? (
+            <div className="qr-proof-head__pass qr-proof-head__pass--2">
+              <span className="qr-proof-head__item">{metaParts[2]}</span>
+            </div>
+          ) : null}
         </div>
 
         <div className="qr-proof-bed">

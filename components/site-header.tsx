@@ -34,10 +34,12 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Messages['common'
             height="24"
             aria-hidden="true"
           >
-            <rect width="24" height="24" rx="4" fill="currentColor" />
+            <rect width="24" height="24" className="brand__stock" />
+            <rect x="0" y="0" width="15" height="24" className="brand__pass-1" />
+            <rect x="10" y="0" width="14" height="24" className="brand__pass-2" />
             <path
-              d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h2.5v2.5H14zM16.5 16.5H19V19h-2.5z"
-              fill="var(--color-accent-ink)"
+              d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h-3zM18 18h3v3h-3z"
+              className="brand__ink"
             />
           </svg>
           <span>{site.name}</span>

@@ -20,7 +20,6 @@ export function Hero({
 }: HeroProps) {
   return (
     <section className={`hero hero--${posture}`}>
-      <canvas className="hero__canvas" aria-hidden="true" />
       <div className="wrap hero__frame">
         <div className={`hero__inner${aside ? '' : ' hero__inner--single'}`}>
           <div className="hero__copy">

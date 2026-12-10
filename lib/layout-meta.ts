@@ -34,5 +34,5 @@ export const rootMetadata: Metadata = {
 };
 
 export const rootViewport: Viewport = {
-  themeColor: '#f4efe6',
+  themeColor: '#181614',
 };

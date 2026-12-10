@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#ef6c2f"/>
-  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#181512" stroke-width="2"/>
-  <path d="M16 16h12v12H16zM36 16h12v12H36zM16 36h12v12H16z" fill="#181512"/>
-  <path d="M20 20h4v4h-4zM40 20h4v4h-4zM20 40h4v4h-4z" fill="#f4efe6"/>
-  <path d="M36 36h6v6h-6zM44 44h4v4h-4z" fill="#181512"/>
+  <rect width="64" height="64" fill="#e5e1d7"/>
+  <rect x="0" y="0" width="40" height="64" fill="#17a8c2" style="mix-blend-mode:multiply"/>
+  <rect x="26" y="0" width="38" height="64" fill="#f27a1d" style="mix-blend-mode:multiply"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#181614" stroke-width="4"/>
+  <path d="M12 12h14v14H12zM38 12h14v14H38zM12 38h14v14H12z" fill="#181614"/>
+  <path d="M16 16h6v6h-6zM42 16h6v6h-6zM16 42h6v6h-6z" fill="#e5e1d7"/>
+  <path d="M36 36h8v8h-8zM46 46h6v6h-6z" fill="#181614"/>
 </svg>

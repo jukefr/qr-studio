@@ -11,6 +11,8 @@ import { localePath, type Locale } from '@/lib/i18n/locales';
 import type { Messages } from '@/lib/i18n/messages';
 import { site } from '@/site.config';
 
+const BILL_PASS_CLASSES = ['bill-step--pass-1', 'bill-step--pass-2', 'bill-step--ink'] as const;
+
 export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
   const faqs = t.home.faq.items;
 
@@ -52,7 +54,6 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
       />
 
       <section className="hero hero--bench" aria-label={t.home.toolSectionLabel}>
-        <canvas className="hero__canvas" aria-hidden="true" />
         <div className="wrap hero__frame">
           <QrStudio
             t={t.tool}
@@ -68,20 +69,23 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
         </div>
       </section>
 
-      <section className="section section--paper-3">
+      <section className="section section--paper-2 grain">
         <div className="wrap">
           <SectionHead title={t.home.device.title} description={t.home.device.description} />
 
-          <QrSpecimens t={t.tool} />
-
-          <ol className="ruled-list">
-            {t.home.device.cells.map((cell) => (
-              <li className="ruled-list__item" key={cell.label}>
+          <ol className="bill-steps">
+            {t.home.device.cells.map((cell, index) => (
+              <li
+                className={`bill-step ${BILL_PASS_CLASSES[index % BILL_PASS_CLASSES.length]}`}
+                key={cell.label}
+              >
                 <h3>{cell.title}</h3>
                 <p>{cell.body}</p>
               </li>
             ))}
           </ol>
+
+          <QrSpecimens t={t.tool} />
         </div>
       </section>
 
@@ -94,13 +98,14 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
               className="checks-capture"
               data-slot="checks-capture"
               data-kind="product"
-              data-alt="Live QR Studio proof card warning about low contrast and a one-module quiet zone"
+              data-alt="Live QR Studio Overprint proof plate warning about low contrast and a one-module quiet zone"
             >
               <img
                 src="/images/qr-style-checks.png"
-                width={960}
-                height={1306}
-                alt="QR Studio proof card displaying live low-contrast and quiet-zone scannability warnings beneath a rounded-module QR code"
+                width={1066}
+                height={1684}
+                loading="lazy"
+                alt="QR Studio Overprint proof plate displaying live low-contrast and quiet-zone scannability warnings beneath a rounded-module QR code"
               />
             </figure>
 
@@ -123,7 +128,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
 
       <AdSlot slot="inline" label={t.common.advertisement} />
 
-      <section className="section section--paper-3">
+      <section className="section section--ink grain grain--on-ink">
         <div className="wrap guides-layout">
           <div className="guides-layout__lead">
             <SectionHead
@@ -140,13 +145,14 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
             <figure
               className="craft-plate"
               data-slot="print-craft"
-              data-alt="Wooden letterpress type set in reverse on pale archival paper stock"
+              data-alt="Hands pulling a wooden squeegee with black ink across a silkscreen frame"
             >
               <img
-                src="/images/photos/wood-type-close-up-1920.jpg"
+                src="/images/photos/screen-printing-demonstration-at-tedxutm-1920.jpg"
                 width={1920}
                 height={1280}
-                alt="Wooden letterpress type blocks resting on warm archival paper"
+                loading="lazy"
+                alt="Hands pulling a wooden squeegee across an inked silkscreen frame"
               />
             </figure>
           </div>

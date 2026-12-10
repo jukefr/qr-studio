@@ -13,7 +13,7 @@ export const site = {
   locale: 'en',
 
   /**
-   * "light" or "dark". Furrow defaults to warm archival manila paper ("light").
+   * "light" or "dark". Overprint defaults to grey newsprint stock ("light").
    */
   theme: 'light' as 'dark' | 'light',
 
