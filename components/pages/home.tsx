@@ -103,7 +103,7 @@ export function HomePage({ locale, t }: { locale: Locale; t: Messages }) {
               <img
                 src="/images/qr-style-checks.png"
                 width={1066}
-                height={1684}
+                height={1596}
                 loading="lazy"
                 alt="QR Studio Overprint proof plate displaying live low-contrast and quiet-zone scannability warnings beneath a rounded-module QR code"
               />

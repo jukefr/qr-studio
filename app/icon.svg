@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#e5e1d7"/>
-  <rect x="0" y="0" width="40" height="64" fill="#17a8c2" style="mix-blend-mode:multiply"/>
-  <rect x="26" y="0" width="38" height="64" fill="#f27a1d" style="mix-blend-mode:multiply"/>
-  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#181614" stroke-width="4"/>
-  <path d="M12 12h14v14H12zM38 12h14v14H38zM12 38h14v14H12z" fill="#181614"/>
-  <path d="M16 16h6v6h-6zM42 16h6v6h-6zM16 42h6v6h-6z" fill="#e5e1d7"/>
-  <path d="M36 36h8v8h-8zM46 46h6v6h-6z" fill="#181614"/>
+  <rect width="64" height="64" fill="#f5f8fb"/>
+  <rect x="0" y="0" width="26" height="64" fill="#55ccf8"/>
+  <rect x="26" y="0" width="14" height="64" fill="#4f7eaf"/>
+  <rect x="40" y="0" width="24" height="64" fill="#f7a2b7"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#0d1117" stroke-width="4"/>
+  <path d="M12 12h14v14H12zM38 12h14v14H38zM12 38h14v14H12z" fill="#0d1117"/>
+  <path d="M16 16h6v6h-6zM42 16h6v6h-6zM16 42h6v6h-6z" fill="#f5f8fb"/>
+  <path d="M36 36h8v8h-8zM46 46h6v6h-6z" fill="#0d1117"/>
 </svg>

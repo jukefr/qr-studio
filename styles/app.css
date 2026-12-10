@@ -1,13 +1,13 @@
 /* Hallmark · shape: Workbench · genre: playful · theme: Overprint (by request) · redesign: full · draw: f7e966
- * hero: Counter (/), Banner (/guides, /faq, /about, /contact, /privacy, /terms) · nav: slab · footer: mast · imagery: screenshot 1 (live capture) · live SVG specimens 3 · photograph, library 1, mono · signature: two-pass multiply registration proof sheet beside nine flat square press tabs on grey newsprint · overprint: newsprint
+ * hero: Counter (/), Banner (/guides, /faq, /about, /contact, /privacy, /terms) · nav: slab · footer: mast · imagery: screenshot 1 (live capture) · live SVG specimens 3 · photograph, library 1, mono · signature: two-pass multiply registration proof sheet beside nine flat square press tabs on cotton white stock · overprint: white
  * axes: light/grotesk-heavy/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut Furrow's contour canvas, rounded shadow cards, warm manila stock, and 8px notebook grid so Overprint's grey newsprint, heavy wide Anybody capitals, 4px ink bars, and teal-orange multiply register seams carry the press bench and every section */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut Furrow's contour canvas, rounded shadow cards, warm manila stock, and 8px notebook grid so Overprint's cotton-white stock, heavy wide Anybody capitals, 4px ink bars, and trans-flag sky-blue & rose-pink multiply register seams carry the press bench and every section */
 /* Hallmark · hero-review: fix · 3 findings · 3 resolved (in-thread) */
 /* Hallmark · finish-review: fix · 8 findings · 8 resolved · gap: none (in-thread) */
 /* Hallmark · dropped https://commons.wikimedia.org/wiki/File:Wood_Type_close-up.jpg, wood-type-close-up-1920.jpg · replaced the Furrow letterpress plate with the Overprint silkscreen squeegee photograph from Hallmark's library */
 
 /* ==========================================================================
-   QR Studio — Overprint design system (two-colour screenprint on newsprint)
+   QR Studio — Overprint design system (two-colour screenprint on cotton white)
    ========================================================================== */
 
 .wrap {
@@ -145,7 +145,7 @@
   padding: 0 var(--space-md);
   overflow: visible;
   clip-path: none;
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-focus-on-ink);
   outline-offset: 2px;
 }
 
@@ -423,11 +423,11 @@
   gap: var(--space-xs);
   min-height: 46px;
   padding: 0 var(--space-lg);
-  border: 0;
+  border: var(--rule-edge) solid var(--color-ink);
   border-radius: 0;
   background: transparent;
   color: var(--color-ink);
-  box-shadow: inset 0 0 0 var(--rule-edge) var(--color-ink);
+  box-shadow: none;
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -442,20 +442,24 @@
 
 .button:hover,
 .btn:hover {
+  border-color: var(--color-ink);
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
 .button:active,
 .btn:active {
+  border-color: var(--color-ink);
   background: var(--color-ink-2);
   color: var(--color-paper);
 }
 
 .button:focus-visible,
 .btn:focus-visible {
+  border-color: var(--color-ink);
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
 .button:disabled,
@@ -473,6 +477,7 @@
 
 .button.is-primary,
 .btn--primary {
+  border: var(--rule-edge) solid var(--color-ink);
   background: var(--color-accent);
   color: var(--color-accent-ink);
   box-shadow: none;
@@ -480,20 +485,24 @@
 
 .button.is-primary:hover,
 .btn--primary:hover {
+  border-color: var(--color-ink);
   background: var(--color-accent-2);
   color: var(--color-accent-2-ink);
 }
 
 .button.is-primary:active,
 .btn--primary:active {
+  border-color: var(--color-ink);
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
 .button.is-primary:focus-visible,
 .btn--primary:focus-visible {
+  border-color: var(--color-ink);
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
 .button.is-small,
@@ -574,7 +583,8 @@
 .textarea:focus-visible,
 .select select:focus-visible {
   border-color: var(--color-ink);
-  outline-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
   box-shadow: none;
 }
 
@@ -587,7 +597,9 @@
 
 .input[aria-invalid='true'],
 .textarea[aria-invalid='true'] {
-  border-color: var(--color-error);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-edge) var(--color-error);
+  background: color-mix(in oklab, var(--color-error) 20%, var(--color-sheet));
 }
 
 .help {
@@ -738,6 +750,11 @@
   color: var(--color-accent-2-ink);
 }
 
+.qr-tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -4px;
+}
+
 .qr-row {
   display: grid;
   gap: var(--space-md);
@@ -800,6 +817,7 @@
   justify-content: center;
   width: 28px;
   height: 28px;
+  border: var(--rule-edge) solid var(--color-ink);
   background: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-body);
@@ -909,7 +927,7 @@
   overflow: hidden;
 }
 
-/* Two-pass multiply registration header: Pass 1 teal crosses Pass 2 orange to print moss */
+/* Two-pass multiply registration header: Pass 1 sky blue crosses Pass 2 rose pink to print periwinkle */
 .qr-proof-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20px fit-content(46%);
@@ -1454,7 +1472,7 @@
 .checks-capture {
   margin: 0;
   width: 100%;
-  aspect-ratio: 1066 / 1684;
+  aspect-ratio: 1066 / 1596;
   max-width: 420px;
   border-radius: 0;
   background: var(--color-paper-2);
@@ -1561,7 +1579,7 @@
   min-width: 0;
 }
 
-/* Overprint photograph plate: greyscale high-contrast photo multiplied onto Pass 2 orange */
+/* Overprint photograph plate: greyscale high-contrast photo multiplied onto Pass 2 rose pink */
 .craft-plate {
   margin: 0;
   width: 100%;
@@ -1623,9 +1641,13 @@
 
 .guide-link:hover .guide-link__title {
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-focus);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.16em;
+}
+
+.section--ink .guide-link:hover .guide-link__title {
+  text-decoration-color: var(--color-accent);
 }
 
 .guide-link__time {
@@ -1714,6 +1736,7 @@
   width: 32px;
   height: 32px;
   flex-shrink: 0;
+  border: var(--rule-edge) solid var(--color-ink);
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font-family: var(--font-body);
@@ -1748,10 +1771,11 @@
   min-height: 44px;
   margin-bottom: var(--space-lg);
   padding: 0 var(--space-md);
+  border: var(--rule-edge) solid var(--color-ink);
   border-radius: 0;
   background: transparent;
   color: var(--color-ink);
-  box-shadow: inset 0 0 0 var(--rule-edge) var(--color-ink);
+  box-shadow: none;
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -1841,7 +1865,7 @@
 .prose a {
   color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-focus);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
 }
@@ -1975,9 +1999,13 @@
 .site-foot__privacy a {
   color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-focus);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
+}
+
+.site-foot__privacy a:hover {
+  text-decoration-color: var(--color-ink);
 }
 
 .site-foot__links {
@@ -2128,6 +2156,18 @@
   font-size: var(--text-sm);
 }
 
+.consent a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-focus);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.consent a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
 .consent__actions {
   display: flex;
   gap: var(--space-xs);
@@ -2144,7 +2184,7 @@
   font-size: var(--text-md);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-focus);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.24em;
 }
@@ -2178,6 +2218,19 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .qr-tab[aria-selected='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.28em;
+  }
+
+  .button.is-primary,
+  .btn--primary {
+    border-width: var(--rule-bar);
   }
 }
 

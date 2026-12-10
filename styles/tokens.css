@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Design tokens — Overprint (grey newsprint stock, near-black ink, teal + orange passes)
+   Design tokens — Overprint (crisp cotton white stock, deep print ink,
+   trans-flag sky blue + blossom pink passes)
    Every colour, font, spacing, radius, rule and motion value lives here.
    ========================================================================== */
 
@@ -116,30 +117,31 @@
   --fast: var(--dur-micro);
   --medium: var(--dur-short);
 
-  /* Overprint newsprint stock & near-black ink (OKLCH) */
-  --color-paper: oklch(91.5% 0.014 92);
-  --color-paper-2: oklch(87.5% 0.018 90);
-  --color-paper-3: oklch(83% 0.021 88);
-  --color-sheet: oklch(96.5% 0.008 92);
-  --color-ink: oklch(17% 0.008 60);
-  --color-ink-2: oklch(29% 0.01 60);
-  --color-muted: oklch(42% 0.012 70);
-  --color-ink-muted: oklch(78% 0.012 88);
-  --color-ink-rule: oklch(34% 0.01 70);
-  --color-rule: oklch(78% 0.02 85);
-  --color-rule-soft: oklch(82% 0.016 88);
-  --color-field-edge: oklch(30% 0.01 60);
+  /* Overprint cotton-white stock & deep slate-black ink (OKLCH, trans flag white + ink) */
+  --color-paper: oklch(97.8% 0.005 248);
+  --color-paper-2: oklch(94.2% 0.008 248);
+  --color-paper-3: oklch(90.2% 0.011 248);
+  --color-sheet: oklch(99% 0.005 248);
+  --color-ink: oklch(17.5% 0.015 260);
+  --color-ink-2: oklch(29.5% 0.016 260);
+  --color-muted: oklch(43.5% 0.018 258);
+  --color-ink-muted: oklch(81% 0.014 250);
+  --color-ink-rule: oklch(34.5% 0.016 258);
+  --color-rule: oklch(82.5% 0.015 252);
+  --color-rule-soft: oklch(88.5% 0.012 250);
+  --color-field-edge: oklch(31% 0.016 260);
 
-  /* Two transparent flat inks: Pass 1 teal + Pass 2 orange; multiply prints moss */
-  --color-accent: oklch(65% 0.12 212);
-  --color-accent-ink: oklch(17% 0.008 60);
-  --color-focus: oklch(44% 0.1 220);
-  --color-focus-on-ink: oklch(75% 0.12 210);
-  --color-accent-2: oklch(71% 0.19 50);
-  --color-accent-2-ink: oklch(17% 0.008 60);
-  --color-mix: oklch(35.5% 0.121 142);
+  /* Two transparent flat inks: Pass 1 trans sky blue + Pass 2 trans blossom pink;
+     multiply prints periwinkle */
+  --color-accent: oklch(79.5% 0.122 226);
+  --color-accent-ink: oklch(17.5% 0.015 260);
+  --color-focus: oklch(44% 0.09 235);
+  --color-focus-on-ink: oklch(82% 0.11 226);
+  --color-accent-2: oklch(80.2% 0.104 4);
+  --color-accent-2-ink: oklch(17.5% 0.015 260);
+  --color-mix: oklch(58.1% 0.092 251);
   --blend: multiply;
-  --texture-opacity: 0.06;
+  --texture-opacity: 0.05;
 
   /* Functional status tokens mapped strictly to Overprint's two passes + ink (never a third ink) */
   --color-success: var(--color-accent);

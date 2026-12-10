@@ -10,12 +10,12 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const palette = {
-  paper: '#e5e1d7',
-  ink: '#181614',
-  ink2: '#35322e',
-  pass1: '#17a8c2',
-  pass2: '#f27a1d',
-  mix: '#125e2a',
+  paper: '#f5f8fb',
+  ink: '#0d1117',
+  ink2: '#282d35',
+  pass1: '#55ccf8',
+  pass2: '#f7a2b7',
+  mix: '#4f7eaf',
 };
 
 const FONTS_DIR = path.join(process.cwd(), 'public', 'fonts');
@@ -72,7 +72,13 @@ export function GET(request: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-            <svg width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
               <rect width="64" height="64" fill={palette.paper} />
               <rect x="0" y="0" width="26" height="64" fill={palette.pass1} />
               <rect x="26" y="0" width="14" height="64" fill={palette.mix} />
