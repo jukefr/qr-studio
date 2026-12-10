@@ -6,6 +6,7 @@ const standalone = process.env.BUILD_STANDALONE === '1';
 
 const nextConfig: NextConfig = {
   ...(standalone ? { output: 'standalone' as const } : {}),
+  agentRules: false,
   poweredByHeader: false,
   reactStrictMode: true,
   experimental: {
